@@ -18,7 +18,7 @@ O conteúdo detalhado do Copa Fácil é carregado por um aplicativo Flutter. O p
 
 ## Executar
 
-Requisitos: Node.js 22 ou superior. Para o banco local, Docker Desktop ou Podman.
+Requisito: Node.js 22 ou superior. O fluxo padrão usa o projeto Supabase hospedado e não exige Docker, WSL2 ou alterações na BIOS.
 
 ```bash
 npm install
@@ -36,7 +36,11 @@ npm run build
 npm run import:discover
 ```
 
-## Supabase
+## Supabase hospedado
+
+O ambiente principal está em `sa-east-1` (São Paulo), no projeto `unypnuwzcanovxyebuqs`. Copie `.env.example` para `.env.local` e configure a URL e a chave publicável obtidas no painel.
+
+O ambiente local abaixo é opcional e não faz parte do caminho crítico:
 
 ```bash
 npx supabase start
@@ -58,7 +62,6 @@ As credenciais públicas usam `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE
 ## Bloqueios conhecidos
 
 - Falta vincular um projeto Supabase hospedado e aplicar a migração.
-- A validação local da migração exige Docker/Podman, ausente no ambiente atual.
-- O destino GitHub precisa ser confirmado/criado; o workspace pai não possui remoto.
+- A validação local da migração é opcional e exige Docker/Podman; o banco hospedado já foi migrado e validado.
 - A extração profunda do Copa Fácil requer mapear as chamadas públicas do aplicativo Flutter e validar os totais por temporada.
 
