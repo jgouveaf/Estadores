@@ -4,6 +4,8 @@ import { getDashboardStats } from "@/lib/queries/dashboard";
 
 const nav = ["Competições", "Classificações", "Calendário", "Clubes", "Federações", "Bola de Ouro", "Arquivo"];
 
+export const instant = false;
+
 export default async function Home() {
   const stats = await getDashboardStats();
   const cards = [["Clubes", stats.clubs], ["Competições", stats.competitions], ["Temporadas", stats.seasons], ["Partidas", stats.matches]];
