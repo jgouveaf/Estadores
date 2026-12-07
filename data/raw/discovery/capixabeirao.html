@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html data-cf-locale="">
+<head>
+  <script id="cf-web-startup">
+    (function () {
+      var appReady = false;
+      var startupFailed = false;
+      var startupTimer = window.setTimeout(showStartupError, 45000);
+
+      function renderStartupState() {
+        var loader = document.querySelector('.loading');
+        if (!loader) return;
+        if (appReady) {
+          loader.remove();
+          return;
+        }
+        if (startupFailed) {
+          var progress = loader.querySelector('.cf-bar');
+          var error = loader.querySelector('.cf-load-error');
+          if (progress) progress.hidden = true;
+          if (error) error.hidden = false;
+        }
+      }
+
+      function showStartupError() {
+        if (appReady) return;
+        startupFailed = true;
+        window.clearTimeout(startupTimer);
+        renderStartupState();
+      }
+
+      function finishStartup() {
+        appReady = true;
+        window.clearTimeout(startupTimer);
+        renderStartupState();
+      }
+
+      window.addEventListener('copafacil-app-ready', finishStartup);
+      // Compatibilidade com versões do aplicativo já publicadas.
+      window.addEventListener('flutter-first-frame', finishStartup);
+      window.addEventListener('copafacil-startup-error', showStartupError);
+      window.addEventListener('error', function (event) {
+        if ((event.target && event.target.id === 'cf-flutter-main') ||
+            (event.filename && /\/main\.dart\.js(?:\?|$)/.test(event.filename))) {
+          showStartupError();
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function (event) {
+        if (!appReady) {
+          console.warn('Promessa rejeitada durante a inicialização:', event.reason);
+        }
+      });
+      document.addEventListener('DOMContentLoaded', function () {
+        renderStartupState();
+        var retry = document.getElementById('cf-startup-retry');
+        if (retry) retry.addEventListener('click', function () {
+          window.location.reload();
+        });
+      });
+
+      // Remove somente o worker legado do Flutter desta origem. Outros workers
+      // e os dados locais do usuário são preservados.
+      if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+        navigator.serviceWorker.getRegistrations().then(function (registrations) {
+          return Promise.all(registrations.map(function (registration) {
+            var workers = [registration.active, registration.waiting, registration.installing];
+            var isLegacyFlutter = workers.some(function (worker) {
+              if (!worker) return false;
+              var url = new URL(worker.scriptURL);
+              return url.origin === window.location.origin &&
+                url.pathname === '/flutter_service_worker.js';
+            });
+            return isLegacyFlutter ? registration.unregister() : false;
+          }));
+        }).catch(function (error) {
+          console.warn('Não foi possível remover o service worker legado:', error);
+        });
+      }
+    })();
+  </script>
+
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    Fore more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+  -->
+
+  <!-- jQuery, Bootstrap, Cropper, Stripe e Google Maps são carregados sob
+       demanda (cfLoadCropLibs, buy, cfLoadGoogleMaps) para não atrasar o
+       main.dart.js. -->
+
+  <style>
+    /* ===== Tela de carregamento (visível até o Flutter renderizar) ===== */
+    .loading {
+      --cf-bg: #14275A;
+      --cf-green: #22C982;
+      --cf-yellow: #FFD437;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--cf-bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .loading .cf-load-error[hidden], .loading .cf-bar[hidden] {
+      display: none !important;
+    }
+    .loading .cf-load-error {
+      max-width: 420px;
+      font-size: 16px;
+    }
+    .loading .cf-load-error button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 20px;
+      background: var(--cf-green);
+      color: #102044;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Brilhos coloridos em movimento */
+    .loading .cf-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(clamp(50px, 10vmin, 120px));
+      opacity: .45;
+      will-change: transform;
+    }
+    .loading .cf-glow-1 {
+      width: 60vmax; height: 60vmax;
+      background: var(--cf-green);
+      top: -25vmax; left: -20vmax;
+      animation: cf-drift-1 14s ease-in-out infinite alternate;
+    }
+    .loading .cf-glow-2 {
+      width: 50vmax; height: 50vmax;
+      background: var(--cf-yellow);
+      bottom: -25vmax; right: -18vmax;
+      opacity: .28;
+      animation: cf-drift-2 17s ease-in-out infinite alternate;
+    }
+    .loading .cf-glow-3 {
+      width: 35vmax; height: 35vmax;
+      background: #2f59c9;
+      top: 40%; left: 55%;
+      opacity: .35;
+      animation: cf-drift-3 20s ease-in-out infinite alternate;
+    }
+
+    /* Linhas de campo sutis ao fundo */
+    .loading .cf-field {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 140vmin; height: 140vmin;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: .10;
+    }
+    .loading .cf-field::before,
+    .loading .cf-field::after {
+      content: "";
+      position: absolute;
+      top: 50%; left: 50%;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: cf-pulse 6s ease-in-out infinite;
+    }
+    .loading .cf-field::before { width: 55%; height: 55%; }
+    .loading .cf-field::after  { width: 90%; height: 90%; animation-delay: -3s; }
+    .loading .cf-line {
+      position: absolute;
+      left: 50%; top: -50vh; bottom: -50vh;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, #ffffff 30%, #ffffff 70%, transparent);
+      transform: translateX(-50%);
+    }
+
+    /* Conteúdo central */
+    .loading .cf-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(18px, 3.5vmin, 36px);
+      padding: 24px 16px;
+      max-width: 100%;
+      animation: cf-enter .8s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    /* Logo do campeonato com anel girando */
+    .loading .cf-badge {
+      position: relative;
+      width: clamp(140px, 34vmin, 300px);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      animation: cf-float 4s ease-in-out infinite;
+    }
+    .loading .cf-badge::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--cf-green), var(--cf-yellow), transparent 55%, var(--cf-green));
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+              mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      animation: cf-spin 1.6s linear infinite;
+    }
+    .loading .cf-badge::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 0 60px rgba(34,201,130,.25), inset 0 0 0 1px rgba(255,255,255,.08);
+    }
+    .loading .cf-badge img {
+      position: relative;
+      z-index: 1;
+      width: 72%;
+      height: 72%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,.35));
+    }
+
+    /* Logo padrão Copa Fácil (sem logo do campeonato) */
+    .loading .cf-brand {
+      width: clamp(140px, 24vw, 240px);
+      height: auto;
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,.35));
+      animation: cf-float 4s ease-in-out infinite;
+    }
+
+    .loading .cf-title {
+      margin: 0;
+      max-width: min(90vw, 900px);
+      font-size: clamp(22px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: .01em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0,0,0,.35);
+      overflow-wrap: anywhere;
+    }
+
+    /* Barra de progresso indeterminada */
+    .loading .cf-bar {
+      position: relative;
+      width: clamp(160px, 30vw, 320px);
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      overflow: hidden;
+    }
+    .loading .cf-bar::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 40%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cf-green), var(--cf-yellow));
+      box-shadow: 0 0 16px rgba(255,212,55,.6);
+      animation: cf-slide 1.4s cubic-bezier(.65,0,.35,1) infinite;
+    }
+
+    @keyframes cf-spin   { to { transform: rotate(360deg); } }
+    @keyframes cf-float  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes cf-slide  { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+    @keyframes cf-pulse  { 0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 1; } 50% { transform: translate(-50%,-50%) scale(1.06); opacity: .5; } }
+    @keyframes cf-enter  { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+    @keyframes cf-drift-1 { to { transform: translate(18vw, 14vh) scale(1.15); } }
+    @keyframes cf-drift-2 { to { transform: translate(-16vw, -12vh) scale(1.1); } }
+    @keyframes cf-drift-3 { to { transform: translate(-30vw, -25vh) scale(.85); } }
+
+    @media (max-width: 768px) {
+      .loading .cf-bar { height: 5px; }
+      .loading .cf-glow { opacity: .38; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loading *, .loading *::before, .loading *::after {
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+      }
+      .loading .cf-badge::before { animation: cf-spin 4s linear infinite !important; }
+      .loading .cf-bar::before { animation: none !important; width: 100%; opacity: .7; }
+    }
+ </style>
+
+
+
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122641619-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-122641619-1');
+</script>
+
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+  <meta name="google-signin-client_id" content="1084972798992-cohsp7tt276du6s456e08cpgm7uh8tc3.apps.googleusercontent.com">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="copafacil">
+  
+  <!-- Favicon -->
+  
+  <link rel="icon" type="image/png" sizes="192x192"  href="https://copafacil.b-cdn.net/logo_192.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="https://copafacil.b-cdn.net/logo_96.png">
+
+        <link rel="icon" href="https://copafacil.com/favicon.ico?m=3" sizes="32x32">
+      <link rel="icon" href="https://copafacil.com/genfavicon-32.png?m=3" sizes="32x32">
+      <link rel="icon" href="https://copafacil.com/genfavicon-16.png?m=3" sizes="16x16">
+      <link rel="icon" href="https://copafacil.com/favicon-dark.ico" sizes="32x32" media="(prefers-color-scheme: dark)">
+      <link rel="icon" href="https://copafacil.com/genfavicon-dark-32.png" sizes="32x32" media="(prefers-color-scheme: dark)">
+      <link rel="icon" href="https://copafacil.com/genfavicon-dark-16.png" sizes="16x16" media="(prefers-color-scheme: dark)">
+      <link rel="apple-touch-icon" href="https://copafacil.com/apple-touch-icon-57x57.png" sizes="57x57">
+      <link rel="apple-touch-icon" href="https://copafacil.com/apple-touch-icon-114x114.png" sizes="114x114">
+      <link rel="apple-touch-icon" href="https://copafacil.com/apple-touch-icon-120x120.png" sizes="120x120">
+      <link rel="apple-touch-icon" href="https://copafacil.com/apple-touch-icon-180x180.png" sizes="180x180">
+
+
+    
+  <meta charset="utf-8">
+  <title>Capixabeirão</title>
+  <META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
+  <meta name="theme-color" content="">
+    <meta name="apple-mobile-web-app-status-bar-style" content="">
+
+
+  <link rel="manifest" href="manifest.json">
+        <meta property="og:title" content="Capixabeirão" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://copafacil.com/-5s2nn" />
+        <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Finfo.png?alt=media&amp;token=1&amp;m=1768437867159" />
+        <meta property="og:description" content="Gerenciador de campeonatos, Ligas e Torneios gratuito, com fotos, vídeos e notícias. Crie seu campeonato Agora!" />
+        <meta name="description" content="Gerenciador de campeonatos, Ligas e Torneios gratuito, com fotos, vídeos e notícias. Crie seu campeonato Agora!"/>
+
+
+
+
+  
+ 
+
+
+</head>
+<body>
+
+  <!-- display:none até o CSS do Bootstrap chegar (é carregado sob demanda). -->
+  <div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true" style="display:none">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="img-container">
+            <img style="max-height: 300px;max-width:300px ;" id="image" alt="Picture">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" onClick="done()" data-dismiss="modal">Done!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+
+
+
+  <!-- Add Firebase products that you want to use -->
+
+
+
+  <script id="cf-locale">
+    var requestedLocale = document.documentElement.getAttribute('data-cf-locale');
+    if (requestedLocale) {
+      try {
+        window.localStorage.setItem('locale', requestedLocale);
+      } catch (error) {
+        console.warn('Não foi possível salvar o idioma.', error);
+      }
+    }
+
+    function getLocale() {
+      if (requestedLocale) return requestedLocale;
+      try {
+        return window.localStorage.getItem('locale');
+      } catch (error) {
+        console.warn('Não foi possível ler o idioma.', error);
+        return null;
+      }
+    }
+  </script>
+
+  <script>
+    // ===== Carregamento sob demanda de bibliotecas externas =====
+    var cfLoadedResources = {};
+
+    function cfLoadResource(tag, url, attrs) {
+      if (!cfLoadedResources[url]) {
+        cfLoadedResources[url] = new Promise(function (resolve, reject) {
+          var el = document.createElement(tag);
+          if (tag === 'link') {
+            el.rel = 'stylesheet';
+            el.href = url;
+          } else {
+            el.src = url;
+            el.async = true;
+          }
+          Object.keys(attrs || {}).forEach(function (key) {
+            el.setAttribute(key, attrs[key]);
+          });
+          el.onload = function () { resolve(); };
+          el.onerror = function () {
+            delete cfLoadedResources[url]; // permite tentar de novo
+            el.remove();
+            reject(new Error('Falha ao carregar ' + url));
+          };
+          document.head.appendChild(el);
+        });
+      }
+      return cfLoadedResources[url];
+    }
+
+    var CF_SRI = { crossorigin: 'anonymous', referrerpolicy: 'no-referrer' };
+
+    // Usado pelo app (GoogleMapsReady) antes de mostrar um GoogleMap.
+    function cfLoadGoogleMaps() {
+      if (window.google && window.google.maps) return Promise.resolve();
+      return cfLoadResource('script', 'https://maps.googleapis.com/maps/api/js?key=AIzaSyCZW1MSokZqOfA1plKj4Qg5DGQaCEH7LjA');
+    }
+
+    // jQuery + Bootstrap (modal) + Cropper, usados só no recorte de imagem.
+    var cfCropLibs = null;
+    function cfLoadCropLibs() {
+      if (!cfCropLibs) {
+        cfCropLibs = Promise.all([
+          cfLoadResource('link', 'https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css'),
+          cfLoadResource('link', 'https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css', Object.assign({
+            integrity: 'sha512-0SPWAwpC/17yYyZ/4HSllgaK7/gg9OlVozq8K7rf3J8LvCjYEEIfzzpnA2/SSjpGIunCSD18r3UhvDcu/xncWA=='
+          }, CF_SRI)),
+          cfLoadResource('script', 'https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.0/jquery.min.js').then(function () {
+            return cfLoadResource('script', 'https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js');
+          }),
+          cfLoadResource('script', 'https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js', Object.assign({
+            integrity: 'sha512-ooSWpxJsiXe6t4+PPjCgYmVfr1NS5QXJACcR/FPpsdm6kqG1FmQ2SVyg2RXeVuCRBLr0lWHnWJP6Zs1Efvxzww=='
+          }, CF_SRI))
+        ]).then(cfSetupCropModal).catch(function (error) {
+          cfCropLibs = null;
+          throw error;
+        });
+      }
+      return cfCropLibs;
+    }
+  </script>
+
+  <script  >
+    
+
+  
+
+ 
+        
+      
+
+       
+    
+
+       let uploadCrop;
+
+      let files = [];
+      let index = 0;
+
+      
+  function downloadFile(url) {
+   window.open(url, '_blank').focus();
+  }
+
+     function getBase64(file,r) {
+        var reader = new FileReader();
+        reader.readAsDataURL(file);
+        let that=this;
+        reader.onload = function () {
+          //console.log("tamanho: "+ reader.result.length);
+          r(reader.result);
+        };
+        reader.onerror = function (error) {
+          //console.log('Error: ', error);
+        };
+    }
+
+
+
+  function  getCanvasReduceImage(file,MAX_WIDTH,MAX_HEIGHT,response,crop){
+
+  getBase64(file,(base64)=>{
+
+    var img =  document.createElement("img");
+        //img.style.display="none"
+        //img.id="img-add";
+       // document.body.appendChild(img);
+        var canvas = document.createElement("canvas");
+        img.src=base64;
+        img.onload=()=>{
+                let portrait=true;
+                var width = img.naturalWidth;
+                var height = img.naturalHeight;
+                 if ((width > height && MAX_WIDTH<MAX_HEIGHT)  || (width < height && MAX_WIDTH>MAX_HEIGHT)  ) {
+                      let aux=MAX_WIDTH;
+                      MAX_WIDTH=MAX_HEIGHT;
+                      MAX_HEIGHT=aux;
+                 }
+
+                portrait=height>width;
+                if(crop){
+                      let f=Math.max(MAX_WIDTH/width,MAX_HEIGHT/height);
+                      let wAux=f*width;
+                      let hAux=f*height;
+                      canvas.width = MAX_WIDTH;
+                      canvas.height = MAX_HEIGHT;
+
+                      var ctx = canvas.getContext("2d");
+                      ctx.fillStyle = "black";
+                      ctx.fillRect(0, 0, canvas.width, canvas.height);
+                      ctx.drawImage(img,(Math.max(0,(wAux-MAX_WIDTH))/2)/f,(Math.max(0,(hAux-MAX_HEIGHT))/2)/f,
+                      Math.min(wAux,MAX_WIDTH)/f,Math.min(hAux,MAX_HEIGHT)/f,Math.max(0,(MAX_WIDTH-wAux)/2) ,Math.max(0,(MAX_HEIGHT-hAux)/2),
+                       Math.min(wAux,MAX_WIDTH),Math.min(hAux,MAX_HEIGHT));
+                } else{
+                     let factor=Math.min(MAX_WIDTH/width,MAX_HEIGHT/height);
+                      width *= factor;
+                      height *= factor;
+                      canvas.width = width;
+                      canvas.height = height;
+                      var ctx = canvas.getContext("2d");
+                      ctx.drawImage(img, 0, 0, width, height);
+                }
+
+                response(canvas.toDataURL());
+
+                console.log("w-f "+ width+ " h-f"+height);
+        };
+        });
+  }
+
+  var result1;
+var w11;
+var h11;
+var cropper;
+var fillCrop = false;
+
+function  getCanvasImage(blob,MAX_WIDTH,MAX_HEIGHT,response,fill){
+
+
+var img =  document.createElement("img");
+
+var canvas = document.createElement("canvas");
+img.src=blob;
+img.onload=()=>{
+   var width = img.naturalWidth;
+   var height = img.naturalHeight;
+  canvas.width = MAX_WIDTH;
+   canvas.height = MAX_HEIGHT;
+
+// Na capa, cobre o canvas mesmo se o recorte tiver arredondado um pixel.
+const scaleX = MAX_WIDTH / img.width;
+const scaleY = MAX_HEIGHT / img.height;
+const scale = fill ? Math.max(scaleX, scaleY) : Math.min(scaleX, scaleY);
+       const newWidth = img.width * scale;
+       const newHeight = img.height * scale;
+     const x = (canvas.width - newWidth) / 2;
+     const y = (canvas.height - newHeight) / 2;
+      const ctx = canvas.getContext('2d');
+     ctx.drawImage(img, x, y, newWidth, newHeight);
+   response(canvas.toDataURL());
+};
+
+
+}
+
+
+function done(){
+canvas = cropper.getCroppedCanvas({
+width: w11,
+height: h11,
+});
+getCanvasImage(canvas.toDataURL(),w11,h11,(r)=>{
+
+                                      result1(r);
+                                 },fillCrop)
+
+// console.log();
+// result1(canvas.toDataURL());
+}
+
+  // Chamado uma vez, quando jQuery/Bootstrap/Cropper terminam de carregar.
+  function cfSetupCropModal() {
+          var image = document.getElementById('image');
+          var cropBoxData;
+          var canvasData;
+
+          $('#modal').on('shown.bs.modal', function () {
+            cropper = new Cropper(image, {
+              // A capa começa com o maior recorte possível na proporção final.
+              autoCropArea: fillCrop ? 1 : 0.5,
+              initialAspectRatio:w11/h11,
+              ...(fillCrop ? { aspectRatio: w11/h11, viewMode: 1 } : {}),
+              ready: function () {
+                //Should set crop box data first here
+                cropper.setCropBoxData(cropBoxData).setCanvasData(canvasData);
+              }
+            });
+          }).on('hidden.bs.modal', function () {
+
+
+
+
+            cropper.destroy();
+          });
+  }
+
+
+  function selectImage(result,w,h,format1,multiple,fill){
+                result1 = result;
+                w11 = w;
+                h11 = h;
+                fillCrop = fill === true;
+                  index = 0;
+                  files = [];
+
+                  // Começa a baixar as bibliotecas do recorte enquanto o
+                  // usuário escolhe o arquivo; o click() precisa continuar
+                  // síncrono para o navegador não bloquear o seletor.
+                  if (!multiple) cfLoadCropLibs().catch(function () {});
+
+                                    var input = document.createElement('input');
+                                    input.type = 'file';
+                                    if(multiple){
+                                      input.multiple = 'multiple'
+                                    }
+                                    input.click();
+                                    input.onchange = () => {
+                                        if(input.files.length > 1){
+                                          let i = 0;
+                                          let f = ()=>{
+                                            if(i<input.files.length){
+                                              getCanvasReduceImage(input.files[i],w,h,(r)=>{
+                                                   result(r);
+                                                   i++;
+                                                   f();
+                                              },true)
+                                            }
+                                          }
+
+                                          f();
+
+                                        }else{
+                                            var reader = new FileReader();
+                                            reader.onload = function (e) {
+                                              cfLoadCropLibs().then(function () {
+                                                    $('#image')
+                                              .attr('src', e.target.result);
+                                              $('#modal').modal('toggle')
+                                              }).catch(function (error) {
+                                                console.error(error);
+                                                alert('Não foi possível abrir o recorte da imagem. Verifique sua conexão e tente novamente.');
+                                              });
+                                            };
+                                            reader.readAsDataURL(input.files[0]);
+                                        }
+                                    }
+  }
+
+
+
+ 
+
+    
+
+      function buy(code,url,uid,annual) {
+        console.log(uid);
+        console.log(code);
+        console.log(url);
+
+        // O Stripe.js só é baixado na hora da compra.
+        cfLoadResource('script', 'https://js.stripe.com/v3').then(function () {
+        var stripe = Stripe(   'pk_live_ozalLVJlDUw1GYjiVTAZKX8T' || 'pk_test_J1fKWwGPZljcV51j1vundmXM' );
+                return stripe.redirectToCheckout({
+                  lineItems: [{
+                    price:  code,
+                    quantity: 1
+                  }],
+                  clientReferenceId:uid,
+                  mode:  annual ? 'payment' :'subscription',
+                  successUrl: url,
+                  cancelUrl: url
+                });
+        }).catch(function (error) {
+          console.error(error);
+          alert('Não foi possível abrir o pagamento. Verifique sua conexão e tente novamente.');
+        });
+    }
+
+
+
+  </script>
+
+
+  <div class="loading loading2 background">
+    <div class="cf-glow cf-glow-1"></div>
+    <div class="cf-glow cf-glow-2"></div>
+    <div class="cf-glow cf-glow-3"></div>
+    <div class="cf-field"><span class="cf-line"></span></div>
+
+    <div class="cf-content">
+      
+        <div class="cf-badge">
+          <img src="https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Finfo.png?alt=media&amp;token=1&amp;m=1768437867159" alt="" onerror="this.onerror=null;this.src='https://copafacil.com/logo_site.png';">
+        </div>
+        <h1 class="cf-title">Capixabeirão</h1>
+      
+      <div class="cf-bar" role="progressbar" aria-label="Carregando"></div>
+      <div class="cf-load-error" role="alert" hidden>
+        <p>Não foi possível iniciar o aplicativo. Verifique sua conexão e tente novamente.</p>
+        <button id="cf-startup-retry" type="button">Tentar novamente</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  
+
+  <style>
+    label.cabinet{
+        display: block;
+        cursor: pointer;
+    }
+    label.cabinet input.file{
+        position: relative;
+        height: 100%;
+        width: auto;
+        opacity: 0;
+        -moz-opacity: 0;
+    filter:progid:DXImageTransform.Microsoft.Alpha(opacity=0);
+    margin-top:-30px;
+    }
+
+    #upload-demo{
+        width: 250px;
+        height: 250px;
+    padding-bottom:25px;
+    }
+
+    
+    #upload-demo img{
+         -webkit-user-drag: none;
+   -khtml-user-drag: none;
+   -moz-user-drag: none;
+      -o-user-drag: none;
+     user-drag: none;
+    }
+
+
+
+</style>
+
+
+
+
+
+
+
+    
+
+  <script id="cf-flutter-main" defer crossorigin="anonymous" src="https://copafacil.b-cdn.net/main.dart.js?v=1796666441432" type="application/javascript"></script>
+</body>
+</html>
