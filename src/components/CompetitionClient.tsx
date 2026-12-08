@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { ClubBadge } from "@/components/ClubBadge";
 import { KnockoutBracket } from "@/components/KnockoutBracket";
 import { generateRoundRobinSchedule } from "@/domain/competition/scheduler";
+import { createSeededKnockoutOpening, selectGroupQualifiers } from "@/domain/competition/group-to-knockout";
 import { calculateStandings } from "@/domain/competition/standings";
 import type { CompetitionRecord, Regulation } from "@/domain/competition/types";
 import { simulateBatchMatches, type ClubStrengthProfile } from "@/domain/simulation/engine";
@@ -162,6 +163,13 @@ export function CompetitionClient({
       zones: UniverseSeason["zones"];
       legs: "single" | "double";
     }>;
+  } | null>(null);
+  const [knockoutQualifiersPerGroup, setKnockoutQualifiersPerGroup] = useState(4);
+  const [knockoutTwoLegged, setKnockoutTwoLegged] = useState(true);
+  const [knockoutError, setKnockoutError] = useState<string | null>(null);
+  const [knockoutPreview, setKnockoutPreview] = useState<{
+    season: UniverseSeason;
+    qualifierNames: string[];
   } | null>(null);
 
   // New Rule form state
@@ -583,6 +591,102 @@ export function CompetitionClient({
     setRoundIdx(0);
   }
 
+  function handlePrepareKnockout() {
+    setKnockoutError(null);
+    if (primaryPhase.format !== "groups") return;
+    if (knockoutPhases.length > 0) {
+      setKnockoutError("Esta edição já possui uma fase mata-mata.");
+      return;
+    }
+
+    try {
+      const qualifiers = selectGroupQualifiers(
+        primaryPhase.participants.map((participant) => ({
+          id: participant.teamExternalId,
+          group: participant.group,
+        })),
+        currentMatches.map((match) => ({
+          id: match.id,
+          group: match.group,
+          homeId: match.homeTeamId,
+          awayId: match.awayTeamId,
+          homeScore: match.homeScore,
+          awayScore: match.awayScore,
+          status: match.status,
+        })),
+        knockoutQualifiersPerGroup,
+        { ...BASE_REGULATION, legs: primaryPhase.twoLegged ? "double" : "single" },
+      );
+      const opening = createSeededKnockoutOpening(qualifiers, {
+        twoLegged: knockoutTwoLegged,
+        seed: Number.parseInt(selectedYear, 10) || seed,
+      });
+      const participantById = new Map(primaryPhase.participants.map((participant) => [participant.teamExternalId, participant]));
+      const qualifiedParticipants = qualifiers.map((qualifier) => ({
+        ...participantById.get(qualifier.participantId)!,
+        group: null,
+      }));
+      const newId = `auto-${primaryPhase.competitionKey}-${selectedYear}-knockout`;
+      const roundName = opening[0]?.roundName ?? "Mata-Mata";
+      const roundId = `${newId}-r-1`;
+      const matches: UniverseMatch[] = opening.map((match, index) => {
+        const home = match.homeId ? participantById.get(match.homeId) : null;
+        const away = match.awayId ? participantById.get(match.awayId) : null;
+        return {
+          id: `${newId}-m-${index + 1}`,
+          roundId,
+          roundName,
+          group: null,
+          homeTeamId: match.homeId ?? "",
+          awayTeamId: match.awayId ?? match.homeId ?? "",
+          homeClubId: home?.clubId ?? "",
+          awayClubId: away?.clubId ?? home?.clubId ?? "",
+          homeScore: null,
+          awayScore: null,
+          homePenalties: null,
+          awayPenalties: null,
+          status: match.status,
+          title: `Confronto ${match.tieIndex}${knockoutTwoLegged && match.status !== "bye" ? ` · Jogo ${match.leg}` : ""}`,
+        };
+      });
+      const season: UniverseSeason = {
+        id: newId,
+        competitionKey: primaryPhase.competitionKey,
+        competitionName,
+        scope: primaryPhase.scope,
+        federationCode,
+        label: `${competitionName} ${selectedYear} — Mata-Mata`,
+        divisionName: primaryPhase.divisionName,
+        format: "knockout",
+        twoLegged: knockoutTwoLegged,
+        zones: { first: 0, first2: 0, last: 0, last2: 0 },
+        participants: qualifiedParticipants,
+        rounds: [{ id: roundId, name: roundName, number: 1 }],
+        matches,
+      };
+      setKnockoutPreview({
+        season,
+        qualifierNames: qualifiers.map((qualifier) => {
+          const participant = participantById.get(qualifier.participantId);
+          return `${qualifier.group}${qualifier.position} · ${participant?.name ?? qualifier.participantId}`;
+        }),
+      });
+    } catch (error) {
+      setKnockoutError(error instanceof Error ? error.message : "Não foi possível gerar o mata-mata.");
+    }
+  }
+
+  function handleConfirmKnockout() {
+    if (!knockoutPreview) return;
+    const created = knockoutPreview.season;
+    setSeasonsList((previous) => [created, ...previous]);
+    setMatchesByPhase((previous) => ({ ...previous, [created.id]: created.matches }));
+    setRulesByPhase((previous) => ({ ...previous, [created.id]: [] }));
+    setKnockoutPreview(null);
+    setActivePhaseIdx(1);
+    setRoundIdx(0);
+  }
+
   function exportCsv() {
     const header = "Pos,Clube,P,J,V,E,D,GP,GC,SG,Aproveitamento";
     const lines = standings.map(
@@ -819,6 +923,81 @@ export function CompetitionClient({
               </div>
             ))}
           </div>
+        </section>
+      )}
+
+      {primaryPhase.format === "groups" && knockoutPhases.length === 0 && (
+        <section className="sports-card p-5 space-y-4 border" style={{ borderColor: "var(--gold)" }}>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="space-y-1">
+              <h2 className="text-sm font-extrabold uppercase tracking-wider" style={{ color: "var(--gold)" }}>
+                Próxima fase: mata-mata
+              </h2>
+              <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+                Gere a chave usando a classificação final de cada grupo. A confirmação só é liberada quando todos os jogos terminarem.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-end gap-3">
+              <label className="space-y-1 text-xs font-bold">
+                <span className="block" style={{ color: "var(--text-muted)" }}>Classificados por grupo</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={Math.max(1, ...groupsList.map((group) => primaryPhase.participants.filter((participant) => participant.group === group).length))}
+                  value={knockoutQualifiersPerGroup}
+                  onChange={(event) => setKnockoutQualifiersPerGroup(Math.max(1, Number.parseInt(event.target.value, 10) || 1))}
+                  className="w-24 border rounded px-3 py-2"
+                  style={{ background: "var(--surface-muted)", borderColor: "var(--border)" }}
+                />
+              </label>
+              <label className="flex items-center gap-2 px-3 py-2 border rounded text-xs font-bold" style={{ borderColor: "var(--border)" }}>
+                <input
+                  type="checkbox"
+                  checked={knockoutTwoLegged}
+                  onChange={(event) => setKnockoutTwoLegged(event.target.checked)}
+                />
+                Ida e volta
+              </label>
+              <button
+                type="button"
+                onClick={handlePrepareKnockout}
+                className="px-4 py-2 rounded-md text-xs font-extrabold cursor-pointer"
+                style={{ background: "var(--gold)", color: "#111" }}
+              >
+                Gerar prévia do mata-mata
+              </button>
+            </div>
+          </div>
+
+          {knockoutError && (
+            <div className="rounded-md border border-red-500/50 bg-red-500/10 px-3 py-2 text-xs text-red-300" role="alert">
+              {knockoutError}
+            </div>
+          )}
+
+          {knockoutPreview && (
+            <div className="rounded-lg border p-4 space-y-3" style={{ borderColor: "var(--accent)", background: "var(--surface-muted)" }}>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="font-extrabold">Prévia: {knockoutPreview.season.rounds[0]?.name}</div>
+                  <div className="text-xs" style={{ color: "var(--text-muted)" }}>
+                    {knockoutPreview.qualifierNames.length} classificados · {knockoutPreview.season.matches.length} jogos/BYEs na rodada inicial
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <button type="button" onClick={handleConfirmKnockout} className="px-4 py-2 rounded text-xs font-extrabold cursor-pointer" style={{ background: "var(--accent)", color: "#fff" }}>
+                    Confirmar e criar mata-mata
+                  </button>
+                  <button type="button" onClick={() => setKnockoutPreview(null)} className="px-3 py-2 rounded border text-xs font-bold cursor-pointer" style={{ borderColor: "var(--border)" }}>
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1 text-xs" style={{ color: "var(--text-muted)" }}>
+                {knockoutPreview.qualifierNames.map((name) => <div key={name}>{name}</div>)}
+              </div>
+            </div>
+          )}
         </section>
       )}
 

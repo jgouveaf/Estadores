@@ -9,6 +9,7 @@ import {
 import { calculateStandings } from "./standings";
 import type { Regulation } from "./types";
 import { simulateBatchMatches, simulateMatch } from "../simulation/engine";
+import { createSeededKnockoutOpening, selectGroupQualifiers } from "./group-to-knockout";
 
 const baseReg: Regulation = {
   format: "league",
@@ -90,6 +91,22 @@ describe("Competition engine", () => {
       { homeId: "B", awayId: "A", homeScore: 1, awayScore: 0, homePenalties: 5, awayPenalties: 4 },
     );
     expect(tiePen).toEqual({ winnerId: "B", decidedBy: "penalties" });
+  });
+
+  it("only creates a knockout after every group match is complete", () => {
+    const participants = ["A1", "A2", "B1", "B2"].map((id) => ({ id, group: id[0] }));
+    const matches = [
+      { id: "a", group: "A", homeId: "A1", awayId: "A2", homeScore: 2, awayScore: 0, status: "played" as const },
+      { id: "b", group: "B", homeId: "B1", awayId: "B2", homeScore: null, awayScore: null, status: "scheduled" as const },
+    ];
+
+    expect(() => selectGroupQualifiers(participants, matches, 1, baseReg)).toThrow("1 partida(s) pendente(s)");
+    const completed = matches.map((match) =>
+      match.id === "b" ? { ...match, homeScore: 1, awayScore: 0, status: "played" as const } : match,
+    );
+    const qualifiers = selectGroupQualifiers(participants, completed, 1, baseReg);
+    expect(qualifiers.map((qualifier) => qualifier.participantId)).toEqual(["A1", "B1"]);
+    expect(createSeededKnockoutOpening(qualifiers, { twoLegged: false, seed: 2026 })).toHaveLength(1);
   });
 
   it("simulates deterministically with seed and allows upsets", () => {
