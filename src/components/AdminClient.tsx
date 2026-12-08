@@ -15,10 +15,17 @@ export function AdminClient({
   clubs,
   federations,
   competitions,
+  qualificationQuotas,
 }: {
   clubs: UniverseClub[];
   federations: string[];
   competitions: Array<{ key: string; name: string; federationCode: string | null }>;
+  qualificationQuotas: Array<{
+    editionYear: number;
+    federationCode: string;
+    directSlots: number;
+    playoffSlots: number;
+  }>;
 }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -312,6 +319,37 @@ export function AdminClient({
             Entrar como Admin
           </button>
         </form>
+      </section>
+
+      <section className="sports-card p-5 space-y-4">
+        <div>
+          <h2 className="text-base font-extrabold">Vagas Estaduais → Estadores / Repescagem</h2>
+          <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
+            Cotas observadas nas listas reais de participantes. Entradas INTL não entram nesta distribuição.
+          </p>
+        </div>
+        <div className="sports-table-wrap">
+          <table className="w-full text-xs border-collapse">
+            <thead>
+              <tr className="border-b text-left uppercase" style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}>
+                <th className="p-2">Edição</th>
+                <th className="p-2">Federação</th>
+                <th className="p-2 text-center">Diretas</th>
+                <th className="p-2 text-center">Repescagem</th>
+              </tr>
+            </thead>
+            <tbody>
+              {qualificationQuotas.map((quota) => (
+                <tr key={`${quota.editionYear}-${quota.federationCode}`} className="border-b" style={{ borderColor: "var(--border)" }}>
+                  <td className="p-2 font-bold">{quota.editionYear}</td>
+                  <td className="p-2 font-extrabold">{quota.federationCode}</td>
+                  <td className="p-2 text-center" style={{ color: "var(--accent)" }}>{quota.directSlots}</td>
+                  <td className="p-2 text-center" style={{ color: "var(--gold)" }}>{quota.playoffSlots}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       {/* Season Builder */}

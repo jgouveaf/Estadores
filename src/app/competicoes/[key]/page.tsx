@@ -3,6 +3,7 @@ import { CompetitionClient } from "@/components/CompetitionClient";
 import { SiteShell } from "@/components/SiteShell";
 import { officialSources } from "@/data/sources";
 import { loadUniverseDataset } from "@/lib/universe-data";
+import { loadPersistedCompetitionState } from "@/lib/supabase/competition-state";
 
 export const instant = false;
 
@@ -19,7 +20,8 @@ export default async function CompetitionDetailPage({
   if (!source) notFound();
 
   const dataset = await loadUniverseDataset();
-  const seasons = dataset.seasons.filter((s) => s.competitionKey === key);
+  const sourceSeasons = dataset.seasons.filter((s) => s.competitionKey === key);
+  const seasons = await loadPersistedCompetitionState(key, sourceSeasons);
 
   return (
     <SiteShell>

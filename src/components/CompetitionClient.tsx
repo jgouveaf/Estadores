@@ -10,6 +10,7 @@ import { calculateStandings } from "@/domain/competition/standings";
 import type { CompetitionRecord, Regulation } from "@/domain/competition/types";
 import { simulateBatchMatches, type ClubStrengthProfile } from "@/domain/simulation/engine";
 import { groupSeasonsByCategoryAndYear, parseCategoryAndYear } from "@/lib/season-grouping";
+import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import type { UniverseMatch, UniverseSeason } from "@/lib/universe-data";
 
 interface ChangeLogEntry {
@@ -150,6 +151,7 @@ export function CompetitionClient({
   const [seed, setSeed] = useState(2026);
   const [pendingPreview, setPendingPreview] = useState<{ phaseId: string; matches: UniverseMatch[] } | null>(null);
   const [history, setHistory] = useState<ChangeLogEntry[]>([]);
+  const [persistenceStatus, setPersistenceStatus] = useState<string | null>(null);
 
   // New Season Auto-Generation Modal/Preview
   const [newSeasonPreview, setNewSeasonPreview] = useState<{
@@ -676,9 +678,62 @@ export function CompetitionClient({
     }
   }
 
-  function handleConfirmKnockout() {
+  async function persistMatchResults() {
+    const supabase = createBrowserSupabaseClient();
+    if (!supabase) {
+      setPersistenceStatus("Supabase não está configurado neste ambiente.");
+      return;
+    }
+    setPersistenceStatus("Salvando resultados...");
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user || user.app_metadata?.role !== "admin") {
+      setPersistenceStatus("Entre como administrador no Painel Admin antes de salvar.");
+      return;
+    }
+    const { error } = await supabase.from("match_result_overrides").upsert(
+      currentMatches.map((match) => ({
+        external_match_id: match.id,
+        competition_key: primaryPhase.competitionKey,
+        season_external_id: primaryPhase.id,
+        status: match.status,
+        home_score: match.homeScore,
+        away_score: match.awayScore,
+        home_penalties: match.homePenalties,
+        away_penalties: match.awayPenalties,
+        reason: "Alteração confirmada pela interface administrativa",
+        changed_by: user.id,
+        updated_at: new Date().toISOString(),
+      })),
+      { onConflict: "external_match_id" },
+    );
+    setPersistenceStatus(error ? `Erro ao salvar: ${error.message}` : "Resultados salvos permanentemente.");
+  }
+
+  async function handleConfirmKnockout() {
     if (!knockoutPreview) return;
     const created = knockoutPreview.season;
+    const supabase = createBrowserSupabaseClient();
+    if (!supabase) {
+      setKnockoutError("Supabase não está configurado neste ambiente.");
+      return;
+    }
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user || user.app_metadata?.role !== "admin") {
+      setKnockoutError("Entre como administrador no Painel Admin antes de criar o mata-mata.");
+      return;
+    }
+    const { error } = await supabase.from("managed_phases").upsert({
+      external_phase_id: created.id,
+      competition_key: created.competitionKey,
+      edition_year: Number.parseInt(selectedYear, 10),
+      payload: created,
+      created_by: user.id,
+      updated_at: new Date().toISOString(),
+    }, { onConflict: "external_phase_id" });
+    if (error) {
+      setKnockoutError(`Não foi possível salvar o mata-mata: ${error.message}`);
+      return;
+    }
     setSeasonsList((previous) => [created, ...previous]);
     setMatchesByPhase((previous) => ({ ...previous, [created.id]: created.matches }));
     setRulesByPhase((previous) => ({ ...previous, [created.id]: [] }));
@@ -1024,6 +1079,14 @@ export function CompetitionClient({
               </button>
               <button
                 type="button"
+                onClick={persistMatchResults}
+                style={{ background: "var(--gold)", color: "#111" }}
+                className="px-3 py-2 rounded-md text-xs font-extrabold cursor-pointer"
+              >
+                Salvar alterações
+              </button>
+              <button
+                type="button"
                 onClick={() =>
                   handleSimulateSubset(
                     new Set(currentMatches.filter((m) => m.status === "scheduled").map((m) => m.id)),
@@ -1045,6 +1108,11 @@ export function CompetitionClient({
               </button>
             </div>
           </div>
+          {persistenceStatus && (
+            <div className="text-xs font-semibold" role="status" style={{ color: "var(--text-muted)" }}>
+              {persistenceStatus}
+            </div>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
             <label className="space-y-1">

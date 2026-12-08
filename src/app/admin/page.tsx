@@ -2,6 +2,7 @@ import { AdminClient } from "@/components/AdminClient";
 import { SiteShell } from "@/components/SiteShell";
 import { officialSources } from "@/data/sources";
 import { loadUniverseDataset } from "@/lib/universe-data";
+import { createClient } from "@/lib/supabase/server";
 
 export const instant = false;
 
@@ -12,10 +13,28 @@ export default async function AdminPage() {
   const competitions = officialSources
     .filter((s) => s.kind !== "award")
     .map((s) => ({ key: s.key, name: s.name, federationCode: s.federationCode ?? null }));
+  const supabase = await createClient();
+  const { data: quotaRows } = supabase
+    ? await supabase
+        .from("federation_qualification_quotas")
+        .select("edition_year,direct_slots,playoff_slots,federations!inner(code)")
+        .order("edition_year", { ascending: false })
+    : { data: [] };
+  const qualificationQuotas = (quotaRows ?? []).map((row) => ({
+    editionYear: row.edition_year,
+    federationCode: row.federations[0]?.code ?? "?",
+    directSlots: row.direct_slots,
+    playoffSlots: row.playoff_slots,
+  }));
 
   return (
     <SiteShell>
-      <AdminClient clubs={sortedClubs} federations={federations} competitions={competitions} />
+      <AdminClient
+        clubs={sortedClubs}
+        federations={federations}
+        competitions={competitions}
+        qualificationQuotas={qualificationQuotas}
+      />
     </SiteShell>
   );
 }
