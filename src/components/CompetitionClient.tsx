@@ -44,7 +44,7 @@ const BASE_REGULATION: Regulation = {
 
 const DESTINATION_OPTIONS = [
   "Estadores (Direto)",
-  "Repescagem",
+  "Pré-Estadores",
   "Copa da Federação",
   "Série A (Acesso)",
   "Série B (Rebaixamento)",
@@ -69,7 +69,7 @@ function buildInitialSlotRules(phase: UniverseSeason): QualificationSlotRule[] {
       id: "rule-playoff",
       fromPos: phase.zones.first + 1,
       toPos: phase.zones.first + phase.zones.first2,
-      destination: "Repescagem",
+      destination: "Pré-Estadores",
       color: "var(--zone-playoff)",
     });
   }
@@ -1510,7 +1510,7 @@ export function CompetitionClient({
           <div>
             <h2 className="text-base font-extrabold">Regulamento & Vagas por Posição</h2>
             <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
-              Defina quais posições se classificam para Estadores, Repescagem, Acesso ou Rebaixamento.
+              Defina quais posições se classificam para Estadores, Pré-Estadores, Copa da Federação, Acesso ou Rebaixamento.
             </p>
           </div>
 
@@ -1597,7 +1597,7 @@ export function CompetitionClient({
                 className="w-full border rounded px-2 py-1.5 font-semibold"
               >
                 <option value="var(--zone-direct)">Azul (Direto/Acesso)</option>
-                <option value="var(--zone-playoff)">Ciano (Repescagem)</option>
+                <option value="var(--zone-playoff)">Ciano (Pré-Estadores)</option>
                 <option value="var(--zone-relegation)">Vermelho (Rebaixamento)</option>
                 <option value="var(--gold)">Dourado (Título/Especial)</option>
               </select>

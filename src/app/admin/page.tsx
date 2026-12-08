@@ -17,14 +17,15 @@ export default async function AdminPage() {
   const { data: quotaRows } = supabase
     ? await supabase
         .from("federation_qualification_quotas")
-        .select("edition_year,direct_slots,playoff_slots,federations!inner(code)")
+        .select("edition_year,direct_slots,pre_estadores_slots,federation_cup_slots,federations!inner(code)")
         .order("edition_year", { ascending: false })
     : { data: [] };
   const qualificationQuotas = (quotaRows ?? []).map((row) => ({
     editionYear: row.edition_year,
     federationCode: row.federations[0]?.code ?? "?",
     directSlots: row.direct_slots,
-    playoffSlots: row.playoff_slots,
+    playoffSlots: row.pre_estadores_slots,
+    federationCupSlots: row.federation_cup_slots,
   }));
 
   return (

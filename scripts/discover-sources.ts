@@ -13,7 +13,7 @@ async function discover() {
   const outputDir = path.join(process.cwd(), "data", "raw", "discovery");
   await mkdir(outputDir, { recursive: true });
   const records = [];
-  for (const source of officialSources) {
+  for (const source of officialSources.filter((item) => item.url.startsWith("http"))) {
     try {
       const response = await fetch(source.url, { redirect: "follow", headers: { "user-agent": "UniversoEstadoresMigration/0.1 (authorized public-source audit)" } });
       const body = await response.text();

@@ -157,7 +157,7 @@ describe("Competition engine", () => {
         },
         {
           id: "rep",
-          name: "Repescagem",
+          name: "Pré-Estadores",
           kind: "qualification_playoff",
           fromPosition: 3,
           toPosition: 3,
@@ -182,5 +182,29 @@ describe("Competition engine", () => {
     expect(preview.championId).toBe("A");
     expect(preview.internationalIds).toEqual(["B", "C", "D"]);
     expect(preview.relegatedIds).toEqual(["E"]);
+  });
+
+  it("allocates the Copa da Federação after Estadores and Pré-Estadores slots", () => {
+    const standings = calculateStandings(
+      ["A", "B", "C", "D", "E"],
+      [
+        { id: "1", homeId: "A", awayId: "E", homeScore: 4, awayScore: 0, status: "played" },
+        { id: "2", homeId: "B", awayId: "D", homeScore: 2, awayScore: 0, status: "played" },
+        { id: "3", homeId: "C", awayId: "D", homeScore: 1, awayScore: 0, status: "played" },
+      ],
+      baseReg,
+    );
+    const preview = resolveSeasonTransitions(standings, [
+      { id: "direct", name: "Estadores", kind: "qualification_direct", fromPosition: 1, toPosition: 1, targetCompetitionKey: "estadores", priority: 1 },
+      { id: "pre", name: "Pré-Estadores", kind: "qualification_playoff", fromPosition: 2, toPosition: 2, targetCompetitionKey: "repescagem", priority: 2 },
+      { id: "cup", name: "Copa da Federação", kind: "qualification_secondary", fromPosition: 3, toPosition: 4, targetCompetitionKey: "copa-da-federacao", priority: 3 },
+    ]);
+
+    expect(preview.slots.map((slot) => slot.targetCompetitionKey)).toEqual([
+      "estadores",
+      "repescagem",
+      "copa-da-federacao",
+      "copa-da-federacao",
+    ]);
   });
 });

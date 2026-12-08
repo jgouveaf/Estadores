@@ -25,6 +25,7 @@ export function AdminClient({
     federationCode: string;
     directSlots: number;
     playoffSlots: number;
+    federationCupSlots: number;
   }>;
 }) {
   const [email, setEmail] = useState("");
@@ -323,7 +324,7 @@ export function AdminClient({
 
       <section className="sports-card p-5 space-y-4">
         <div>
-          <h2 className="text-base font-extrabold">Vagas Estaduais → Estadores / Repescagem</h2>
+          <h2 className="text-base font-extrabold">Vagas Estaduais → Competições Internacionais</h2>
           <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
             Cotas observadas nas listas reais de participantes. Entradas INTL não entram nesta distribuição.
           </p>
@@ -335,7 +336,8 @@ export function AdminClient({
                 <th className="p-2">Edição</th>
                 <th className="p-2">Federação</th>
                 <th className="p-2 text-center">Diretas</th>
-                <th className="p-2 text-center">Repescagem</th>
+                <th className="p-2 text-center">Pré-Estadores</th>
+                <th className="p-2 text-center">Copa da Federação</th>
               </tr>
             </thead>
             <tbody>
@@ -345,6 +347,7 @@ export function AdminClient({
                   <td className="p-2 font-extrabold">{quota.federationCode}</td>
                   <td className="p-2 text-center" style={{ color: "var(--accent)" }}>{quota.directSlots}</td>
                   <td className="p-2 text-center" style={{ color: "var(--gold)" }}>{quota.playoffSlots}</td>
+                  <td className="p-2 text-center text-cyan-300">{quota.federationCupSlots}</td>
                 </tr>
               ))}
             </tbody>
@@ -439,7 +442,7 @@ export function AdminClient({
             />
           </label>
           <label className="space-y-1">
-            <span className="font-bold">Vagas Repescagem</span>
+            <span className="font-bold">Vagas Pré-Estadores</span>
             <input
               type="number"
               min={0}

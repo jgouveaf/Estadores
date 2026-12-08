@@ -3,7 +3,7 @@ import type { StandingRow } from "./types";
 export interface QualificationRuleSpec {
   id: string;
   name: string;
-  kind: "qualification_direct" | "qualification_playoff" | "promotion" | "relegation";
+  kind: "qualification_direct" | "qualification_playoff" | "qualification_secondary" | "promotion" | "relegation";
   fromPosition: number;
   toPosition: number;
   targetCompetitionKey: string;
@@ -53,7 +53,9 @@ export function resolveSeasonTransitions(
       if (row.position < rule.fromPosition) continue;
       if (filled >= needed) break;
 
-      const isIntl = rule.kind === "qualification_direct" || rule.kind === "qualification_playoff";
+      const isIntl = rule.kind === "qualification_direct"
+        || rule.kind === "qualification_playoff"
+        || rule.kind === "qualification_secondary";
       if (isIntl && assignedInternational.has(row.participantId)) {
         if (rule.redistributeIfAlreadyQualified) {
           continue;
@@ -83,7 +85,11 @@ export function resolveSeasonTransitions(
     promotedIds: slots.filter((s) => s.kind === "promotion").map((s) => s.participantId),
     relegatedIds: slots.filter((s) => s.kind === "relegation").map((s) => s.participantId),
     internationalIds: slots
-      .filter((s) => s.kind === "qualification_direct" || s.kind === "qualification_playoff")
+      .filter((s) =>
+        s.kind === "qualification_direct"
+        || s.kind === "qualification_playoff"
+        || s.kind === "qualification_secondary",
+      )
       .map((s) => s.participantId),
   };
 }

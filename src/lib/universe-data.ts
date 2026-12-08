@@ -104,7 +104,19 @@ export const loadUniverseDataset = cache(async (): Promise<UniverseDataset> => {
   const filePath = path.join(process.cwd(), "data", "normalized", "universe.json");
   try {
     const raw = await readFile(filePath, "utf8");
-    return JSON.parse(raw) as UniverseDataset;
+    const dataset = JSON.parse(raw) as UniverseDataset;
+    return {
+      ...dataset,
+      seasons: dataset.seasons.map((season) =>
+        season.competitionKey === "repescagem"
+          ? {
+              ...season,
+              competitionName: "Pré-Estadores",
+              label: season.label.replace(/^Repescagem/, "Pré-Estadores"),
+            }
+          : season,
+      ),
+    };
   } catch {
     return { generatedAt: "", clubs: [], seasons: [] };
   }
