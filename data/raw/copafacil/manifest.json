@@ -1,0 +1,2033 @@
+{
+  "extractorVersion": "0.2.0",
+  "capturedAt": "2026-12-08T00:12:24.899Z",
+  "summaries": [
+    {
+      "key": "paulisteirao",
+      "name": "Paulisteirão",
+      "kind": "league",
+      "federationCode": "SP",
+      "eventId": "-edfpx",
+      "title": "Paulisteirão",
+      "teamsCount": 60,
+      "phasesCount": 10,
+      "roundsCount": 277,
+      "matchesCount": 2778,
+      "groupsCount": 0,
+      "byesCount": 8,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 413,
+          "sha256": "5919987502861f235bcf559ab243bf656d1ab18b6378adf093643e20bb686944",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 62379,
+          "sha256": "2869310262d7291ecc043b18058c6bc8cfe20869035bae5ae5d1fc54471da720",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 1254,
+          "sha256": "c9ec38ad5ded6422c8b9a6904fc385a35b003704f3352557f36917046299a59a",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 21804,
+          "sha256": "2415c619830379c0f48785a553e2da67e264b03bbfa79309cda25cb93a5f5899",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 454424,
+          "sha256": "69221fb84544c5cef1297a3dcfffac85239c1fdfcf102061f8f924ae9f561ba7",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "cariocazao",
+      "name": "Cariocazão",
+      "kind": "league",
+      "federationCode": "RJ",
+      "eventId": "-s815c",
+      "title": "Cariocazão",
+      "teamsCount": 34,
+      "phasesCount": 3,
+      "roundsCount": 89,
+      "matchesCount": 851,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 411,
+          "sha256": "78d1f3d819255aa436ff556e71aea04fa3adffadd7e624905a11590af923230d",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 16487,
+          "sha256": "901fd03fd493b00fe7f81bee3abd1d09d8c4ea69a8f6fb27b0ac4137b1d4f707",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 352,
+          "sha256": "410f734271286fddd5f740812b7de74ff4147eea6ca2cd091e73b22071632963",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 7005,
+          "sha256": "96f273da32e09c50bde1e0449aa31bd602dcfe37e2bbc7df305c6857861798d0",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 134743,
+          "sha256": "d7c388f34c39b61f246934078f2e890d0c33e4e0f39ecd40e812e0903d03a258",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "mineirao",
+      "name": "Mineirão",
+      "kind": "league",
+      "federationCode": "MG",
+      "eventId": "-3u833",
+      "title": "Mineirão",
+      "teamsCount": 24,
+      "phasesCount": 3,
+      "roundsCount": 55,
+      "matchesCount": 330,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 419,
+          "sha256": "355c1ec62d4ffd99c3c354bcf21aa9b96d5d224c7041574701dad4c1e295030c",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 11473,
+          "sha256": "c243b231f3137e7e1863d9492532a547e09d79af60d8bb5335be96ba6e9fccc5",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 352,
+          "sha256": "50775319afad2b7238e95b2e7019461791a80a3de0e2d0c0e35ea3227a6ec8c1",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 4319,
+          "sha256": "47b22218793ba7a08df6059c46cedfa79daa725c71a2080f4271ec44b671a565",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 52093,
+          "sha256": "4d25825fafa8da46fa71388b4a0980e6da9d9de245ff0bcfa8ec0f2d052752e0",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "gauchao",
+      "name": "Gauchão",
+      "kind": "league",
+      "federationCode": "RS",
+      "eventId": "-qh0cr",
+      "title": "Gauchão",
+      "teamsCount": 27,
+      "phasesCount": 4,
+      "roundsCount": 26,
+      "matchesCount": 248,
+      "groupsCount": 0,
+      "byesCount": 8,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 418,
+          "sha256": "aed686855746eeaca6181cec2e8b27bd5015fb7e728e99c7057234abd79385f4",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 127,
+          "sha256": "625d99296b1c3fa8321cda9197ccb191815f4ad100710d5a152916537037f96b",
+          "isNull": false
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 17185,
+          "sha256": "fb717c0e1a58ae9a4888eddaba35ca854c522f34fe94f24df0e964a79cfaec59",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 456,
+          "sha256": "15a366352adef7d6c720e063df08d63b270b69e753184f2850bef08a839bbc53",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 2007,
+          "sha256": "20d4b7e223af9aac900299415ea51fbc129a784ccca706a642eedafe935027ee",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 42488,
+          "sha256": "318700d3bfdaa736d109d2122f9de200358890ea9ec6b2128e766b99ff523fbd",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "paranensao",
+      "name": "Paranensão",
+      "kind": "league",
+      "federationCode": "PR",
+      "eventId": "-2qqk6",
+      "title": "Paranensão",
+      "teamsCount": 22,
+      "phasesCount": 4,
+      "roundsCount": 63,
+      "matchesCount": 330,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 288,
+          "sha256": "9a7529452b39c00e72d02c708c253b9d4e56e6b24f94032cdde0fd7ead5ed7e2",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 12315,
+          "sha256": "b9c02043b9536f68fa0a6c485b078fdfb9fe92788c19d41f97fce13de00dd50a",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 468,
+          "sha256": "3123118edad6c433fcdfa233abed48c40208ccdac9f7f41de9117dc7ab6ab955",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 4942,
+          "sha256": "2337dbe885b8817dda89e4f23964d93c97992f6dc57349a8da16cbf69d8b8ce9",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 52255,
+          "sha256": "6f7ee7d02d6131b1c1dc4a5aa03983c9063d9f11a29f3e6578669056d05eecf8",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "baianao",
+      "name": "Baianão",
+      "kind": "league",
+      "federationCode": "BA",
+      "eventId": "-dy64l",
+      "title": "Baianão",
+      "teamsCount": 20,
+      "phasesCount": 4,
+      "roundsCount": 26,
+      "matchesCount": 176,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 418,
+          "sha256": "f8d75bb207b786d68dce9222e6f74cf5ee8fe35480ad6df9961d53f095e39088",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 12442,
+          "sha256": "5044f4d2767c953a145c3b197ab0e94f8346cf14492ad50b82175f8ed178c076",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 470,
+          "sha256": "0a24515997552d1845091bcd22df5b6c0c8bbd20fcfbd6d4322209ac94635848",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 2015,
+          "sha256": "8011929ff35a0f58bf98fa2038d707dee33c14063692571951c1220122e3e15e",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 29354,
+          "sha256": "5fc4b63b8433b08b56c5e96726d27c2c77e2a2ca3715d8ab55b62889a9fc3a96",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "pernambucao",
+      "name": "Pernambucão",
+      "kind": "league",
+      "federationCode": "PE",
+      "eventId": "-zzvlr",
+      "title": "Pernambucão",
+      "teamsCount": 20,
+      "phasesCount": 4,
+      "roundsCount": 36,
+      "matchesCount": 180,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 289,
+          "sha256": "bdde2d93647ef4af406c13143389ad524d54fd6ae27410193c9c29d45add6ef9",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 11254,
+          "sha256": "a7dbc2ee7330c37d075b57878f60695656be1b8caf8e9d17ceca519e3a1c1177",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 468,
+          "sha256": "92364cfef449ca20a3322e03673c382b20c0565f407f4d8239c2237c06b1063e",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 2809,
+          "sha256": "45287328149843a81dead2658318cdf5da7a906278d2ef2d68afedd3e7a3307c",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 28405,
+          "sha256": "ffef15578bb970e17c2867a3c6564daf5b7658e5e3a4c8891a11880c552fb46d",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "cearensezao",
+      "name": "Cearensezão",
+      "kind": "league",
+      "federationCode": "CE",
+      "eventId": "-pwlui",
+      "title": "Cearensezão",
+      "teamsCount": 16,
+      "phasesCount": 4,
+      "roundsCount": 18,
+      "matchesCount": 112,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 299,
+          "sha256": "ab6203161a058089ee627ccf6e088d1e5e636791c83e20ae5715750b86567ae0",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 10220,
+          "sha256": "11ad1e032c73fb3912155b14f58bce9f4d7bbf5ea3eefd4f69cfab381d439ee7",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 452,
+          "sha256": "b4f8891a3da505848e8ff8aad75dc04b09f8651de28efc118246fbdae066bbe2",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1389,
+          "sha256": "0b54b96c53831a4a99136ae4e2e0f5d1d72ca0655324478413a4515bb9c97c10",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 19266,
+          "sha256": "0f493c7eec9ce20e280c51a53306d55602e79b8d92bee94b4ddcab4c2fb249c4",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "goianeirao",
+      "name": "Goianeirão",
+      "kind": "league",
+      "federationCode": "GO",
+      "eventId": "-3q79b",
+      "title": "Goianeirão",
+      "teamsCount": 20,
+      "phasesCount": 4,
+      "roundsCount": 50,
+      "matchesCount": 274,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 288,
+          "sha256": "7d0afe6a74f1488f28ca786052bb4e37e73a017e3aaefd51a36325e019bfdba3",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 11139,
+          "sha256": "52210a2d5d5a23452a19dcabc6ec6d425d81c8f9cb81ab13d3cbae0c6a97f761",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 467,
+          "sha256": "93b6041ba63c14f768dceab903ea7b7b9e48ed6e4d978f25afdc88603d9946cb",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 3915,
+          "sha256": "f7f2f269ae40eb80ff22da8dca54524f9f12dec28af16ae0358557b8d5cf1638",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 42331,
+          "sha256": "d84e4dfdd925ef780205dff382657235447c9118df10470e14f589ee76acdefc",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "catarineirao",
+      "name": "Catarineirão",
+      "kind": "league",
+      "federationCode": "SC",
+      "eventId": "-7xn4g",
+      "title": "Catarineirão",
+      "teamsCount": 20,
+      "phasesCount": 4,
+      "roundsCount": 26,
+      "matchesCount": 176,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 300,
+          "sha256": "d0cd8fddecb816c5f12016e77dd2645911f433f0ab06f0a5b87a6f77fc2f16d4",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 12431,
+          "sha256": "ecf8bc021e88fee46cb952c61ee98a8b5d5f3338128a6692097f155f066c9b03",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 455,
+          "sha256": "003beb82cface67ddac5b0ce4180ad398031c4535063ca339d9c911c5105c2f2",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 2015,
+          "sha256": "bb3b4f5999704dd42f78c667c11dcf7a7f99a5d3de6ea437dade8060ef476b67",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 29582,
+          "sha256": "08cc8ad7932edf52edd98cbb2b38738b99c692bce8fc1d2269be4fea4bd77343",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "paraenseirao",
+      "name": "Paraenseirão",
+      "kind": "league",
+      "federationCode": "PA",
+      "eventId": "-ummr3",
+      "title": "Paraenseirão",
+      "teamsCount": 16,
+      "phasesCount": 4,
+      "roundsCount": 18,
+      "matchesCount": 112,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 300,
+          "sha256": "be0d3f3accd9ccdb8454bb4b32e51f86f07401067ce14b6205b2c549ddb168c4",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 10227,
+          "sha256": "c2feb739d398d15fe920a3b7d29ab9449d9396b986f65a232d68c56363352a01",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 455,
+          "sha256": "73ec5474c418eb959530b016fc94f19b2743b573c73f0cc8e61faf08420177fd",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1389,
+          "sha256": "d1709b81413e570a994fa95fe0a38a3e6b787026bc14342ce1364c320678c7e9",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 19380,
+          "sha256": "dee79472efd858ebf32414d3f5fd9e025c1f97d13587a04a41c3b353aa560e6d",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "alagoao",
+      "name": "Alagoão",
+      "kind": "league",
+      "federationCode": "AL",
+      "eventId": "-2m2df",
+      "title": "Alagoão",
+      "teamsCount": 10,
+      "phasesCount": 4,
+      "roundsCount": 22,
+      "matchesCount": 64,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 295,
+          "sha256": "9d0a34b8ecfd771d5093fd9ce18dba9b044ed0ab191c07e0a7d8319688a1222e",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 6296,
+          "sha256": "5aefd4085b27bebbaaf231e20647526d793c3732861684dfa38128c119bd605f",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 455,
+          "sha256": "36f9f3014e4eebeebfc556ee9c2e13c678a0a125eb28c03fc947622181351cad",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1717,
+          "sha256": "1d1aede441d1d23665883c53396d3d36e8961e3d5d901280abe6ae8de51ec63b",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 10015,
+          "sha256": "a0fdae58c46a038e3c1bfe7c3ef8ce74af2333b10dc91d55770435f37ba9e99c",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "potiguarao",
+      "name": "Potiguarão",
+      "kind": "league",
+      "federationCode": "RN",
+      "eventId": "-txao1",
+      "title": "Potiguarão",
+      "teamsCount": 10,
+      "phasesCount": 2,
+      "roundsCount": 18,
+      "matchesCount": 90,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 288,
+          "sha256": "06f9b8226024fb8ae88874e46fc8845415464fbc4129aa0ae5b942cc893ce485",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 4735,
+          "sha256": "95b19adc4f19439311af37ba8563cc9ce940b44a9bbdae25e18550799c01feb0",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 235,
+          "sha256": "3324dc28b88bfe83a666750211d7353bc2e36e6c1ecf6a93a9c0dee2ebf767a5",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1387,
+          "sha256": "ef487a8032ff9d407ac5ce5e09729f65cb959e564a06f60cc77420011dcdeef8",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 14006,
+          "sha256": "c3a538712624d9379f8512d32ce52960d91714b4c1db84f8e1ac9c302a12401a",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "maranhenseirao",
+      "name": "Maranhenseirão",
+      "kind": "league",
+      "federationCode": "MA",
+      "eventId": "-qlshu",
+      "title": "Maranhenseirão",
+      "teamsCount": 10,
+      "phasesCount": 4,
+      "roundsCount": 10,
+      "matchesCount": 35,
+      "groupsCount": 0,
+      "byesCount": 2,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 302,
+          "sha256": "249c76f5c4d219ecd5248461e1a0b7acfc22a3723d3f5355b461f0aa5c9b5091",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 6426,
+          "sha256": "a503f06b3c215832ad447b2bd5fe923c5c9642183b4e673ccb7bb129b7bc5cdf",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 455,
+          "sha256": "b464d24eb62b4a1ee4048a53d07a67b76de471ba125de49097f72ecb8bacd3c8",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 822,
+          "sha256": "d3ad451ae7c62d8c26bbb86ceef82bcfb6bb8290dc08ffa3b7473f0734c8c531",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 6507,
+          "sha256": "3840fa1e17e73dcf137d45059113e94e07ca325e6def518ef3e344392ebfd749",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "paraibao",
+      "name": "Paraíbão",
+      "kind": "league",
+      "federationCode": "PB",
+      "eventId": "-2f37o",
+      "title": "Paraíbão",
+      "teamsCount": 9,
+      "phasesCount": 4,
+      "roundsCount": 18,
+      "matchesCount": 30,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 297,
+          "sha256": "4ba6e291cc8018ee049c539373c21a030aae476c7fc151d1eed3b346de78b681",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 5571,
+          "sha256": "cf2112faa921e16026f27efe7835a9f5c28d9411e7ea0a0242903619aae8e9d4",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 477,
+          "sha256": "8a4f05a9741676514c0c5627c420a8b6d7487ee70290d5fe367da2396a49827e",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1405,
+          "sha256": "d9347f153184e246a76573b953571af03443982028bb8834f9c2715fa81b81e4",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 4717,
+          "sha256": "4e710c35a238bb75ab9a115dc6224bc8b4a6bfe68ff68f3bc1150ed7d319bb00",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "brasilensao",
+      "name": "Brasiliensão",
+      "kind": "league",
+      "federationCode": "DF",
+      "eventId": "-srbiw",
+      "title": "Brasiliensão",
+      "teamsCount": 10,
+      "phasesCount": 2,
+      "roundsCount": 18,
+      "matchesCount": 90,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 290,
+          "sha256": "cfb737071497b3c21973fa144d208025089027b44b9012b5621d12c52ae2bcd3",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 4712,
+          "sha256": "68e075e74906c66f971bde76931cb9289ae7c0f0d01f5cfefdaa00579da3195e",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 235,
+          "sha256": "2ff43ce8441f468976b249044afb6963f18e567df38cd031fc40259ecfdeaff9",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1405,
+          "sha256": "8c739328ab183b8ac5f12e101dab5e0edbb2db51380bfc85dfb2dc781df88c56",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 14230,
+          "sha256": "5ab6ab51d2f5e37b5e490dcc3d7fb092bf7e5e8d317a16f4ad41b0250d94f315",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "amazonensecao",
+      "name": "Amazonenseção",
+      "kind": "league",
+      "federationCode": "AM",
+      "eventId": "-ba122",
+      "title": "Amazonenseção",
+      "teamsCount": 8,
+      "phasesCount": 4,
+      "roundsCount": 16,
+      "matchesCount": 55,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 283,
+          "sha256": "cee5d03b7fd55e871b76561d4eda069253d0e7b4e8c336b13b788109acd975e3",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 5152,
+          "sha256": "b331ad99ed5ece7992ddb2793189eb9278ecd322660e81cd4b254a03d0278c6f",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 457,
+          "sha256": "d18d8c4b2641ff5251e0b08c9710bad31f02c173cdb203bd5a354762fd50dd08",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1239,
+          "sha256": "976873a5b53d5e320c06bc3c2d46a880f7842bc0f8054d9a11b6cccf0a7d9da2",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 9420,
+          "sha256": "abc15bdfc076a5133940ee74d1c5723d822ad56c569c38b8d3daeafe8ffb6e5f",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "sergiao",
+      "name": "Sergião",
+      "kind": "league",
+      "federationCode": "SE",
+      "eventId": "-db5l7",
+      "title": "Sergião",
+      "teamsCount": 12,
+      "phasesCount": 4,
+      "roundsCount": 16,
+      "matchesCount": 54,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 295,
+          "sha256": "1e9193971032060ed5a779961146073463893151f1996569ff89ad937787acc3",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 7290,
+          "sha256": "5740ff0d8396f04849c60f0294a2bcd1c6d1aa4ff169046f3658104656ecc8d8",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 455,
+          "sha256": "5eea32c1ef78825926c23c5885091b35e9213d1799572c05ce009669b6dee50f",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1239,
+          "sha256": "17ce6fc592007de7490c86ae06194039093e741693d52142af340e59b369b3a6",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 8958,
+          "sha256": "4cc4e2dcaf55572f96a8eaed3119a09f14d0ee77a0972907b5c08ecf71917994",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "piauiseirao",
+      "name": "Piauiseirão",
+      "kind": "league",
+      "federationCode": "PI",
+      "eventId": "-nefpq",
+      "title": "Piauiseirão",
+      "teamsCount": 12,
+      "phasesCount": 4,
+      "roundsCount": 16,
+      "matchesCount": 54,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 299,
+          "sha256": "c667626e059e1fe5da38b58e28989b998662aec03b8f62a4f651a44acee684b2",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 7242,
+          "sha256": "ea1070d7ba8d6d6ffe1a88845229391a82c3b6e17a731c89a0494709a1e36980",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 457,
+          "sha256": "5c41e204570f39116f2f9f62c177561320837505318406e20802023c3df58b59",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1239,
+          "sha256": "81f5c724e16cd4009ebe3cf97cbe080a76f3632502da634e0a3493baf106cb94",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 9032,
+          "sha256": "766ceabe152665959f1b339c1c7e5646e3eaa81ea1035e1091085aa2a4b112d4",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "capixabeirao",
+      "name": "Capixabeirão",
+      "kind": "league",
+      "federationCode": "ES",
+      "eventId": "-5s2nn",
+      "title": "Capixabeirão",
+      "teamsCount": 12,
+      "phasesCount": 4,
+      "roundsCount": 16,
+      "matchesCount": 54,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 281,
+          "sha256": "78d0ef1a6ea6f44601f0d941c87c8e8ab86594af9111418b034c9ce0d5f1d36c",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 7248,
+          "sha256": "f0f7921f3728f5f0b66298a08276352e70d6a884f0540707ad591df23b22f111",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 457,
+          "sha256": "2eeedec9459d59dee7e240c2cbfa8312b85cbd5f441085cad9efb987b23c284f",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1239,
+          "sha256": "460827b42480affbf98e9f75aaa6f0f6f822a32457b37139115c202ab7625b20",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 9005,
+          "sha256": "2c55f8d8e9cdd2377e000b61d097163572f5fe0481a07cf4de965c740ff2d2f4",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "acreneirao",
+      "name": "Acreneirão",
+      "kind": "league",
+      "federationCode": "AC",
+      "eventId": "-0jbwp",
+      "title": "Acreaneirão",
+      "teamsCount": 8,
+      "phasesCount": 4,
+      "roundsCount": 10,
+      "matchesCount": 30,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 299,
+          "sha256": "7eb383a0267f12b44b836362e3841e6a6d56d3d41c7d1d43601c3c5526c69c98",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 5206,
+          "sha256": "0861ef43a028b51782dfaf8459e6293a4f67f849d9a443b06d08b1db9a8452fe",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 451,
+          "sha256": "1da72a74b8aabcdf67f2c718741cb51274283c01bd2b9d98537d0276cf8354d5",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 771,
+          "sha256": "ee336e66e6214c0eed460660e886d0df33c875a8f90791b2c67ba78c9c6413ab",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 5223,
+          "sha256": "ae921a42dd12b6296ffbd69546baf89d3a84690d3a668cc444e2963cb776c022",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "amapaensao",
+      "name": "Amapaensão",
+      "kind": "league",
+      "federationCode": "AP",
+      "eventId": "-5ipzs",
+      "title": "Amapaensão",
+      "teamsCount": 8,
+      "phasesCount": 4,
+      "roundsCount": 10,
+      "matchesCount": 30,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 298,
+          "sha256": "fcb0246678688a6887c6cdabe5301e7fd23f9ed2ee4ec5fa98eb65074f5d8fed",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 5120,
+          "sha256": "d61e8f9166978ccce71461c46e309ead4f993d2e6ac926bc81b66f8798b81fc7",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 457,
+          "sha256": "f82916a092eda8d69e31610d13078fe8b61e522c793b55db6363680a4b257e7f",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 771,
+          "sha256": "8f9bde52a34d7897bfb6439b5af890364a9c9edc2a0e402b6f78c04796ba821e",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 5243,
+          "sha256": "b029bf5908613b2ab18e5d6d15c64480755581f3b0d4a3104995f53e6274f583",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "rondoniense",
+      "name": "Rondoniensão",
+      "kind": "league",
+      "federationCode": "RO",
+      "eventId": "-iavrh",
+      "title": "Rondoniensão",
+      "teamsCount": 8,
+      "phasesCount": 4,
+      "roundsCount": 16,
+      "matchesCount": 54,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 300,
+          "sha256": "ca69910142f3412f93938541fb432eba0451326dfa4f151512d6d10725ab9857",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 5127,
+          "sha256": "619a4c413274b61533e2fe0e7a7205b9e6339554d3791401402607f7528998d2",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 455,
+          "sha256": "76b7de6e22bc7fabae21b0d73deb87a45cc1887da8ac7832a7376035f187b7a0",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1239,
+          "sha256": "e072e131f626101f5115cc15392d861347c787d314aafb85908115f6e7427854",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 9032,
+          "sha256": "fd964a2ef956cc41a142aa546215118756bd3e9d93256dc35ed136192ae4d5a9",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "roraimenseiro",
+      "name": "Roraimenseiro",
+      "kind": "league",
+      "federationCode": "RR",
+      "eventId": "-t0qp4",
+      "title": "Roraimenseiro",
+      "teamsCount": 8,
+      "phasesCount": 4,
+      "roundsCount": 16,
+      "matchesCount": 54,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 300,
+          "sha256": "d70dd3710a933381f450ce81bd58362e6711f51a0b0ea35808dce715b36a5d69",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 5103,
+          "sha256": "e39a81b199efcc8003b66688275e05b0215140b3d0193ec9934be425116c6c33",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 455,
+          "sha256": "cd504ffc5097b2e6dd143bf9a2bcc23d1c8ab041a6e1df324b21137676a7cc76",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1239,
+          "sha256": "8787672da092ee7687c4f92d8a36c25d7708f9b6f7131be4e90f7bb4ab2d0b3e",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 9012,
+          "sha256": "c5e0f8c2f20b08148618d363bd4fd39f6e6e07901355ce998d39396ace3bdf87",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "tocantineirao",
+      "name": "Tocantinenseirão",
+      "kind": "league",
+      "federationCode": "TO",
+      "eventId": "-f0w9p",
+      "title": "Tocantinenseirão ",
+      "teamsCount": 8,
+      "phasesCount": 4,
+      "roundsCount": 16,
+      "matchesCount": 54,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 305,
+          "sha256": "e10c04addca9a1df4ee296d7ea90ba8025836cce35badbed124f609bb9277787",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 5094,
+          "sha256": "65d6c39d820f7ba08c7d325bf9d4b89e79666bdcdbb6d1415ad3992c13c26b1a",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 455,
+          "sha256": "8ce38544e6dc527d09553cb0cea5088aed122c56c40ddde34b7637d80f4dcd30",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1239,
+          "sha256": "1ed7cd675835409642dcf906748f3327fd6de41124bc59154e2f97d090e4fead",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 9039,
+          "sha256": "ce5b661e9def9ddabcca7cc54b4785e268b2457874d7897e6aa053f7d4fe338a",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "mato-grosso",
+      "name": "Mato Grosso",
+      "kind": "league",
+      "federationCode": "MT",
+      "eventId": "-wyp54",
+      "title": "Mato Grosso",
+      "teamsCount": 19,
+      "phasesCount": 6,
+      "roundsCount": 39,
+      "matchesCount": 240,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 298,
+          "sha256": "4ad91462590b5c4a2973a55c3a8fdf15b61526a97cfa626404f03f23cac06bac",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 16127,
+          "sha256": "7c500df7532d345d6a3fe5b361d3f0b6692cd358e49ccbf5df97439a75bf9bc6",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 697,
+          "sha256": "5864b61e964d8b998ad47b7853e5b61da8504726e81d9039c0aea058a1ab14ab",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 3031,
+          "sha256": "5fde493def690ad83b55015cee9b28e0602036ed69edddea3840a659f0748aa4",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 42218,
+          "sha256": "286f62ef1772aad6ad0e292e896f9dc401eaf29cd252cfd28a06a7e6b899378d",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "estadores",
+      "name": "Estadores",
+      "kind": "international",
+      "eventId": "-0255g",
+      "title": "Estadores",
+      "teamsCount": 0,
+      "phasesCount": 0,
+      "roundsCount": 0,
+      "matchesCount": 1530,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 412,
+          "sha256": "11a9282468f289d786e548c8b97c113b9a5f3622d8318c1218e9dbe0097d5e43",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 302379,
+          "sha256": "3a475a4c900d774057bb3ea4f862cde682ddc2f3f59d5442118af4c5d9755844",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "repescagem",
+      "name": "Repescagem",
+      "kind": "international",
+      "eventId": "-jr44m",
+      "title": "Repescagem",
+      "teamsCount": 49,
+      "phasesCount": 4,
+      "roundsCount": 22,
+      "matchesCount": 256,
+      "groupsCount": 0,
+      "byesCount": 16,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 297,
+          "sha256": "563c78d5c4a0b49eaeeb4e5c62a114c9d3deeb59c9bc80c9c075a4144cbc14fd",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 28200,
+          "sha256": "d0a25cd59bcaad85b1331be17ab4d98bbfe806d9059c329ead0fba9ae192e8dc",
+          "isNull": false
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 445,
+          "sha256": "975cfa4eec2e9d36d66961652206b77ad4910017676934b3626352f71cc5c670",
+          "isNull": false
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 1703,
+          "sha256": "3f8b662e82f85d1bdf0dd7022989829158fde4bb8a2c60a831aa4b70cfa8ca96",
+          "isNull": false
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 47134,
+          "sha256": "ed33ba24aa2896107fac9a5f583c412f90d2a4ad313da45af82b6e80c5c03547",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    },
+    {
+      "key": "brazil-cup",
+      "name": "Brazil Cup",
+      "kind": "international",
+      "eventId": "-dtdpa",
+      "title": "Brazil Cup",
+      "teamsCount": 0,
+      "phasesCount": 0,
+      "roundsCount": 0,
+      "matchesCount": 107,
+      "groupsCount": 0,
+      "byesCount": 0,
+      "files": {
+        "info": {
+          "status": 200,
+          "bytes": 137,
+          "sha256": "a7095db8534a5b25d244c51431dc8e916c4228e038be9e7da36790d2d91f3b17",
+          "isNull": false
+        },
+        "more_info": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "teams": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "fs": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "m_set": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "matchs": {
+          "status": 200,
+          "bytes": 25623,
+          "sha256": "a244b57b7dd35113b2fdad2d9ed98c70df940615728bb02da9fdb4668d87783b",
+          "isNull": false
+        },
+        "name_groups": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "table_itens": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        },
+        "places": {
+          "status": 200,
+          "bytes": 4,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "isNull": true
+        }
+      }
+    }
+  ]
+}

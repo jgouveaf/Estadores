@@ -3,12 +3,16 @@ import { calculateStandings } from "./standings";
 import type { Regulation } from "./types";
 
 const regulation: Regulation = {
+  format: "league",
   points: { win: 3, draw: 1, loss: 0 },
   tieBreakers: ["points", "wins", "goal_difference", "goals_for"],
   legs: "double",
   homeAdvantage: 0.1,
   penalties: true,
+  extraTime: false,
   thirdPlace: false,
+  awayGoals: false,
+  zones: { qualificationDirect: 0, qualificationPlayoff: 0, promotion: 0, relegation: 0 },
 };
 
 describe("calculateStandings", () => {

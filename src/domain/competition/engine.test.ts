@@ -1,0 +1,169 @@
+import { describe, expect, it } from "vitest";
+import { resolveSeasonTransitions } from "./interlink";
+import {
+  drawIntoGroups,
+  generateKnockoutOpeningRound,
+  generateRoundRobinSchedule,
+  resolveKnockoutTie,
+} from "./scheduler";
+import { calculateStandings } from "./standings";
+import type { Regulation } from "./types";
+import { simulateBatchMatches, simulateMatch } from "../simulation/engine";
+
+const baseReg: Regulation = {
+  format: "league",
+  points: { win: 3, draw: 1, loss: 0 },
+  tieBreakers: ["points", "wins", "goal_difference", "goals_for", "head_to_head"],
+  legs: "double",
+  homeAdvantage: 0.1,
+  penalties: false,
+  extraTime: false,
+  thirdPlace: false,
+  awayGoals: false,
+  zones: { qualificationDirect: 4, qualificationPlayoff: 2, promotion: 0, relegation: 2 },
+};
+
+describe("Competition engine", () => {
+  it("resolves head-to-head tiebreaker and computes winRate and form", () => {
+    const standings = calculateStandings(
+      ["A", "B", "C"],
+      [
+        { id: "m1", homeId: "A", awayId: "B", homeScore: 2, awayScore: 1, status: "played" },
+        { id: "m2", homeId: "A", awayId: "C", homeScore: 0, awayScore: 1, status: "played" },
+        { id: "m3", homeId: "B", awayId: "C", homeScore: 2, awayScore: 1, status: "played" },
+      ],
+      {
+        ...baseReg,
+        tieBreakers: ["points", "head_to_head"],
+      },
+    );
+
+    expect(standings.map((r) => r.participantId)).toEqual(["A", "B", "C"]);
+    expect(standings[0].form).toEqual(["W", "L"]);
+    expect(standings[0].winRate).toBe(50);
+  });
+
+  it("generates balanced double round-robin without duplicate pairings and handles odd BYEs", () => {
+    const schedule = generateRoundRobinSchedule(["T1", "T2", "T3", "T4", "T5"], {
+      legs: "double",
+      shuffle: true,
+      seed: 123,
+    });
+
+    const realMatches = schedule.filter((m) => m.status === "scheduled");
+    const byes = schedule.filter((m) => m.status === "bye");
+
+    // 5 teams => 5 rounds per leg => 10 rounds total; 2 real matches + 1 BYE per round
+    expect(realMatches).toHaveLength(20);
+    expect(byes).toHaveLength(10);
+
+    const directedPairs = new Set(realMatches.map((m) => `${m.homeId}->${m.awayId}`));
+    expect(directedPairs.size).toBe(20);
+  });
+
+  it("draws groups respecting pots and federation separation", () => {
+    const participants = [
+      { id: "sp1", federationCode: "SP", pot: 1 },
+      { id: "rj1", federationCode: "RJ", pot: 1 },
+      { id: "sp2", federationCode: "SP", pot: 2 },
+      { id: "rj2", federationCode: "RJ", pot: 2 },
+    ];
+    const groups = drawIntoGroups(participants, {
+      groupCount: 2,
+      forbidSameFederation: true,
+      seed: 99,
+    });
+
+    expect(groups).toHaveLength(2);
+    for (const g of groups) {
+      const feds = g.participants.map((p) => p.federationCode);
+      expect(new Set(feds).size).toBe(feds.length);
+    }
+  });
+
+  it("generates knockout bracket with BYEs and resolves 2-legged and penalty ties", () => {
+    const opening = generateKnockoutOpeningRound(["A", "B", "C"], { twoLegged: true });
+    expect(opening.some((m) => m.status === "bye")).toBe(true);
+
+    const tiePen = resolveKnockoutTie(
+      { homeId: "A", awayId: "B", homeScore: 1, awayScore: 0 },
+      { homeId: "B", awayId: "A", homeScore: 1, awayScore: 0, homePenalties: 5, awayPenalties: 4 },
+    );
+    expect(tiePen).toEqual({ winnerId: "B", decidedBy: "penalties" });
+  });
+
+  it("simulates deterministically with seed and allows upsets", () => {
+    const strong = { id: "strong", attackStrength: 85, defenseStrength: 82 };
+    const weak = { id: "weak", attackStrength: 35, defenseStrength: 38 };
+
+    const r1 = simulateMatch(strong, weak, { seed: 2026 });
+    const r2 = simulateMatch(strong, weak, { seed: 2026 });
+    expect(r1).toEqual(r2);
+
+    const batch = simulateBatchMatches(
+      Array.from({ length: 40 }, (_, i) => ({ id: `m${i}`, homeId: "strong", awayId: "weak" })),
+      new Map([
+        ["strong", strong],
+        ["weak", weak],
+      ]),
+      { seed: 777, upsetFactor: 0.25, randomness: 0.3 },
+    );
+    const strongWins = batch.filter((m) => m.homeScore > m.awayScore).length;
+    const nonWins = batch.filter((m) => m.homeScore <= m.awayScore).length;
+    expect(strongWins).toBeGreaterThan(nonWins);
+    expect(nonWins).toBeGreaterThan(0);
+  });
+
+  it("resolves season transitions and redistributes international slots", () => {
+    const standings = calculateStandings(
+      ["A", "B", "C", "D", "E"],
+      [
+        { id: "1", homeId: "A", awayId: "E", homeScore: 3, awayScore: 0, status: "played" },
+        { id: "2", homeId: "B", awayId: "E", homeScore: 2, awayScore: 0, status: "played" },
+        { id: "3", homeId: "C", awayId: "D", homeScore: 1, awayScore: 0, status: "played" },
+      ],
+      baseReg,
+    );
+
+    const preview = resolveSeasonTransitions(
+      standings,
+      [
+        {
+          id: "est",
+          name: "Estadores Direto",
+          kind: "qualification_direct",
+          fromPosition: 1,
+          toPosition: 2,
+          targetCompetitionKey: "estadores",
+          priority: 1,
+          redistributeIfAlreadyQualified: true,
+        },
+        {
+          id: "rep",
+          name: "Repescagem",
+          kind: "qualification_playoff",
+          fromPosition: 3,
+          toPosition: 3,
+          targetCompetitionKey: "repescagem",
+          priority: 2,
+          redistributeIfAlreadyQualified: true,
+        },
+        {
+          id: "rel",
+          name: "Rebaixamento",
+          kind: "relegation",
+          fromPosition: 5,
+          toPosition: 5,
+          targetCompetitionKey: "serie-b",
+          targetDivisionLevel: 2,
+          priority: 3,
+        },
+      ],
+      new Set(["A"]), // A already qualified as title holder
+    );
+
+    expect(preview.championId).toBe("A");
+    expect(preview.internationalIds).toEqual(["B", "C", "D"]);
+    expect(preview.relegatedIds).toEqual(["E"]);
+  });
+});

@@ -41,3 +41,28 @@ export const officialSources: readonly OfficialSource[] = [
   ["bola-de-ouro", "Bola de Ouro", "award", undefined, "https://canva.link/77dgczjdvcyv7o8"],
 ].map(([key, name, kind, federationCode, url]) => ({ key, name, kind, federationCode, url })) as OfficialSource[];
 
+export interface CompetitionRoadmapItem {
+  priority: number;
+  key: string;
+  name: string;
+  scope: "domestic" | "international_clubs" | "international_teams";
+  equivalent: string;
+  status: "existing" | "proposed";
+  notes?: string;
+}
+
+export const competitionRoadmap: readonly CompetitionRoadmapItem[] = [
+  { priority: 1, key: "ligas-nacionais", name: "Ligas Nacionais (26 existentes + MS pendente)", scope: "domestic", equivalent: "Série A / B / C / D", status: "existing", notes: "Mato Grosso do Sul (MS) ainda sem campeonato informado." },
+  { priority: 2, key: "estadores", name: "Estadores", scope: "international_clubs", equivalent: "Champions League / Libertadores", status: "existing" },
+  { priority: 3, key: "repescagem", name: "Repescagem (renomeável)", scope: "international_clubs", equivalent: "Europa League / Sul-Americana", status: "existing" },
+  { priority: 4, key: "brazil-cup", name: "Brazil Cup", scope: "international_teams", equivalent: "Copa do Mundo", status: "existing" },
+  { priority: 5, key: "recopa-dos-estados", name: "Recopa dos Estados", scope: "international_clubs", equivalent: "Supercopa da UEFA / Recopa Sul-Americana", status: "proposed" },
+  { priority: 6, key: "copa-da-federacao", name: "Copa da Federação", scope: "international_clubs", equivalent: "Conference League", status: "proposed" },
+  { priority: 7, key: "copas-nacionais", name: "Copas Nacionais", scope: "domestic", equivalent: "Mata-mata entre clubes de diferentes divisões", status: "proposed" },
+  { priority: 8, key: "supercopas-nacionais", name: "Supercopas Nacionais", scope: "domestic", equivalent: "Campeão da Série A vs Campeão da Copa Nacional", status: "proposed" },
+  { priority: 9, key: "copa-dos-campeoes", name: "Copa dos Campeões", scope: "international_clubs", equivalent: "Mundial de Clubes (27 campeões nacionais)", status: "proposed" },
+  { priority: 10, key: "liga-das-nacoes", name: "Liga das Nações", scope: "international_teams", equivalent: "Nations League", status: "proposed" },
+  { priority: 11, key: "copa-das-regioes", name: "Copas das Regiões", scope: "international_teams", equivalent: "Sudeste, Sul, Nordeste, Norte e Centro-Oeste", status: "proposed" },
+];
+
+
