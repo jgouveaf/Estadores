@@ -989,7 +989,7 @@ export function CompetitionClient({
                 Próxima fase: mata-mata
               </h2>
               <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                Gere a chave usando a classificação final de cada grupo. A confirmação só é liberada quando todos os jogos terminarem.
+                Gere a chave usando a classificação final. O sistema completa com os melhores da posição seguinte e usa BYEs quando necessário.
               </p>
             </div>
             <div className="flex flex-wrap items-end gap-3">

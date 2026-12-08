@@ -109,6 +109,24 @@ describe("Competition engine", () => {
     expect(createSeededKnockoutOpening(qualifiers, { twoLegged: false, seed: 2026 })).toHaveLength(1);
   });
 
+  it("fills an irregular bracket with best next-placed teams before assigning BYEs", () => {
+    const groups = ["A", "B", "C", "D", "E"];
+    const participants = groups.flatMap((group) => [1, 2, 3].map((seed) => ({ id: `${group}${seed}`, group })));
+    const matches = groups.flatMap((group) => [
+      { id: `${group}-1`, group, homeId: `${group}1`, awayId: `${group}2`, homeScore: 2, awayScore: 0, status: "played" as const },
+      { id: `${group}-2`, group, homeId: `${group}2`, awayId: `${group}3`, homeScore: 1, awayScore: 0, status: "played" as const },
+      { id: `${group}-3`, group, homeId: `${group}1`, awayId: `${group}3`, homeScore: 3, awayScore: 0, status: "played" as const },
+    ]);
+
+    const qualifiers = selectGroupQualifiers(participants, matches, 2, baseReg);
+    expect(qualifiers).toHaveLength(15);
+    expect(qualifiers.filter((qualifier) => qualifier.position === 3)).toHaveLength(5);
+
+    const opening = createSeededKnockoutOpening(qualifiers, { twoLegged: false, seed: 2027 });
+    expect(opening).toHaveLength(8);
+    expect(opening.filter((match) => match.status === "bye")).toHaveLength(1);
+  });
+
   it("simulates deterministically with seed and allows upsets", () => {
     const strong = { id: "strong", attackStrength: 85, defenseStrength: 82 };
     const weak = { id: "weak", attackStrength: 35, defenseStrength: 38 };
