@@ -1,0 +1,434 @@
+[
+  {
+    "federationCode": "AC",
+    "throughYear": 2025,
+    "coefficient": 3.1111,
+    "representativeCount": 9,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "AC",
+    "throughYear": 2026,
+    "coefficient": 2.8889,
+    "representativeCount": 9,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "AL",
+    "throughYear": 2025,
+    "coefficient": 5.0769,
+    "representativeCount": 13,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "AL",
+    "throughYear": 2026,
+    "coefficient": 4.7308,
+    "representativeCount": 13,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "AM",
+    "throughYear": 2025,
+    "coefficient": 6.2,
+    "representativeCount": 10,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "AM",
+    "throughYear": 2026,
+    "coefficient": 6,
+    "representativeCount": 10,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "AP",
+    "throughYear": 2025,
+    "coefficient": 3,
+    "representativeCount": 8,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "AP",
+    "throughYear": 2026,
+    "coefficient": 3.1111,
+    "representativeCount": 9,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "BA",
+    "throughYear": 2025,
+    "coefficient": 8.2727,
+    "representativeCount": 22,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "BA",
+    "throughYear": 2026,
+    "coefficient": 8.2955,
+    "representativeCount": 22,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "CE",
+    "throughYear": 2025,
+    "coefficient": 6.05,
+    "representativeCount": 20,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "CE",
+    "throughYear": 2026,
+    "coefficient": 6.35,
+    "representativeCount": 20,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "DF",
+    "throughYear": 2025,
+    "coefficient": 9.1818,
+    "representativeCount": 11,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "DF",
+    "throughYear": 2026,
+    "coefficient": 9.1818,
+    "representativeCount": 11,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "ES",
+    "throughYear": 2025,
+    "coefficient": 4.3077,
+    "representativeCount": 13,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "ES",
+    "throughYear": 2026,
+    "coefficient": 4.0769,
+    "representativeCount": 13,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "GO",
+    "throughYear": 2025,
+    "coefficient": 11.5769,
+    "representativeCount": 26,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "GO",
+    "throughYear": 2026,
+    "coefficient": 10.2733,
+    "representativeCount": 33,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "MA",
+    "throughYear": 2025,
+    "coefficient": 2,
+    "representativeCount": 11,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "MA",
+    "throughYear": 2026,
+    "coefficient": 2.0909,
+    "representativeCount": 11,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "MG",
+    "throughYear": 2025,
+    "coefficient": 15.5484,
+    "representativeCount": 31,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "MG",
+    "throughYear": 2026,
+    "coefficient": 17.2742,
+    "representativeCount": 18,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "MT",
+    "throughYear": 2025,
+    "coefficient": 7.5909,
+    "representativeCount": 22,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "MT",
+    "throughYear": 2026,
+    "coefficient": 7.6215,
+    "representativeCount": 23,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "MT",
+    "throughYear": 2027,
+    "coefficient": 7.6073,
+    "representativeCount": 19,
+    "windowSeasons": 3,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "PA",
+    "throughYear": 2025,
+    "coefficient": 6.35,
+    "representativeCount": 20,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "PA",
+    "throughYear": 2026,
+    "coefficient": 6.5,
+    "representativeCount": 20,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "PB",
+    "throughYear": 2025,
+    "coefficient": 2.4,
+    "representativeCount": 10,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "PB",
+    "throughYear": 2026,
+    "coefficient": 2.5,
+    "representativeCount": 10,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "PE",
+    "throughYear": 2025,
+    "coefficient": 8.5,
+    "representativeCount": 26,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "PE",
+    "throughYear": 2026,
+    "coefficient": 8.75,
+    "representativeCount": 25,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "PI",
+    "throughYear": 2025,
+    "coefficient": 4,
+    "representativeCount": 13,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "PI",
+    "throughYear": 2026,
+    "coefficient": 3.7143,
+    "representativeCount": 14,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "PR",
+    "throughYear": 2025,
+    "coefficient": 14.1538,
+    "representativeCount": 26,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "PR",
+    "throughYear": 2026,
+    "coefficient": 14.2569,
+    "representativeCount": 25,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "RJ",
+    "throughYear": 2025,
+    "coefficient": 26.4737,
+    "representativeCount": 38,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "RJ",
+    "throughYear": 2026,
+    "coefficient": 29.583,
+    "representativeCount": 26,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "RN",
+    "throughYear": 2025,
+    "coefficient": 8.25,
+    "representativeCount": 12,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "RN",
+    "throughYear": 2026,
+    "coefficient": 8.5,
+    "representativeCount": 12,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "RO",
+    "throughYear": 2025,
+    "coefficient": 6.4444,
+    "representativeCount": 9,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "RO",
+    "throughYear": 2026,
+    "coefficient": 6.2222,
+    "representativeCount": 8,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "RR",
+    "throughYear": 2025,
+    "coefficient": 5.5556,
+    "representativeCount": 9,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "RR",
+    "throughYear": 2026,
+    "coefficient": 5.9444,
+    "representativeCount": 9,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "RS",
+    "throughYear": 2025,
+    "coefficient": 8.3226,
+    "representativeCount": 31,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "RS",
+    "throughYear": 2026,
+    "coefficient": 8.4194,
+    "representativeCount": 31,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "SC",
+    "throughYear": 2025,
+    "coefficient": 8.5769,
+    "representativeCount": 26,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "SC",
+    "throughYear": 2026,
+    "coefficient": 8.3846,
+    "representativeCount": 26,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "SE",
+    "throughYear": 2025,
+    "coefficient": 4.2143,
+    "representativeCount": 14,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "SE",
+    "throughYear": 2026,
+    "coefficient": 4.3929,
+    "representativeCount": 14,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "SP",
+    "throughYear": 2025,
+    "coefficient": 30.2615,
+    "representativeCount": 65,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "SP",
+    "throughYear": 2026,
+    "coefficient": 30.1158,
+    "representativeCount": 67,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "SP",
+    "throughYear": 2027,
+    "coefficient": 32.7439,
+    "representativeCount": 40,
+    "windowSeasons": 3,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "TO",
+    "throughYear": 2025,
+    "coefficient": 6,
+    "representativeCount": 9,
+    "windowSeasons": 1,
+    "methodologyVersion": "federation-coefficient-v1"
+  },
+  {
+    "federationCode": "TO",
+    "throughYear": 2026,
+    "coefficient": 5.8889,
+    "representativeCount": 9,
+    "windowSeasons": 2,
+    "methodologyVersion": "federation-coefficient-v1"
+  }
+]

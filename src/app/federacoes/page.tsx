@@ -1,12 +1,42 @@
 import Link from "next/link";
 import { SiteShell } from "@/components/SiteShell";
 import { getFederationsSummary, loadUniverseDataset } from "@/lib/universe-data";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+async function loadCoefficientMap(): Promise<Map<string, { coefficient: number; throughYear: number }>> {
+  try {
+    const raw = await readFile(
+      path.join(process.cwd(), "data", "normalized", "coefficients", "federation-coefficients.json"),
+      "utf8",
+    );
+    const records = JSON.parse(raw) as Array<{
+      federationCode: string;
+      throughYear: number;
+      coefficient: number;
+    }>;
+    const latest = new Map<string, { coefficient: number; throughYear: number }>();
+    for (const record of records) {
+      const current = latest.get(record.federationCode);
+      if (!current || record.throughYear > current.throughYear) {
+        latest.set(record.federationCode, {
+          coefficient: record.coefficient,
+          throughYear: record.throughYear,
+        });
+      }
+    }
+    return latest;
+  } catch {
+    return new Map();
+  }
+}
 
 export const instant = false;
 
 export default async function FederationsPage() {
   const dataset = await loadUniverseDataset();
   const federations = getFederationsSummary(dataset);
+  const coefficients = await loadCoefficientMap();
 
   return (
     <SiteShell>
@@ -38,6 +68,9 @@ export default async function FederationsPage() {
               <div className="flex items-center justify-between text-xs pt-3 border-t" style={{ borderColor: "var(--border)" }}>
                 <span style={{ color: "var(--text-muted)" }}>
                   {fed.clubsCount} clubes · {fed.matchesCount} jogos
+                  {coefficients.has(fed.code) && (
+                    <> · Coeficiente {coefficients.get(fed.code)!.coefficient.toFixed(4)} ({coefficients.get(fed.code)!.throughYear})</>
+                  )}
                 </span>
                 <Link href={`/competicoes/${fed.competitionKey}`} className="font-bold" style={{ color: "var(--accent)" }}>
                   Ver liga →
