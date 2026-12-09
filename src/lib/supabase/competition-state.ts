@@ -103,6 +103,9 @@ export async function loadPersistedCompetitionState(
     .map((row) => row.payload)
     .filter(isUniverseSeason)
     .filter((season) => !existingIds.has(season.id));
-
-  return [...persistedPhases, ...updatedSource];
+  const persistedLabels = new Set(persistedPhases.map((season) => season.label));
+  return [
+    ...persistedPhases,
+    ...updatedSource.filter((season) => !persistedLabels.has(season.label)),
+  ];
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ClubBadge } from "@/components/ClubBadge";
 import { KnockoutBracket } from "@/components/KnockoutBracket";
 import { createSeededKnockoutOpening, selectGroupQualifiers } from "@/domain/competition/group-to-knockout";
@@ -184,6 +184,10 @@ export function CompetitionClient({
   const [pendingPreview, setPendingPreview] = useState<{ phaseId: string; matches: UniverseMatch[] } | null>(null);
   const [history, setHistory] = useState<ChangeLogEntry[]>([]);
   const [persistenceStatus, setPersistenceStatus] = useState<string | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [authPromptOpen, setAuthPromptOpen] = useState(false);
+  const [adminEmail, setAdminEmail] = useState("");
+  const [adminPassword, setAdminPassword] = useState("");
 
   // New Season Auto-Generation Modal/Preview
   const [newSeasonPreview, setNewSeasonPreview] = useState<{
@@ -207,6 +211,18 @@ export function CompetitionClient({
   const [newRuleTo, setNewRuleTo] = useState(4);
   const [newRuleDest, setNewRuleDest] = useState(DESTINATION_OPTIONS[0]);
   const [newRuleColor, setNewRuleColor] = useState("var(--zone-direct)");
+
+  useEffect(() => {
+    const supabase = createBrowserSupabaseClient();
+    if (!supabase) return;
+    void supabase.auth.getUser().then(({ data }) => {
+      setIsAdmin(data.user?.app_metadata?.role === "admin");
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsAdmin(session?.user?.app_metadata?.role === "admin");
+    });
+    return () => listener.subscription.unsubscribe();
+  }, []);
 
   if (!primaryPhase) {
     return (
@@ -307,6 +323,28 @@ export function CompetitionClient({
     setRoundPickerOpen(false);
     setSelectedGroup("ALL");
     setPendingPreview(null);
+  }
+
+  async function handleCompetitionLogin(event: React.FormEvent) {
+    event.preventDefault();
+    const supabase = createBrowserSupabaseClient();
+    if (!supabase) {
+      setPersistenceStatus("Supabase não está configurado.");
+      return;
+    }
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: adminEmail,
+      password: adminPassword,
+    });
+    if (error || data.user?.app_metadata?.role !== "admin") {
+      setPersistenceStatus(error ? `Falha no login: ${error.message}` : "Esta conta não tem permissão de edição.");
+      return;
+    }
+    setIsAdmin(true);
+    setAuthPromptOpen(false);
+    setManageMode(true);
+    setAdminPassword("");
+    setPersistenceStatus("Conta de edição conectada. Alterações serão salvas automaticamente.");
   }
 
   function applyMatchesWithUndo(phaseId: string, nextMatches: UniverseMatch[], description: string) {
@@ -1027,7 +1065,14 @@ export function CompetitionClient({
             </div>
             <button
               type="button"
-              onClick={() => setManageMode((v) => !v)}
+              onClick={() => {
+                if (!isAdmin) {
+                  setAuthPromptOpen(true);
+                  setPersistenceStatus("Entre com sua conta de edição para alterar e salvar.");
+                  return;
+                }
+                setManageMode((value) => !value);
+              }}
               style={{
                 background: manageMode ? "var(--gold)" : "var(--surface-muted)",
                 color: manageMode ? "#111" : "var(--text)",
@@ -1035,7 +1080,7 @@ export function CompetitionClient({
               }}
               className="border rounded-md px-3 py-2 text-xs font-extrabold cursor-pointer"
             >
-              {manageMode ? "✓ Modo Editar / Simular" : "Editar Placares / Simular"}
+              {manageMode && isAdmin ? "✓ Modo Editar / Simular" : "Editar Placares / Simular"}
             </button>
           </div>
         </div>
@@ -1128,6 +1173,43 @@ export function CompetitionClient({
         >
           {seasonStatus}
         </div>
+      )}
+
+      {authPromptOpen && !isAdmin && (
+        <section className="sports-card p-4 border space-y-3" style={{ borderColor: "var(--gold)" }}>
+          <div>
+            <h2 className="text-sm font-extrabold" style={{ color: "var(--gold)" }}>Entrar para editar e salvar</h2>
+            <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+              Entre uma vez com sua conta de edição. Depois, o site mantém você conectado.
+            </p>
+          </div>
+          <form onSubmit={handleCompetitionLogin} className="flex flex-wrap gap-2">
+            <input
+              type="email"
+              required
+              placeholder="E-mail da conta de edição"
+              value={adminEmail}
+              onChange={(event) => setAdminEmail(event.target.value)}
+              className="border rounded px-3 py-2 text-xs"
+              style={{ background: "var(--surface-muted)", borderColor: "var(--border)" }}
+            />
+            <input
+              type="password"
+              required
+              placeholder="Senha"
+              value={adminPassword}
+              onChange={(event) => setAdminPassword(event.target.value)}
+              className="border rounded px-3 py-2 text-xs"
+              style={{ background: "var(--surface-muted)", borderColor: "var(--border)" }}
+            />
+            <button type="submit" className="rounded px-4 py-2 text-xs font-extrabold" style={{ background: "var(--gold)", color: "#111" }}>
+              Entrar e ativar salvamento
+            </button>
+            <button type="button" onClick={() => setAuthPromptOpen(false)} className="border rounded px-3 py-2 text-xs" style={{ borderColor: "var(--border)" }}>
+              Cancelar
+            </button>
+          </form>
+        </section>
       )}
 
       {/* Auto Next Season Preview */}
@@ -1657,7 +1739,14 @@ export function CompetitionClient({
                   </div>
                   <button
                     type="button"
-                    onClick={() => setManageMode((v) => !v)}
+                    onClick={() => {
+                      if (!isAdmin) {
+                        setAuthPromptOpen(true);
+                        setPersistenceStatus("Entre com sua conta de edição para alterar e salvar.");
+                        return;
+                      }
+                      setManageMode((value) => !value);
+                    }}
                     className="font-bold cursor-pointer"
                     style={{ color: "var(--gold)" }}
                   >
