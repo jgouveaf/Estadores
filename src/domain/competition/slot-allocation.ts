@@ -146,3 +146,8 @@ export function buildRecopaParticipants(
       clubs.findIndex((candidate) => candidate.clubId === club.clubId) === index,
     );
 }
+
+export function isPhaseComplete(matches: readonly { status: string }[]): boolean {
+  return matches.length > 0
+    && matches.every((match) => match.status === "played" || match.status === "bye");
+}

@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { ClubBadge } from "@/components/ClubBadge";
 import { KnockoutBracket } from "@/components/KnockoutBracket";
 import { createSeededKnockoutOpening, selectGroupQualifiers } from "@/domain/competition/group-to-knockout";
+import { championForPhase } from "@/domain/competition/automatic-transition";
 import { calculateStandings } from "@/domain/competition/standings";
 import {
   buildDivisionSnapshot,
@@ -951,7 +952,50 @@ export function CompetitionClient({
       })),
       { onConflict: "external_match_id" },
     );
-    setPersistenceStatus(error ? `Erro ao salvar: ${error.message}` : "Resultados salvos permanentemente.");
+    if (error) {
+      setPersistenceStatus(`Erro ao salvar: ${error.message}`);
+      return;
+    }
+
+    const completeMatches = matches.map((match) =>
+      match.status === "scheduled" ? { ...match, status: "scheduled" as const } : match,
+    );
+    if (["estadores", "copa-da-federacao", "copa-de-bronze", "recopa"].includes(phase.competitionKey)) {
+      const champion = championForPhase(phase, completeMatches);
+      if (champion) {
+        const year = Number.parseInt(selectedYear, 10) || new Date().getFullYear();
+        const field =
+          phase.competitionKey === "estadores" ? "estadores"
+          : phase.competitionKey === "copa-da-federacao" ? "prata"
+          : phase.competitionKey === "copa-de-bronze" ? "bronze"
+          : "recopa";
+        const { data: existing } = await supabase
+          .from("international_slot_proposals")
+          .select("id,distribution")
+          .eq("edition_year", year)
+          .maybeSingle();
+        const distribution = (existing?.distribution as Record<string, unknown> | null) ?? {};
+        const champions = (distribution.champions as Record<string, string | null> | undefined) ?? {};
+        const nextDistribution = {
+          ...distribution,
+          champions: { ...champions, [field]: champion.clubId },
+        };
+        const { error: proposalError } = await supabase
+          .from("international_slot_proposals")
+          .upsert({
+            edition_year: year,
+            status: "draft",
+            methodology_version: "international-tier-2027-v1",
+            distribution: nextDistribution,
+            validation_errors: [],
+          }, { onConflict: "edition_year,methodology_version" });
+        if (proposalError) {
+          setPersistenceStatus(`Resultados salvos; campeão pendente: ${proposalError.message}`);
+          return;
+        }
+      }
+    }
+    setPersistenceStatus("Resultados salvos permanentemente.");
   }
 
   async function handleConfirmKnockout() {

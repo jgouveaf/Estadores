@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { allocateInternationalSlots, buildRecopaParticipants, type SlotClub } from "./slot-allocation";
+import {
+  allocateInternationalSlots,
+  buildRecopaParticipants,
+  isPhaseComplete,
+  type SlotClub,
+} from "./slot-allocation";
 
 function clubs(count: number): SlotClub[] {
   return Array.from({ length: count }, (_, index) => ({
@@ -27,5 +32,11 @@ describe("automatic international allocation", () => {
     const [a, b, c] = clubs(3);
     expect(buildRecopaParticipants(a, b, c)).toHaveLength(3);
     expect(buildRecopaParticipants(a, b, a)).toHaveLength(2);
+  });
+
+  it("requires every match to be resolved before closing a phase", () => {
+    expect(isPhaseComplete([])).toBe(false);
+    expect(isPhaseComplete([{ status: "played" }, { status: "bye" }])).toBe(true);
+    expect(isPhaseComplete([{ status: "played" }, { status: "scheduled" }])).toBe(false);
   });
 });
