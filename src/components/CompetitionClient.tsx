@@ -4,14 +4,30 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ClubBadge } from "@/components/ClubBadge";
 import { KnockoutBracket } from "@/components/KnockoutBracket";
-import { generateRoundRobinSchedule } from "@/domain/competition/scheduler";
 import { createSeededKnockoutOpening, selectGroupQualifiers } from "@/domain/competition/group-to-knockout";
 import { calculateStandings } from "@/domain/competition/standings";
+import {
+  buildDivisionSnapshot,
+  deriveClubStrengths,
+  materializeEdition,
+  planHistoricalChain,
+  planNextEdition,
+  type DivisionSnapshot,
+  type EditionContext,
+  type Participant,
+  type PlannedDivision,
+} from "@/domain/competition/season-plan";
+import {
+  selectInternationalEntries,
+  targetForCompetitionKey,
+  type InternationalTarget,
+} from "@/domain/competition/qualification";
+import type { QualificationContext } from "@/lib/qualification-data";
 import type { CompetitionRecord, Regulation } from "@/domain/competition/types";
 import { simulateBatchMatches, type ClubStrengthProfile } from "@/domain/simulation/engine";
 import { groupSeasonsByCategoryAndYear, parseCategoryAndYear } from "@/lib/season-grouping";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
-import type { UniverseMatch, UniverseSeason } from "@/lib/universe-data";
+import type { UniverseClub, UniverseMatch, UniverseSeason } from "@/lib/universe-data";
 
 interface ChangeLogEntry {
   id: string;
@@ -52,7 +68,21 @@ const DESTINATION_OPTIONS = [
   "Copa dos Campeões",
 ];
 
-function buildInitialSlotRules(phase: UniverseSeason): QualificationSlotRule[] {
+/**
+ * A division promotes clubs only when there is a division above it. The top
+ * division of a state pyramid classifies to the international competitions
+ * instead, so the first zone must never be labelled "Acesso" there.
+ */
+function isTopDivisionSeason(phase: UniverseSeason): boolean {
+  if (phase.scope === "international") return true;
+  if (/^Série\s+A\b/i.test(phase.label.trim())) return true;
+  return !/\bSérie\s+[B-Z]\b/i.test(phase.label);
+}
+
+function buildInitialSlotRules(
+  phase: UniverseSeason,
+  isTopDivision = isTopDivisionSeason(phase),
+): QualificationSlotRule[] {
   const rules: QualificationSlotRule[] = [];
   const total = phase.participants.length;
   if (phase.zones.first > 0) {
@@ -60,7 +90,7 @@ function buildInitialSlotRules(phase: UniverseSeason): QualificationSlotRule[] {
       id: "rule-direct",
       fromPos: 1,
       toPos: phase.zones.first,
-      destination: phase.label.includes("Série B") || phase.label.includes("Série C") ? "Acesso" : "Estadores (Direto)",
+      destination: isTopDivision ? "Estadores (Direto)" : "Acesso",
       color: "var(--zone-direct)",
     });
   }
@@ -69,7 +99,7 @@ function buildInitialSlotRules(phase: UniverseSeason): QualificationSlotRule[] {
       id: "rule-playoff",
       fromPos: phase.zones.first + 1,
       toPos: phase.zones.first + phase.zones.first2,
-      destination: "Pré-Estadores",
+      destination: isTopDivision ? "Pré-Estadores" : "Acesso",
       color: "var(--zone-playoff)",
     });
   }
@@ -90,11 +120,13 @@ export function CompetitionClient({
   federationCode,
   seasons: initialSeasons,
   initialSeasonId,
+  qualificationContext,
 }: {
   competitionName: string;
   federationCode: string | null;
   seasons: UniverseSeason[];
   initialSeasonId?: string;
+  qualificationContext?: QualificationContext | null;
 }) {
   const [seasonsList, setSeasonsList] = useState<UniverseSeason[]>(initialSeasons);
   const { categories, byCategory } = useMemo(
@@ -157,15 +189,11 @@ export function CompetitionClient({
   const [newSeasonPreview, setNewSeasonPreview] = useState<{
     mode: "next" | "complete";
     nextYear: string;
-    divisions: Array<{
-      category: string;
-      participants: UniverseSeason["participants"];
-      promotedNames: string[];
-      relegatedNames: string[];
-      zones: UniverseSeason["zones"];
-      legs: "single" | "double";
-    }>;
+    warnings: string[];
+    divisions: PlannedDivision[];
   } | null>(null);
+  const [historicalYear, setHistoricalYear] = useState("");
+  const [seasonStatus, setSeasonStatus] = useState<string | null>(null);
   const [knockoutQualifiersPerGroup, setKnockoutQualifiersPerGroup] = useState(4);
   const [knockoutTwoLegged, setKnockoutTwoLegged] = useState(true);
   const [knockoutError, setKnockoutError] = useState<string | null>(null);
@@ -352,100 +380,241 @@ export function CompetitionClient({
       };
     });
     applyMatchesWithUndo(primaryPhase.id, updated, "Placar editado manualmente");
+    const changedMatch = updated.find((match) => match.id === matchId);
+    if (changedMatch && changedMatch.homeScore !== null && changedMatch.awayScore !== null) {
+      void persistMatchResults([changedMatch], primaryPhase, true);
+    }
+  }
+
+  function buildEditionContext(): EditionContext {
+    return {
+      competitionKey: primaryPhase.competitionKey,
+      competitionName,
+      scope: primaryPhase.scope,
+      federationCode,
+    };
+  }
+
+  function latestLeaguePhase(category: string, year?: string): UniverseSeason | null {
+    if (year) {
+      const phases = byCategory[category]?.[year] ?? [];
+      return phases.find((phase) => phase.format !== "knockout") ?? null;
+    }
+    const years = Object.keys(byCategory[category] ?? {}).sort((a, b) => b.localeCompare(a));
+    for (const candidateYear of years) {
+      const phase = byCategory[category][candidateYear]?.find((item) => item.format !== "knockout");
+      if (phase) return phase;
+    }
+    return null;
+  }
+
+  function buildDivisionSnapshots(year?: string): DivisionSnapshot[] {
+    const snapshots: DivisionSnapshot[] = [];
+    categories.forEach((category, index) => {
+      const phase = latestLeaguePhase(category, year);
+      if (!phase || phase.participants.length < 2) return;
+      const phaseMatches = matchesByPhase[phase.id] ?? phase.matches;
+      const rules = rulesByPhase[phase.id] ?? buildInitialSlotRules(phase, index === 0);
+      const snapshot = buildDivisionSnapshot(
+        phase,
+        index,
+        phaseMatches,
+        Object.values(byCategory[category] ?? {}).flat(),
+        rules,
+      );
+      // Keep the category label used by the UI so generated labels and division
+      // matching stay aligned with the tabs the user sees.
+      snapshot.category = category;
+      snapshots.push(snapshot);
+    });
+    return snapshots;
+  }
+
+  function buildCarryOverPlanned(): PlannedDivision | null {
+    const phase = latestLeaguePhase(categories[0] ?? "Edição Principal");
+    if (!phase || phase.participants.length < 2) return null;
+    const snapshot = buildDivisionSnapshot(
+      phase,
+      0,
+      matchesByPhase[phase.id] ?? phase.matches,
+      Object.values(byCategory).flatMap((years) => Object.values(years).flat()),
+      buildInitialSlotRules(phase, true),
+    );
+    return {
+      category: "Edição Principal",
+      participants: phase.participants.map((participant) => ({ ...participant, group: null })),
+      promotedNames: [],
+      relegatedNames: [],
+      format: snapshot.format,
+      legs: snapshot.legs,
+      groupCount: snapshot.groupCount,
+      zones: phase.zones,
+      createKnockout: Boolean(snapshot.knockout),
+      knockout: snapshot.knockout,
+      promotionCount: 0,
+      relegationCount: 0,
+      warnings: [],
+    };
+  }
+
+  function buildInternationalPlanned(
+    target: InternationalTarget,
+    year: string,
+  ): PlannedDivision | null {
+    if (!qualificationContext || qualificationContext.quotas.length === 0) return null;
+    const editionYear = Number.parseInt(year, 10);
+    if (!Number.isFinite(editionYear)) return null;
+    const selection = selectInternationalEntries({
+      target,
+      editionYear,
+      quotas: qualificationContext.quotas,
+      standings: qualificationContext.standings,
+    });
+    if (selection.clubs.length < 2) return null;
+
+    const base = buildCarryOverPlanned();
+    const participants: Participant[] = selection.clubs.map((club) => ({
+      teamExternalId: club.clubId,
+      clubId: club.clubId,
+      name: club.name,
+      group: null,
+      badgeUrl: club.badgeUrl,
+    }));
+    return {
+      category: "Edição Principal",
+      participants,
+      promotedNames: [],
+      relegatedNames: [],
+      format: base?.format ?? "groups",
+      legs: base?.legs ?? "single",
+      groupCount: base?.groupCount ?? Math.max(1, Math.round(participants.length / 4)),
+      zones: base?.zones ?? { first: 0, first2: 0, last: 0, last2: 0 },
+      createKnockout: Boolean(base?.knockout),
+      knockout: base?.knockout ?? null,
+      promotionCount: 0,
+      relegationCount: 0,
+      warnings: selection.missingFederations.length > 0
+        ? [`Cotas incompletas em ${selection.missingFederations.join(", ")}.`]
+        : [],
+    };
+  }
+
+  function buildClubPool(): UniverseClub[] {
+    const pool = new Map<string, UniverseClub>();
+    for (const season of seasonsList) {
+      for (const participant of season.participants) {
+        if (pool.has(participant.clubId)) continue;
+        pool.set(participant.clubId, {
+          id: participant.clubId,
+          canonicalName: participant.name,
+          federationCode: season.federationCode ?? null,
+          slug: participant.clubId,
+          badgeUrl: participant.badgeUrl,
+          sourceKeys: [],
+          externalIds: [],
+        });
+      }
+    }
+    return [...pool.values()];
+  }
+
+  function currentStrengths(): Map<string, number> {
+    return deriveClubStrengths(buildClubPool(), seasonsList, matchesByPhase);
+  }
+
+  function registerCreatedSeasons(created: UniverseSeason[]) {
+    if (created.length === 0) return;
+    const newMatchesMap: Record<string, UniverseMatch[]> = {};
+    const newRulesMap: Record<string, QualificationSlotRule[]> = {};
+    for (const season of created) {
+      newMatchesMap[season.id] = season.matches;
+      newRulesMap[season.id] = buildInitialSlotRules(season);
+    }
+    setSeasonsList((previous) => [...created, ...previous]);
+    setMatchesByPhase((previous) => ({ ...previous, ...newMatchesMap }));
+    setRulesByPhase((previous) => ({ ...previous, ...newRulesMap }));
+  }
+
+  async function persistManagedPhases(seasons: UniverseSeason[]): Promise<string | null> {
+    if (seasons.length === 0) return null;
+    const supabase = createBrowserSupabaseClient();
+    if (!supabase) return "Supabase não está configurado; a temporada ficou apenas nesta sessão.";
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user || user.app_metadata?.role !== "admin") {
+      return "Temporada gerada apenas nesta sessão. Entre como administrador para salvar permanentemente.";
+    }
+    const fallbackYear = Number.parseInt(new Date().getFullYear().toString(), 10);
+    const rows = seasons.map((season) => {
+      const parsedYear = Number.parseInt(parseCategoryAndYear(season).year, 10);
+      return {
+        external_phase_id: season.id,
+        competition_key: season.competitionKey,
+        edition_year: Number.isFinite(parsedYear) ? parsedYear : fallbackYear,
+        payload: season,
+        created_by: user.id,
+        updated_at: new Date().toISOString(),
+      };
+    });
+    const { error } = await supabase
+      .from("managed_phases")
+      .upsert(rows, { onConflict: "external_phase_id" });
+    return error ? `Erro ao salvar a temporada: ${error.message}` : null;
   }
 
   function handlePrepareNextSeason() {
-    // Find the latest numeric year across all categories of this competition
     const numericYears = seasonsList
-      .map((s) => Number.parseInt(parseCategoryAndYear(s).year, 10))
-      .filter((n) => !Number.isNaN(n));
+      .map((season) => Number.parseInt(parseCategoryAndYear(season).year, 10))
+      .filter((year) => !Number.isNaN(year));
     const latestOverallYear = numericYears.length > 0 ? Math.max(...numericYears) : new Date().getFullYear();
     const nextYear = String(latestOverallYear + 1);
 
-    // Gather EVERY category/division using its own most recent year (so Série C / Série D are never dropped!)
-    const divEntries: Array<{
-      category: string;
-      sourceYear: string;
-      phase: UniverseSeason;
-      standings: ReturnType<typeof computeStandingsForPhase>;
-      stay: UniverseSeason["participants"];
-      promotedOut: UniverseSeason["participants"];
-      relegatedOut: UniverseSeason["participants"];
-    }> = [];
-
-    for (const cat of categories) {
-      const catYears = Object.keys(byCategory[cat] ?? {}).sort((a, b) => b.localeCompare(a));
-      const sourceYear = catYears[0];
-      if (!sourceYear) continue;
-      const phasesInYear = byCategory[cat]?.[sourceYear] ?? [];
-      const leaguePhase = phasesInYear.find((p) => p.format !== "knockout") ?? phasesInYear[0];
-      if (!leaguePhase) continue;
-
-      const st = computeStandingsForPhase(leaguePhase, null);
-      const pMap = new Map(leaguePhase.participants.map((p) => [p.teamExternalId, p]));
-      const rules = rulesByPhase[leaguePhase.id] ?? buildInitialSlotRules(leaguePhase);
-
-      const relRule = rules.find((r) => r.destination.toLowerCase().includes("rebaixamento"));
-      const promRule = rules.find((r) => r.destination.toLowerCase().includes("acesso"));
-
-      const relegatedIds = new Set(
-        relRule
-          ? st.filter((r) => r.position >= relRule.fromPos && r.position <= relRule.toPos).map((r) => r.participantId)
-          : [],
-      );
-      const promotedIds = new Set(
-        promRule && cat !== categories[0]
-          ? st.filter((r) => r.position >= promRule.fromPos && r.position <= promRule.toPos).map((r) => r.participantId)
-          : [],
-      );
-
-      const stay: UniverseSeason["participants"] = [];
-      const promotedOut: UniverseSeason["participants"] = [];
-      const relegatedOut: UniverseSeason["participants"] = [];
-
-      for (const row of st) {
-        const p = pMap.get(row.participantId);
-        if (!p) continue;
-        if (promotedIds.has(row.participantId)) promotedOut.push(p);
-        else if (relegatedIds.has(row.participantId)) relegatedOut.push(p);
-        else stay.push(p);
+    if (primaryPhase.scope === "international") {
+      const target = targetForCompetitionKey(primaryPhase.competitionKey);
+      const planned = target ? buildInternationalPlanned(target, nextYear) : null;
+      const division = planned ?? buildCarryOverPlanned();
+      if (!division) {
+        setSeasonStatus("Não há participantes suficientes para gerar a próxima edição internacional.");
+        return;
       }
-
-      divEntries.push({
-        category: cat,
-        sourceYear,
-        phase: leaguePhase,
-        standings: st,
-        stay,
-        promotedOut,
-        relegatedOut,
+      setNewSeasonPreview({
+        mode: "next",
+        nextYear,
+        warnings: division.warnings,
+        divisions: [division],
       });
+      setSeasonStatus(null);
+      return;
     }
 
-    const nextDivisions = divEntries.map((entry, idx) => {
-      const fromAbove = idx > 0 ? divEntries[idx - 1].relegatedOut : [];
-      const fromBelow = idx < divEntries.length - 1 ? divEntries[idx + 1].promotedOut : [];
-      const seenClubIds = new Set<string>();
-      const combined: UniverseSeason["participants"] = [];
-      for (const p of [...entry.stay, ...fromAbove, ...fromBelow]) {
-        if (seenClubIds.has(p.clubId)) continue;
-        seenClubIds.add(p.clubId);
-        combined.push({ ...p, group: null });
-      }
-      return {
-        category: entry.category,
-        participants: combined,
-        promotedNames: fromBelow.map((p) => p.name),
-        relegatedNames: fromAbove.map((p) => p.name),
-        zones: entry.phase.zones,
-        legs:
-          entry.phase.rounds.length > 0 && entry.phase.rounds.length <= entry.phase.participants.length
-            ? ("single" as const)
-            : ("double" as const),
-      };
+    const snapshots = buildDivisionSnapshots();
+    if (snapshots.length === 0) {
+      setSeasonStatus("Não há séries com clubes suficientes para gerar a próxima temporada.");
+      return;
+    }
+    const planned = planNextEdition(buildEditionContext(), snapshots, nextYear, buildClubPool());
+    const snapshotYears = snapshots
+      .map((snapshot) => Number.parseInt(parseCategoryAndYear(snapshot.season).year, 10))
+      .filter((year) => !Number.isNaN(year));
+    const latestSnapshotYear = snapshotYears.length > 0 ? Math.max(...snapshotYears) : null;
+    const behind = snapshots.filter((snapshot) => {
+      const year = Number.parseInt(parseCategoryAndYear(snapshot.season).year, 10);
+      return latestSnapshotYear !== null && year < latestSnapshotYear;
     });
-
-    setNewSeasonPreview({ mode: "next", nextYear, divisions: nextDivisions });
+    const warnings = [...planned.warnings];
+    if (behind.length > 0) {
+      warnings.unshift(
+        `Séries atrasadas: ${behind
+          .map((snapshot) => `${snapshot.category} (${parseCategoryAndYear(snapshot.season).year})`)
+          .join(", ")}. Complete essas temporadas antes de gerar ${nextYear} para manter a continuidade sem clubes repetidos.`,
+      );
+    }
+    setNewSeasonPreview({
+      mode: "next",
+      nextYear,
+      warnings,
+      divisions: planned.divisions,
+    });
+    setSeasonStatus(null);
   }
 
   const missingCategoriesInSelectedYear = /^\d{4}$/.test(selectedYear)
@@ -466,14 +635,7 @@ export function CompetitionClient({
       }
     }
 
-    const divisionsToCreate: Array<{
-      category: string;
-      participants: UniverseSeason["participants"];
-      promotedNames: string[];
-      relegatedNames: string[];
-      zones: UniverseSeason["zones"];
-      legs: "single" | "double";
-    }> = [];
+    const divisionsToCreate: PlannedDivision[] = [];
 
     for (const missingCat of missingCategoriesInSelectedYear) {
       const catYears = Object.keys(byCategory[missingCat] ?? {})
@@ -481,11 +643,19 @@ export function CompetitionClient({
         .sort((a, b) => b.localeCompare(a));
       const baseYear = catYears[0];
       if (!baseYear) continue;
-      const basePhase = byCategory[missingCat][baseYear]?.[0];
+      const basePhases = byCategory[missingCat][baseYear] ?? [];
+      const basePhase = basePhases.find((phase) => phase.format !== "knockout") ?? basePhases[0];
       if (!basePhase) continue;
 
       const catIdx = categories.indexOf(missingCat);
       const aboveCat = catIdx > 0 ? categories[catIdx - 1] : null;
+      const baseSnapshot = buildDivisionSnapshot(
+        basePhase,
+        catIdx,
+        matchesByPhase[basePhase.id] ?? basePhase.matches,
+        Object.values(byCategory[missingCat] ?? {}).flat(),
+        buildInitialSlotRules(basePhase, catIdx === 0),
+      );
 
       // Clubs from baseYear of this division that were NOT promoted into an existing higher division of selectedYear
       const retained = basePhase.participants.filter((p) => !alreadyInSelectedYear.has(p.clubId));
@@ -493,7 +663,9 @@ export function CompetitionClient({
       // Clubs from aboveCat's baseYear that are NOT in aboveCat's selectedYear (i.e. relegated from above!)
       const relegatedFromAbove: UniverseSeason["participants"] = [];
       if (aboveCat) {
-        const abovePrevPhase = byCategory[aboveCat]?.[baseYear]?.[0];
+        const abovePrevPhases = byCategory[aboveCat]?.[baseYear] ?? [];
+        const abovePrevPhase =
+          abovePrevPhases.find((phase) => phase.format !== "knockout") ?? abovePrevPhases[0];
         if (abovePrevPhase) {
           for (const p of abovePrevPhase.participants) {
             if (!alreadyInSelectedYear.has(p.clubId)) {
@@ -517,80 +689,113 @@ export function CompetitionClient({
         participants: combined,
         promotedNames: [],
         relegatedNames: relegatedFromAbove.map((p) => p.name),
+        format: baseSnapshot.format,
+        legs: baseSnapshot.legs,
+        groupCount: baseSnapshot.groupCount,
         zones: basePhase.zones,
-        legs:
-          basePhase.rounds.length > 0 && basePhase.rounds.length <= basePhase.participants.length
-            ? ("single" as const)
-            : ("double" as const),
+        createKnockout: false,
+        knockout: baseSnapshot.knockout,
+        promotionCount: 0,
+        relegationCount: 0,
+        warnings: [],
       });
     }
 
     if (divisionsToCreate.length > 0) {
-      setNewSeasonPreview({ mode: "complete", nextYear: selectedYear, divisions: divisionsToCreate });
+      setNewSeasonPreview({
+        mode: "complete",
+        nextYear: selectedYear,
+        warnings: [],
+        divisions: divisionsToCreate,
+      });
     }
   }
 
-  function handleConfirmNextSeason() {
+  async function handleConfirmNextSeason() {
     if (!newSeasonPreview) return;
-    const createdSeasons: UniverseSeason[] = [];
-    const newMatchesMap: Record<string, UniverseMatch[]> = {};
-    const newRulesMap: Record<string, QualificationSlotRule[]> = {};
+    const context = buildEditionContext();
+    const strengths = currentStrengths();
+    const createdSeasons = materializeEdition(
+      context,
+      {
+        year: newSeasonPreview.nextYear,
+        divisions: newSeasonPreview.divisions,
+        warnings: newSeasonPreview.warnings,
+      },
+      { simulate: false, strengths },
+    ).filter((season) => season.participants.length >= 2);
 
-    for (const div of newSeasonPreview.divisions) {
-      if (div.participants.length < 2) continue;
-      const newId = `auto-${primaryPhase.competitionKey}-${div.category}-${newSeasonPreview.nextYear}`;
-      const schedule = generateRoundRobinSchedule(
-        div.participants.map((p) => p.teamExternalId),
-        { legs: div.legs, shuffle: true, seed: Number(newSeasonPreview.nextYear) },
-      );
-      const roundNums = [...new Set(schedule.map((m) => m.roundNumber))].sort((a, b) => a - b);
-      const rounds = roundNums.map((n) => ({ id: `${newId}-r-${n}`, name: `${n}ª Rodada`, number: n }));
-      const matches: UniverseMatch[] = schedule.map((m, idx) => ({
-        id: `${newId}-m-${idx}`,
-        roundId: `${newId}-r-${m.roundNumber}`,
-        roundName: m.roundName,
-        group: null,
-        homeTeamId: m.homeId,
-        awayTeamId: m.awayId ?? m.homeId,
-        homeClubId: m.homeId,
-        awayClubId: m.awayId ?? m.homeId,
-        homeScore: null,
-        awayScore: null,
-        homePenalties: null,
-        awayPenalties: null,
-        status: m.status,
-        title: null,
-      }));
-
-      const newSeason: UniverseSeason = {
-        id: newId,
-        competitionKey: primaryPhase.competitionKey,
-        competitionName,
-        scope: primaryPhase.scope,
-        federationCode,
-        label:
-          div.category === "Edição Principal"
-            ? `${competitionName} ${newSeasonPreview.nextYear}`
-            : `${div.category} - ${newSeasonPreview.nextYear}`,
-        divisionName: div.category,
-        format: "league",
-        twoLegged: div.legs === "double",
-        zones: div.zones,
-        participants: div.participants,
-        rounds,
-        matches,
-      };
-      createdSeasons.push(newSeason);
-      newMatchesMap[newId] = matches;
-      newRulesMap[newId] = buildInitialSlotRules(newSeason);
+    if (createdSeasons.length === 0) {
+      setSeasonStatus("Nenhuma série pôde ser gerada com os clubes disponíveis.");
+      return;
     }
 
-    setSeasonsList((prev) => [...createdSeasons, ...prev]);
-    setMatchesByPhase((prev) => ({ ...prev, ...newMatchesMap }));
-    setRulesByPhase((prev) => ({ ...prev, ...newRulesMap }));
+    setSeasonStatus("Salvando a temporada no Supabase...");
+    const persistError = await persistManagedPhases(createdSeasons);
+    registerCreatedSeasons(createdSeasons);
     setSelectedYear(newSeasonPreview.nextYear);
     setNewSeasonPreview(null);
     setRoundIdx(0);
+    setSeasonStatus(
+      persistError
+        ?? `${createdSeasons.length} fase(s) da temporada ${newSeasonPreview.nextYear} foram geradas.`,
+    );
+  }
+
+  async function handleCreateHistoricalSeason() {
+    if (primaryPhase.scope === "international") {
+      setSeasonStatus(
+        "A corrente histórica automática é calculada a partir das ligas estaduais; para competições internacionais use a temporada de cotas desejada.",
+      );
+      return;
+    }
+    const targetYear = Number.parseInt(historicalYear, 10);
+    if (!Number.isFinite(targetYear)) {
+      setSeasonStatus("Informe um ano válido para a temporada histórica.");
+      return;
+    }
+    const numericYears = [...new Set(
+      seasonsList
+        .map((season) => Number.parseInt(parseCategoryAndYear(season).year, 10))
+        .filter((year) => !Number.isNaN(year)),
+    )].sort((left, right) => left - right);
+    const anchorYearNumber = numericYears.find((year) => year > targetYear);
+    if (anchorYearNumber === undefined) {
+      setSeasonStatus("Não existe temporada posterior para servir de âncora à temporada histórica.");
+      return;
+    }
+    const anchorYear = String(anchorYearNumber);
+    const snapshots = buildDivisionSnapshots(anchorYear);
+    if (snapshots.length === 0) {
+      setSeasonStatus(`Não há séries completas em ${anchorYear} para ancorar a simulação.`);
+      return;
+    }
+    const existingYears = new Set(numericYears.map((year) => String(year)));
+    const historical = planHistoricalChain(
+      buildEditionContext(),
+      snapshots,
+      anchorYear,
+      String(targetYear),
+      buildClubPool(),
+      currentStrengths(),
+    );
+    const toCreate = historical.editions.filter(
+      (season) => !existingYears.has(parseCategoryAndYear(season).year),
+    );
+    if (toCreate.length === 0) {
+      setSeasonStatus(historical.warnings[0] ?? "Nenhuma temporada nova pôde ser gerada.");
+      return;
+    }
+
+    setSeasonStatus("Simulando e salvando a corrente histórica...");
+    const persistError = await persistManagedPhases(toCreate);
+    registerCreatedSeasons(toCreate);
+    setSelectedYear(historical.years[0] ?? String(targetYear));
+    setHistoricalYear("");
+    setSeasonStatus(
+      persistError
+        ?? `${historical.years[0]}–${historical.years[historical.years.length - 1]} geradas: ${toCreate.length} fase(s) simuladas.`,
+    );
   }
 
   function handlePrepareKnockout() {
@@ -678,23 +883,27 @@ export function CompetitionClient({
     }
   }
 
-  async function persistMatchResults() {
+  async function persistMatchResults(
+    matches: UniverseMatch[] = currentMatches,
+    phase: UniverseSeason = primaryPhase,
+    silent = false,
+  ) {
     const supabase = createBrowserSupabaseClient();
     if (!supabase) {
       setPersistenceStatus("Supabase não está configurado neste ambiente.");
       return;
     }
-    setPersistenceStatus("Salvando resultados...");
+    if (!silent) setPersistenceStatus("Salvando resultados...");
     const { data: { user } } = await supabase.auth.getUser();
     if (!user || user.app_metadata?.role !== "admin") {
       setPersistenceStatus("Entre como administrador no Painel Admin antes de salvar.");
       return;
     }
     const { error } = await supabase.from("match_result_overrides").upsert(
-      currentMatches.map((match) => ({
+      matches.map((match) => ({
         external_match_id: match.id,
-        competition_key: primaryPhase.competitionKey,
-        season_external_id: primaryPhase.id,
+        competition_key: phase.competitionKey,
+        season_external_id: phase.id,
         status: match.status,
         home_score: match.homeScore,
         away_score: match.awayScore,
@@ -794,6 +1003,28 @@ export function CompetitionClient({
             >
               + Nova Temporada
             </button>
+            <div
+              className="flex items-center gap-1 border rounded-md px-2 py-1"
+              style={{ borderColor: "var(--gold)" }}
+            >
+              <input
+                aria-label="Ano da temporada histórica"
+                inputMode="numeric"
+                placeholder="Ano"
+                value={historicalYear}
+                onChange={(event) => setHistoricalYear(event.target.value.replace(/\D/g, "").slice(0, 4))}
+                style={{ background: "transparent", color: "var(--text)" }}
+                className="w-14 text-xs font-bold outline-none"
+              />
+              <button
+                type="button"
+                onClick={handleCreateHistoricalSeason}
+                style={{ color: "var(--gold)" }}
+                className="text-xs font-extrabold cursor-pointer"
+              >
+                Criar histórica
+              </button>
+            </div>
             <button
               type="button"
               onClick={() => setManageMode((v) => !v)}
@@ -889,6 +1120,16 @@ export function CompetitionClient({
         </div>
       </section>
 
+      {seasonStatus && (
+        <div
+          role="status"
+          className="sports-card px-4 py-2 text-xs font-semibold"
+          style={{ color: "var(--gold)" }}
+        >
+          {seasonStatus}
+        </div>
+      )}
+
       {/* Auto Next Season Preview */}
       {newSeasonPreview && (
         <section
@@ -905,6 +1146,13 @@ export function CompetitionClient({
               <p className="text-xs" style={{ color: "var(--text-muted)" }}>
                 Todas as séries da competição serão geradas automaticamente com os clubes atualizados.
               </p>
+              {newSeasonPreview.warnings.length > 0 && (
+                <ul className="text-xs mt-1 space-y-0.5" style={{ color: "var(--gold)" }}>
+                  {newSeasonPreview.warnings.map((warning) => (
+                    <li key={warning}>⚠ {warning}</li>
+                  ))}
+                </ul>
+              )}
             </div>
             <div className="flex gap-2">
               <button
@@ -959,6 +1207,14 @@ export function CompetitionClient({
                     <option value="single">Só Ida</option>
                     <option value="double">Ida e Volta</option>
                   </select>
+                </div>
+                <div className="text-[11px] font-bold" style={{ color: "var(--text-muted)" }}>
+                  {d.format === "groups"
+                    ? `Grupos${d.groupCount ? ` (${d.groupCount})` : ""}`
+                    : d.format === "knockout"
+                      ? "Mata-Mata"
+                      : "Pontos Corridos"}
+                  {d.createKnockout ? " + Mata-Mata" : ""}
                 </div>
                 {d.promotedNames.length > 0 && (
                   <div style={{ color: "var(--accent)" }}>
@@ -1079,7 +1335,7 @@ export function CompetitionClient({
               </button>
               <button
                 type="button"
-                onClick={persistMatchResults}
+                onClick={() => void persistMatchResults()}
                 style={{ background: "var(--gold)", color: "#111" }}
                 className="px-3 py-2 rounded-md text-xs font-extrabold cursor-pointer"
               >
@@ -1161,6 +1417,7 @@ export function CompetitionClient({
                   type="button"
                   onClick={() => {
                     applyMatchesWithUndo(primaryPhase.id, pendingPreview.matches, `Simulação aplicada (seed ${seed - 1})`);
+                    void persistMatchResults(pendingPreview.matches, primaryPhase, true);
                     setPendingPreview(null);
                   }}
                   style={{ background: "var(--accent)", color: "#fff" }}

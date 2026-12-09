@@ -4,6 +4,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { officialSources } from "@/data/sources";
 import { loadUniverseDataset } from "@/lib/universe-data";
 import { loadPersistedCompetitionState } from "@/lib/supabase/competition-state";
+import { loadQualificationContext } from "@/lib/qualification-data";
 
 export const instant = false;
 
@@ -22,6 +23,9 @@ export default async function CompetitionDetailPage({
   const dataset = await loadUniverseDataset();
   const sourceSeasons = dataset.seasons.filter((s) => s.competitionKey === key);
   const seasons = await loadPersistedCompetitionState(key, sourceSeasons);
+  const qualificationContext = source.kind === "international"
+    ? await loadQualificationContext()
+    : null;
 
   return (
     <SiteShell>
@@ -30,6 +34,7 @@ export default async function CompetitionDetailPage({
         federationCode={source.federationCode ?? null}
         seasons={seasons}
         initialSeasonId={season}
+        qualificationContext={qualificationContext}
       />
     </SiteShell>
   );

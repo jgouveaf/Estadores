@@ -23,8 +23,10 @@ async function main() {
   ) as UniverseDataset;
 
 for (const targetYear of [2025, 2026]) {
-  const direct = targetClubIds("estadores", targetYear);
+  const estadores = targetClubIds("estadores", targetYear);
   const preEstadores = targetClubIds("repescagem", targetYear);
+  const direct = new Set([...estadores].filter((clubId) => !preEstadores.has(clubId)));
+  const advancedFromPre = new Set([...estadores].filter((clubId) => preEstadores.has(clubId)));
   console.log(`\n=== Vagas observadas em ${targetYear} ===`);
 
   for (const source of officialSources.filter((item) => item.kind === "league")) {
@@ -45,7 +47,13 @@ for (const targetYear of [2025, 2026]) {
       const scopes = groups.length > 0 ? groups : [null];
       for (const group of scopes) {
         for (const row of computeSeasonStandings(phase, group)) {
-          const route = direct.has(row.clubId) ? "D" : preEstadores.has(row.clubId) ? "P" : null;
+          const route = direct.has(row.clubId)
+            ? "D"
+            : advancedFromPre.has(row.clubId)
+              ? "P→E"
+              : preEstadores.has(row.clubId)
+                ? "P"
+                : null;
           if (route) ranks.push(`${route}:${group ? `${group}-` : ""}${row.position}:${row.name}`);
         }
       }
@@ -56,6 +64,9 @@ for (const targetYear of [2025, 2026]) {
       sourceYear,
       direct: directClubs.size,
       preEstadores: preEstadoresClubs.size,
+      advancedFromPre: new Set(
+        allParticipants.filter((participant) => advancedFromPre.has(participant.clubId)).map((participant) => participant.clubId),
+      ).size,
       classificationEvidence: ranks,
     }));
   }

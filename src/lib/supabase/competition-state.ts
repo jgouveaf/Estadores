@@ -10,7 +10,7 @@ interface ResultOverride {
   away_penalties: number | null;
 }
 
-function isUniverseSeason(value: unknown): value is UniverseSeason {
+export function isUniverseSeason(value: unknown): value is UniverseSeason {
   if (!value || typeof value !== "object") return false;
   const season = value as Partial<UniverseSeason>;
   return Boolean(

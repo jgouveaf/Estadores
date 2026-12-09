@@ -1,0 +1,146 @@
+import { officialSources } from "@/data/sources";
+import { computeDivisionStandings } from "@/domain/competition/season-plan";
+import type { FederationQuota, FederationStandingClub } from "@/domain/competition/qualification";
+import { parseCategoryAndYear } from "@/lib/season-grouping";
+import { isUniverseSeason } from "@/lib/supabase/competition-state";
+import { createClient } from "@/lib/supabase/server";
+import { loadUniverseDataset, type UniverseSeason } from "@/lib/universe-data";
+
+export interface QualificationContext {
+  quotas: FederationQuota[];
+  standings: FederationStandingClub[];
+}
+
+interface ResultOverride {
+  external_match_id: string;
+  status: "scheduled" | "played" | "bye";
+  home_score: number | null;
+  away_score: number | null;
+  home_penalties: number | null;
+  away_penalties: number | null;
+}
+
+function isTopDivision(season: UniverseSeason): boolean {
+  const { category } = parseCategoryAndYear(season);
+  if (!/^Série\b/i.test(category)) return true;
+  return /^Série\s+A\b/i.test(category);
+}
+
+/**
+ * Merges the seasons generated inside the app (managed_phases) and their manual
+ * score edits into the static dataset, so international qualification follows
+ * whatever was simulated instead of a frozen snapshot.
+ */
+function withManagedSeasons(
+  baseSeasons: readonly UniverseSeason[],
+  managedSeasons: readonly UniverseSeason[],
+  overrides: readonly ResultOverride[],
+): UniverseSeason[] {
+  const existingIds = new Set(baseSeasons.map((season) => season.id));
+  const merged = [
+    ...managedSeasons.filter((season) => !existingIds.has(season.id)),
+    ...baseSeasons,
+  ];
+
+  if (overrides.length === 0) return merged;
+  const overrideById = new Map(overrides.map((override) => [override.external_match_id, override]));
+  return merged.map((season) => ({
+    ...season,
+    matches: season.matches.map((match) => {
+      const override = overrideById.get(match.id);
+      return override
+        ? {
+            ...match,
+            status: override.status,
+            homeScore: override.home_score,
+            awayScore: override.away_score,
+            homePenalties: override.home_penalties,
+            awayPenalties: override.away_penalties,
+          }
+        : match;
+    }),
+  }));
+}
+
+/**
+ * Builds the raw material needed to fill the international competitions from the
+ * federation quotas: the latest final standings of each state's top division and
+ * the registered quota per federation/year.
+ */
+export async function loadQualificationContext(): Promise<QualificationContext> {
+  const dataset = await loadUniverseDataset();
+  const supabase = await createClient();
+
+  let seasons = dataset.seasons;
+  let quotaData: Array<{
+    edition_year: number;
+    direct_slots: number;
+    pre_estadores_slots: number;
+    federation_cup_slots: number;
+    federations: Array<{ code: string }> | null;
+  }> = [];
+
+  if (supabase) {
+    const [{ data: phaseRows }, { data: overrideRows }, { data: quotas }] = await Promise.all([
+      supabase.from("managed_phases").select("payload"),
+      supabase
+        .from("match_result_overrides")
+        .select("external_match_id,status,home_score,away_score,home_penalties,away_penalties"),
+      supabase
+        .from("federation_qualification_quotas")
+        .select("edition_year,direct_slots,pre_estadores_slots,federation_cup_slots,federations!inner(code)"),
+    ]);
+
+    const managedSeasons = (phaseRows ?? [])
+      .map((row) => row.payload)
+      .filter(isUniverseSeason);
+    seasons = withManagedSeasons(seasons, managedSeasons, (overrideRows ?? []) as ResultOverride[]);
+    quotaData = (quotas ?? []) as typeof quotaData;
+  }
+
+  const leagueSources = officialSources.filter(
+    (source) => source.kind === "league" && Boolean(source.federationCode),
+  );
+
+  const standings: FederationStandingClub[] = [];
+  for (const source of leagueSources) {
+    const federationCode = source.federationCode;
+    if (!federationCode) continue;
+
+    const seasonsByYear = new Map<string, UniverseSeason>();
+    for (const season of seasons) {
+      if (season.competitionKey !== source.key) continue;
+      if (season.format === "knockout") continue;
+      if (!isTopDivision(season)) continue;
+      const { year } = parseCategoryAndYear(season);
+      if (!/^\d{4}$/.test(year)) continue;
+      const existing = seasonsByYear.get(year);
+      if (!existing || season.participants.length > existing.participants.length) {
+        seasonsByYear.set(year, season);
+      }
+    }
+
+    for (const [year, season] of seasonsByYear) {
+      const ranked = computeDivisionStandings(season, season.matches);
+      for (const row of ranked) {
+        standings.push({
+          federationCode,
+          year: Number(year),
+          clubId: row.clubId,
+          name: row.name,
+          badgeUrl: row.badgeUrl,
+        });
+      }
+    }
+  }
+
+  const quotas = quotaData.map((row) => ({
+    federationCode: row.federations?.[0]?.code ?? "?",
+    editionYear: row.edition_year,
+    directSlots: row.direct_slots,
+    preEstadoresSlots: row.pre_estadores_slots,
+    federationCupSlots: row.federation_cup_slots,
+  }));
+
+  return { quotas, standings };
+}
