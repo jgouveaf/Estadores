@@ -332,7 +332,13 @@ export function CompetitionClient({
   }
 
   function handleSimulateSubset(targetIds: Set<string>) {
-    const fixtures = currentMatches
+    // Keep simulations already present in the open preview. Starting every
+    // click from currentMatches discarded match A when match B was simulated
+    // before the preview was confirmed.
+    const baseMatches = pendingPreview?.phaseId === primaryPhase.id
+      ? pendingPreview.matches
+      : currentMatches;
+    const fixtures = baseMatches
       .filter((m) => targetIds.has(m.id) && m.status !== "bye")
       .map((m) => ({ id: m.id, homeId: m.homeTeamId, awayId: m.awayTeamId }));
     if (fixtures.length === 0) return;
@@ -350,7 +356,7 @@ export function CompetitionClient({
       allowPenalties: primaryPhase.format === "knockout",
     });
     const resMap = new Map(results.map((r) => [r.matchId, r]));
-    const updated = currentMatches.map((m) => {
+    const updated = baseMatches.map((m) => {
       const sim = resMap.get(m.id);
       if (!sim) return m;
       return {
@@ -1369,7 +1375,7 @@ export function CompetitionClient({
                 type="button"
                 onClick={() =>
                   handleSimulateSubset(
-                    new Set(currentMatches.filter((m) => m.status === "scheduled").map((m) => m.id)),
+                    new Set(displayMatchesSource.filter((m) => m.status === "scheduled").map((m) => m.id)),
                   )
                 }
                 style={{ borderColor: "var(--gold)", color: "var(--gold)" }}
