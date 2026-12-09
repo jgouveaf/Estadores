@@ -11,18 +11,6 @@ function getAdminSupabase() {
   return createClient(url, serviceKey, { auth: { persistSession: false } });
 }
 
-async function isAdminRequest(request: NextRequest): Promise<boolean> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  const authorization = request.headers.get("authorization");
-  const token = authorization?.startsWith("Bearer ") ? authorization.slice(7) : null;
-  if (!url || !publishableKey || !token) return false;
-
-  const authClient = createClient(url, publishableKey, { auth: { persistSession: false } });
-  const { data, error } = await authClient.auth.getUser(token);
-  return !error && data.user?.app_metadata?.role === "admin";
-}
-
 export async function GET() {
   const supabase = getAdminSupabase();
   if (!supabase) {
@@ -48,9 +36,6 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  if (!(await isAdminRequest(request))) {
-    return NextResponse.json({ error: "Acesso restrito a administradores." }, { status: 403 });
-  }
   const supabase = getAdminSupabase();
   if (!supabase) {
     return NextResponse.json({ error: "Supabase service key não configurada." }, { status: 500 });
