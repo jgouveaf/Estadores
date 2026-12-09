@@ -15,7 +15,8 @@
     "import:normalize": "tsx scripts/normalize-copafacil.ts",
     "import:supabase": "tsx scripts/import-to-supabase.ts",
     "validate:monte-carlo": "tsx scripts/monte-carlo.ts",
-    "populate:international-tier": "tsx scripts/populate-international-tier.ts"
+    "populate:international-tier": "tsx scripts/populate-international-tier.ts",
+    "research:historical-ratings": "tsx scripts/build-historical-ratings.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

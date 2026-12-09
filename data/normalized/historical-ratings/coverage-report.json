@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-09T18:47:34.895Z",
+  "methodologyVersion": "historical-ratings-v1",
+  "clubCount": 482,
+  "yearRange": {
+    "start": 2000,
+    "end": 2026
+  },
+  "records": 13014,
+  "recordsWithEvidence": 1251,
+  "recordsMissingEvidence": 11763,
+  "sources": [
+    {
+      "name": "Adaoduque Brasileiro Dataset",
+      "url": "https://github.com/adaoduque/Brasileirao_Dataset",
+      "coverage": "Campeonato Brasileiro 2003-2024",
+      "license": "Not declared by repository",
+      "sha256": "c09d03d36debfd7d7aee71da9a9f0909b5e420fc80a1705f215efc93c76e83fc",
+      "files": [
+        "campeonato-brasileiro-full.csv"
+      ]
+    },
+    {
+      "name": "RSSSF Brasil",
+      "url": "https://www.rsssfbrasil.com/historical.htm",
+      "coverage": "Histórico nacional e estadual; cobertura por clube não conhecida",
+      "license": "Not assessed automatically"
+    },
+    {
+      "name": "Ranking de Clubes",
+      "url": "https://www.rankingclubes.com.br/",
+      "coverage": "Brasil 2000-2025",
+      "license": "Methodology public; not confirmed as reusable dataset",
+      "files": [
+        "data/raw/research-audit/ranking.html"
+      ]
+    },
+    {
+      "name": "ClubElo",
+      "url": "https://clubelo.com/",
+      "coverage": "International club Elo ratings; Brazilian coverage needs club-level verification",
+      "license": "Source terms not assessed",
+      "files": [
+        "data/raw/research-audit/clubelo.html"
+      ]
+    },
+    {
+      "name": "RSSSF Brasil",
+      "url": "https://www.rsssfbrasil.com/historical.htm",
+      "coverage": "National and state history index",
+      "license": "Terms not assessed",
+      "files": [
+        "data/raw/research-audit/rsssf.html"
+      ]
+    }
+  ],
+  "warnings": [
+    "Absence of data is not converted to zero strength.",
+    "State match counting includes the Universo Estadores migration and must be reviewed for duplicate season representations.",
+    "The public GitHub dataset declares no license.",
+    "Full 2000-2026 club coverage is incomplete."
+  ]
+}
