@@ -1,13 +1,35 @@
 import type { UniverseSeason } from "@/lib/universe-data";
 import { createClient } from "./server";
 
-interface ResultOverride {
+export interface ResultOverride {
   external_match_id: string;
   status: "scheduled" | "played" | "bye";
   home_score: number | null;
   away_score: number | null;
   home_penalties: number | null;
   away_penalties: number | null;
+}
+
+export function applyResultOverrides(
+  season: UniverseSeason,
+  overrideById: Map<string, ResultOverride>,
+): UniverseSeason {
+  return {
+    ...season,
+    matches: season.matches.map((match) => {
+      const override = overrideById.get(match.id);
+      return override
+        ? {
+            ...match,
+            status: override.status,
+            homeScore: override.home_score,
+            awayScore: override.away_score,
+            homePenalties: override.home_penalties,
+            awayPenalties: override.away_penalties,
+          }
+        : match;
+    }),
+  };
 }
 
 export function isUniverseSeason(value: unknown): value is UniverseSeason {
@@ -81,27 +103,13 @@ export async function loadPersistedCompetitionState(
   const overrideById = new Map(
     ((overrides ?? []) as ResultOverride[]).map((override) => [override.external_match_id, override]),
   );
-  const updatedSource = baseSeasons.map((season) => ({
-    ...season,
-    matches: season.matches.map((match) => {
-      const override = overrideById.get(match.id);
-      return override
-        ? {
-            ...match,
-            status: override.status,
-            homeScore: override.home_score,
-            awayScore: override.away_score,
-            homePenalties: override.home_penalties,
-            awayPenalties: override.away_penalties,
-          }
-        : match;
-    }),
-  }));
+  const updatedSource = baseSeasons.map((season) => applyResultOverrides(season, overrideById));
 
   const existingIds = new Set(updatedSource.map((season) => season.id));
   const persistedPhases = (managedPhases ?? [])
     .map((row) => row.payload)
     .filter(isUniverseSeason)
+    .map((season) => applyResultOverrides(season, overrideById))
     .filter((season) => !existingIds.has(season.id));
   const persistedLabels = new Set(persistedPhases.map((season) => season.label));
   return [
