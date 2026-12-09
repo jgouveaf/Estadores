@@ -15,7 +15,10 @@ export default async function CompetitionDetailPage({
   params: Promise<{ key: string }>;
   searchParams: Promise<{ season?: string }>;
 }) {
-  const { key } = await params;
+  const { key: requestedKey } = await params;
+  const key = requestedKey === "copa-de-prata"
+    ? "copa-da-federacao"
+    : requestedKey;
   const { season } = await searchParams;
   const source = officialSources.find((s) => s.key === key && s.kind !== "award");
   if (!source) notFound();
