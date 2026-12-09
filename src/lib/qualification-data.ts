@@ -4,7 +4,11 @@ import type { FederationQuota, FederationStandingClub } from "@/domain/competiti
 import { parseCategoryAndYear } from "@/lib/season-grouping";
 import { isUniverseSeason } from "@/lib/supabase/competition-state";
 import { createClient } from "@/lib/supabase/server";
-import { loadUniverseDataset, type UniverseSeason } from "@/lib/universe-data";
+import {
+  loadUniverseDataset,
+  normalizeUniverseCompetitionName,
+  type UniverseSeason,
+} from "@/lib/universe-data";
 
 export interface QualificationContext {
   quotas: FederationQuota[];
@@ -42,24 +46,26 @@ function withManagedSeasons(
     ...baseSeasons,
   ];
 
-  if (overrides.length === 0) return merged;
+  if (overrides.length === 0)   return merged.map(normalizeUniverseCompetitionName);
   const overrideById = new Map(overrides.map((override) => [override.external_match_id, override]));
-  return merged.map((season) => ({
-    ...season,
-    matches: season.matches.map((match) => {
-      const override = overrideById.get(match.id);
-      return override
-        ? {
-            ...match,
-            status: override.status,
-            homeScore: override.home_score,
-            awayScore: override.away_score,
-            homePenalties: override.home_penalties,
-            awayPenalties: override.away_penalties,
-          }
-        : match;
-    }),
-  }));
+  return merged
+    .map((season) => ({
+      ...season,
+      matches: season.matches.map((match) => {
+        const override = overrideById.get(match.id);
+        return override
+          ? {
+              ...match,
+              status: override.status,
+              homeScore: override.home_score,
+              awayScore: override.away_score,
+              homePenalties: override.home_penalties,
+              awayPenalties: override.away_penalties,
+            }
+          : match;
+      }),
+    }))
+    .map(normalizeUniverseCompetitionName);
 }
 
 /**

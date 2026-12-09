@@ -82,6 +82,24 @@ export interface MigrationReport {
   issues: Array<{ competitionKey: string; message: string; severity: string }>;
 }
 
+export function normalizeUniverseCompetitionName(season: UniverseSeason): UniverseSeason {
+  if (season.competitionKey === "repescagem") {
+    return {
+      ...season,
+      competitionName: "Pré-Estadores",
+      label: season.label.replace(/^Repescagem/, "Pré-Estadores"),
+    };
+  }
+  if (season.competitionKey === "copa-da-federacao") {
+    return {
+      ...season,
+      competitionName: "Copa de Prata",
+      label: season.label.replace(/^Copa da Federação/, "Copa de Prata"),
+    };
+  }
+  return season;
+}
+
 export const DEFAULT_LEAGUE_REGULATION: Regulation = {
   format: "league",
   points: { win: 3, draw: 1, loss: 0 },
@@ -107,21 +125,7 @@ export const loadUniverseDataset = cache(async (): Promise<UniverseDataset> => {
     const dataset = JSON.parse(raw) as UniverseDataset;
     return {
       ...dataset,
-      seasons: dataset.seasons.map((season) =>
-        season.competitionKey === "repescagem"
-          ? {
-              ...season,
-              competitionName: "Pré-Estadores",
-              label: season.label.replace(/^Repescagem/, "Pré-Estadores"),
-            }
-          : season.competitionKey === "copa-da-federacao"
-            ? {
-                ...season,
-                competitionName: "Copa de Prata",
-                label: season.label.replace(/^Copa da Federação/, "Copa de Prata"),
-              }
-            : season,
-      ),
+      seasons: dataset.seasons.map(normalizeUniverseCompetitionName),
     };
   } catch {
     return { generatedAt: "", clubs: [], seasons: [] };
