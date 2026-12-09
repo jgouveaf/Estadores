@@ -1214,15 +1214,68 @@ interface ReverseDivision {
   relegatedTargets: Set<string>;
 }
 
-function orderByStrength(
+function hashClubId(clubId: string): number {
+  let hash = 2166136261;
+  for (let index = 0; index < clubId.length; index += 1) {
+    hash ^= clubId.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+/**
+ * A club does not have the same season every year. Form, injuries and squad
+ * changes can move it a few points up or down. This per-season condition is
+ * what decides who fights for promotion or relegation, instead of a fixed
+ * rule that always moves the same clubs.
+ */
+const HISTORICAL_FORM_SPREAD = 12;
+const HISTORICAL_RECENT_MOVE_PENALTY = 4;
+
+function seasonCondition(
+  clubId: string,
+  year: number,
+  strength: number,
+  recentMover: boolean,
+  mode: "below" | "above",
+): number {
+  const rng = createSeededRng((hashClubId(clubId) ^ Math.imul(year, 2654435761)) >>> 0);
+  const form = (rng() - 0.5) * 2 * HISTORICAL_FORM_SPREAD;
+  const condition = strength + form;
+  if (!recentMover) return condition;
+  // A club that just moved is less likely to move again immediately, but a
+  // very good or very bad season can still push it over the line.
+  return mode === "below"
+    ? condition + HISTORICAL_RECENT_MOVE_PENALTY
+    : condition - HISTORICAL_RECENT_MOVE_PENALTY;
+}
+
+function orderByCondition(
   participants: readonly Participant[],
   strengths: ReadonlyMap<string, number>,
   direction: "asc" | "desc",
+  year: number,
+  recentMovers: ReadonlySet<string>,
+  mode: "below" | "above",
 ): Participant[] {
   return [...participants].sort((left, right) => {
     const leftStrength = strengths.get(left.clubId) ?? 55;
     const rightStrength = strengths.get(right.clubId) ?? 55;
-    return direction === "asc" ? leftStrength - rightStrength : rightStrength - leftStrength;
+    const leftCondition = seasonCondition(
+      left.clubId,
+      year,
+      leftStrength,
+      recentMovers.has(left.clubId),
+      mode,
+    );
+    const rightCondition = seasonCondition(
+      right.clubId,
+      year,
+      rightStrength,
+      recentMovers.has(right.clubId),
+      mode,
+    );
+    return direction === "asc" ? leftCondition - rightCondition : rightCondition - leftCondition;
   });
 }
 
@@ -1230,17 +1283,12 @@ function reverseOneYear(
   divisions: readonly DivisionSnapshot[],
   nextParticipants: ReadonlyArray<readonly Participant[]>,
   strengths: ReadonlyMap<string, number>,
-  blocked: ReadonlySet<string> = new Set(),
+  year: number,
+  recentMovers: ReadonlySet<string> = new Set(),
 ): ReverseDivision[] {
   const ordered = [...divisions].sort((left, right) => left.level - right.level);
   const pickedBelow: Participant[][] = ordered.map(() => []);
   const pickedAbove: Participant[][] = ordered.map(() => []);
-
-  // A club that moved in the immediately newer transition is not allowed to
-  // move again. This is what stops the promoted/relegated yo-yo: once a club
-  // goes up (or down), it has to spend at least another season in the new
-  // division before it can move again.
-  const canMove = (participant: Participant) => !blocked.has(participant.clubId);
 
   ordered.forEach((division, index) => {
     const next = [...nextParticipants[index]];
@@ -1251,18 +1299,31 @@ function reverseOneYear(
       ? movementForDivision(ordered[index - 1]).relegated.length
       : 0;
 
-    const available = orderByStrength(next, strengths, "asc");
+    const availableForBelow = orderByCondition(
+      next,
+      strengths,
+      "asc",
+      year,
+      recentMovers,
+      "below",
+    );
     const below: Participant[] = [];
-    for (const participant of available) {
+    for (const participant of availableForBelow) {
       if (below.length >= promotionFromBelow) break;
-      if (!canMove(participant)) continue;
       if (pickedAbove[index].some((picked) => picked.clubId === participant.clubId)) continue;
       below.push(participant);
     }
+    const availableForAbove = orderByCondition(
+      next,
+      strengths,
+      "desc",
+      year,
+      recentMovers,
+      "above",
+    );
     const above: Participant[] = [];
-    for (const participant of available) {
+    for (const participant of availableForAbove) {
       if (above.length >= relegationFromAbove) break;
-      if (!canMove(participant)) continue;
       if (below.some((picked) => picked.clubId === participant.clubId)) continue;
       above.push(participant);
     }
@@ -1316,11 +1377,17 @@ export function planHistoricalChain(
   let nextParticipants = ordered.map((division) => division.season.participants);
   const editions: UniverseSeason[] = [];
   const years: string[] = [];
-  let blocked = new Set<string>();
+  let recentMovers = new Set<string>();
 
   for (let yearNumber = start - 1; yearNumber >= end; yearNumber -= 1) {
     const year = String(yearNumber);
-    const reverse = reverseOneYear(ordered, nextParticipants, strengths, blocked);
+    const reverse = reverseOneYear(
+      ordered,
+      nextParticipants,
+      strengths,
+      yearNumber,
+      recentMovers,
+    );
     const planned: PlannedEdition = {
       year,
       warnings: [],
@@ -1361,7 +1428,7 @@ export function planHistoricalChain(
     );
     years.unshift(year);
     nextParticipants = reverse.map((division) => division.participants);
-    blocked = new Set(
+    recentMovers = new Set(
       reverse.flatMap((division) => [
         ...division.promotedTargets,
         ...division.relegatedTargets,
