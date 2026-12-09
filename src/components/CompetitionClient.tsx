@@ -506,7 +506,12 @@ export function CompetitionClient({
       target,
       editionYear,
       quotas: qualificationContext.quotas,
-      standings: qualificationContext.standings,
+      // International editions are qualified by the state leagues from the
+      // previous season. Without this cutoff, recreating 2026 after the 2026
+      // state leagues exist would incorrectly use their final table.
+      standings: qualificationContext.standings.filter(
+        (standing) => standing.year <= editionYear - 1,
+      ),
     });
     if (selection.clubs.length < 2) return null;
 
@@ -579,7 +584,7 @@ export function CompetitionClient({
     if (!supabase) return "Supabase não está configurado; a temporada ficou apenas nesta sessão.";
     const { data: { user } } = await supabase.auth.getUser();
     if (!user || user.app_metadata?.role !== "admin") {
-      return "Temporada gerada apenas nesta sessão. Entre como administrador para salvar permanentemente.";
+      return "Temporada gerada apenas nesta sessão. Entre com sua conta de edição para salvar permanentemente.";
     }
     const fallbackYear = Number.parseInt(new Date().getFullYear().toString(), 10);
     const rows = seasons.map((season) => {
@@ -782,8 +787,41 @@ export function CompetitionClient({
 
   async function handleCreateHistoricalSeason() {
     if (primaryPhase.scope === "international") {
+      const targetYear = Number.parseInt(historicalYear, 10);
+      if (!Number.isFinite(targetYear)) {
+        setSeasonStatus("Informe um ano válido para a edição histórica.");
+        return;
+      }
+      if (seasonsList.some((season) => parseCategoryAndYear(season).year === String(targetYear))) {
+        setSeasonStatus(`A edição ${targetYear} já existe nesta competição.`);
+        return;
+      }
+      const target = targetForCompetitionKey(primaryPhase.competitionKey);
+      const planned = target ? buildInternationalPlanned(target, String(targetYear)) : null;
+      if (!planned) {
+        setSeasonStatus(
+          `Não há classificados estaduais suficientes de ${targetYear - 1} para criar a edição ${targetYear}.`,
+        );
+        return;
+      }
+      const createdSeasons = materializeEdition(
+        buildEditionContext(),
+        { year: String(targetYear), divisions: [planned], warnings: planned.warnings },
+        { simulate: false, strengths: currentStrengths() },
+      ).filter((season) => season.participants.length >= 2);
+      if (createdSeasons.length === 0) {
+        setSeasonStatus("A edição não pôde ser gerada com os classificados disponíveis.");
+        return;
+      }
+      setSeasonStatus("Criando e salvando a edição histórica...");
+      const persistError = await persistManagedPhases(createdSeasons);
+      registerCreatedSeasons(createdSeasons);
+      setSelectedYear(String(targetYear));
+      setHistoricalYear("");
+      setRoundIdx(0);
       setSeasonStatus(
-        "A corrente histórica automática é calculada a partir das ligas estaduais; para competições internacionais use a temporada de cotas desejada.",
+        persistError
+          ?? `Edição ${targetYear} criada com ${planned.participants.length} clubes classificados por ${targetYear - 1}.`,
       );
       return;
     }
@@ -934,7 +972,7 @@ export function CompetitionClient({
     if (!silent) setPersistenceStatus("Salvando resultados...");
     const { data: { user } } = await supabase.auth.getUser();
     if (!user || user.app_metadata?.role !== "admin") {
-      setPersistenceStatus("Entre como administrador no Painel Admin antes de salvar.");
+      setPersistenceStatus("Entre com sua conta de edição antes de salvar.");
       return;
     }
     const { error } = await supabase.from("match_result_overrides").upsert(
@@ -947,7 +985,7 @@ export function CompetitionClient({
         away_score: match.awayScore,
         home_penalties: match.homePenalties,
         away_penalties: match.awayPenalties,
-        reason: "Alteração confirmada pela interface administrativa",
+        reason: "Alteração confirmada pela interface de edição",
         changed_by: user.id,
         updated_at: new Date().toISOString(),
       })),
@@ -966,7 +1004,7 @@ export function CompetitionClient({
     }
     const { data: { user } } = await supabase.auth.getUser();
     if (!user || user.app_metadata?.role !== "admin") {
-      setKnockoutError("Entre como administrador no Painel Admin antes de criar o mata-mata.");
+      setKnockoutError("Entre com sua conta de edição antes de criar o mata-mata.");
       return;
     }
     const { error } = await supabase.from("managed_phases").upsert({
