@@ -292,6 +292,89 @@ describe("season plan", () => {
     );
   });
 
+  it("keeps a club from moving in two consecutive historical transitions", () => {
+    const makeTeams = (prefix: string) =>
+      Array.from({ length: 8 }, (_, index) => participant(`${prefix}${index + 1}`));
+    const a = makeTeams("A");
+    const b = makeTeams("B");
+    const c = makeTeams("C");
+
+    const twoZones = { first: 2, first2: 0, last: 0, last2: 2 };
+    const knownDivisions = [
+      makeSnapshot("Série A", 0, a, [RELEGATION_TWO], "2020", twoZones),
+      makeSnapshot("Série B", 1, b, [PROMOTION_TWO, RELEGATION_TWO], "2020", twoZones),
+      makeSnapshot("Série C", 2, c, [PROMOTION_TWO], "2020", {
+        first: 2,
+        first2: 0,
+        last: 0,
+        last2: 0,
+      }),
+    ];
+    const pool = [...a, ...b, ...c].map((team) => ({
+      id: team.clubId,
+      canonicalName: team.name,
+      federationCode: "SP",
+      slug: team.clubId.toLowerCase(),
+      badgeUrl: null,
+      sourceKeys: [],
+      externalIds: [],
+    })) satisfies UniverseClub[];
+
+    // Strengths overlap across divisions on purpose, so the reverse chain has
+    // room to rotate clubs instead of always moving the same ones.
+    const strengths = new Map<string, number>();
+    a.forEach((team, index) => strengths.set(team.clubId, 90 - index * 4));
+    b.forEach((team, index) => strengths.set(team.clubId, 72 - index * 4));
+    c.forEach((team, index) => strengths.set(team.clubId, 54 - index * 4));
+
+    const historical = planHistoricalChain(
+      CONTEXT,
+      knownDivisions,
+      "2020",
+      "2017",
+      pool,
+      strengths,
+    );
+    expect(historical.years).toEqual(["2017", "2018", "2019"]);
+
+    const anchorDivision = new Map<string, string>([
+      ...a.map((team) => [team.clubId, "Série A"] as const),
+      ...b.map((team) => [team.clubId, "Série B"] as const),
+      ...c.map((team) => [team.clubId, "Série C"] as const),
+    ]);
+    const divisionByClub = (year: string) => {
+      const map = new Map<string, string>();
+      for (const season of historical.editions) {
+        if (!season.label.includes(year)) continue;
+        for (const team of season.participants) {
+          if (season.divisionName) map.set(team.clubId, season.divisionName);
+        }
+      }
+      return map;
+    };
+    const years = ["2017", "2018", "2019", "2020"];
+    const byYear = new Map(
+      years.map((year) => [year, year === "2020" ? anchorDivision : divisionByClub(year)]),
+    );
+    const movers = (from: string, to: string) => {
+      const previous = byYear.get(from)!;
+      const next = byYear.get(to)!;
+      const moved = new Set<string>();
+      for (const [clubId, division] of previous) {
+        const nextDivision = next.get(clubId);
+        if (nextDivision && nextDivision !== division) moved.add(clubId);
+      }
+      return moved;
+    };
+
+    const first = movers("2017", "2018");
+    const second = movers("2018", "2019");
+    const third = movers("2019", "2020");
+    expect(first.size).toBeGreaterThan(0);
+    expect([...first].filter((clubId) => second.has(clubId))).toEqual([]);
+    expect([...second].filter((clubId) => third.has(clubId))).toEqual([]);
+  });
+
   it("does not re-apply promotions from a division that is a year behind", () => {
     const a = Array.from({ length: 8 }, (_, index) => participant(`A${index + 1}`));
     const b = Array.from({ length: 8 }, (_, index) => participant(`B${index + 1}`));

@@ -509,6 +509,16 @@ export function planNextEdition(
   return { year: targetYear, divisions: planned, warnings };
 }
 
+/**
+ * Builds the strength profiles used to simulate a historical edition.
+ *
+ * The base strength already reflects how each club performed in the known
+ * seasons, so it must not be flattened into a fixed band. Flattening was
+ * making a small club dominate a giant whenever it happened to be the
+ * "promoted" team (for example, a lower-division side beating Palmeiras).
+ * Promoted/relegated clubs only receive a small nudge; the iterative target
+ * search in `simulateWithTargets` is responsible for the final positioning.
+ */
 function strengthsForParticipants(
   participants: readonly Participant[],
   targetPromoted: ReadonlySet<string>,
@@ -516,19 +526,16 @@ function strengthsForParticipants(
   baseStrengths: ReadonlyMap<string, number>,
 ): Map<string, ClubStrengthProfile> {
   const profiles = new Map<string, ClubStrengthProfile>();
-  let promotedIndex = 0;
-  let relegatedIndex = 0;
 
   for (const participant of participants) {
-    let strength = baseStrengths.get(participant.clubId) ?? 55;
+    const base = clamp(baseStrengths.get(participant.clubId) ?? 55, 1, 100);
+    let strength = base;
     if (targetPromoted.has(participant.clubId)) {
-      strength = 92 - promotedIndex * 0.5;
-      promotedIndex += 1;
+      // A club that goes up was one of the best of the division it is leaving,
+      // so a modest boost is enough without turning it into a super team.
+      strength = clamp(base + 4, 1, 100);
     } else if (targetRelegated.has(participant.clubId)) {
-      strength = 24 + relegatedIndex * 0.5;
-      relegatedIndex += 1;
-    } else {
-      strength = clamp(48 + (strength - 50) * 0.35, 38, 72);
+      strength = clamp(base - 4, 1, 100);
     }
     profiles.set(participant.teamExternalId, {
       id: participant.teamExternalId,
@@ -679,7 +686,10 @@ function simulateWithTargets(
 ): UniverseMatch[] {
   if (promoted.size === 0 && relegated.size === 0) {
     const profiles = buildProfiles(participants, strengths);
-    return simulateFixtures(matches, profiles, seed, false);
+    return simulateFixtures(matches, profiles, seed, false, {
+      randomness: 0.06,
+      upsetFactor: 0.01,
+    });
   }
 
   let best = matches;
@@ -705,8 +715,8 @@ function simulateWithTargets(
     }
 
     const simulated = simulateFixtures(matches, profiles, seed + attempt * 104729, false, {
-      randomness: Math.max(0.015, 0.12 - attempt * 0.004),
-      upsetFactor: Math.max(0, 0.02 - attempt * 0.001),
+      randomness: Math.max(0.01, 0.06 - attempt * 0.002),
+      upsetFactor: Math.max(0, 0.01 - attempt * 0.0005),
     });
     const standings = computeDivisionStandings({ ...season, matches: simulated }, simulated);
     const result = targetScore(standings, promoted, relegated, promotionCount, relegationCount);
@@ -1220,10 +1230,17 @@ function reverseOneYear(
   divisions: readonly DivisionSnapshot[],
   nextParticipants: ReadonlyArray<readonly Participant[]>,
   strengths: ReadonlyMap<string, number>,
+  blocked: ReadonlySet<string> = new Set(),
 ): ReverseDivision[] {
   const ordered = [...divisions].sort((left, right) => left.level - right.level);
   const pickedBelow: Participant[][] = ordered.map(() => []);
   const pickedAbove: Participant[][] = ordered.map(() => []);
+
+  // A club that moved in the immediately newer transition is not allowed to
+  // move again. This is what stops the promoted/relegated yo-yo: once a club
+  // goes up (or down), it has to spend at least another season in the new
+  // division before it can move again.
+  const canMove = (participant: Participant) => !blocked.has(participant.clubId);
 
   ordered.forEach((division, index) => {
     const next = [...nextParticipants[index]];
@@ -1238,12 +1255,14 @@ function reverseOneYear(
     const below: Participant[] = [];
     for (const participant of available) {
       if (below.length >= promotionFromBelow) break;
+      if (!canMove(participant)) continue;
       if (pickedAbove[index].some((picked) => picked.clubId === participant.clubId)) continue;
       below.push(participant);
     }
     const above: Participant[] = [];
     for (const participant of available) {
       if (above.length >= relegationFromAbove) break;
+      if (!canMove(participant)) continue;
       if (below.some((picked) => picked.clubId === participant.clubId)) continue;
       above.push(participant);
     }
@@ -1297,10 +1316,11 @@ export function planHistoricalChain(
   let nextParticipants = ordered.map((division) => division.season.participants);
   const editions: UniverseSeason[] = [];
   const years: string[] = [];
+  let blocked = new Set<string>();
 
   for (let yearNumber = start - 1; yearNumber >= end; yearNumber -= 1) {
     const year = String(yearNumber);
-    const reverse = reverseOneYear(ordered, nextParticipants, strengths);
+    const reverse = reverseOneYear(ordered, nextParticipants, strengths, blocked);
     const planned: PlannedEdition = {
       year,
       warnings: [],
@@ -1341,6 +1361,12 @@ export function planHistoricalChain(
     );
     years.unshift(year);
     nextParticipants = reverse.map((division) => division.participants);
+    blocked = new Set(
+      reverse.flatMap((division) => [
+        ...division.promotedTargets,
+        ...division.relegatedTargets,
+      ]),
+    );
   }
 
   // The pool is intentionally used only to detect a missing club in the future data.
