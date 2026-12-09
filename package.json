@@ -13,7 +13,8 @@
     "import:discover": "tsx scripts/discover-sources.ts",
     "import:copafacil": "tsx scripts/extract-copafacil.ts",
     "import:normalize": "tsx scripts/normalize-copafacil.ts",
-    "import:supabase": "tsx scripts/import-to-supabase.ts"
+    "import:supabase": "tsx scripts/import-to-supabase.ts",
+    "validate:monte-carlo": "tsx scripts/monte-carlo.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

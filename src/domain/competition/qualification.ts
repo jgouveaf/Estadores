@@ -4,6 +4,8 @@ export interface FederationQuota {
   directSlots: number;
   preEstadoresSlots: number;
   federationCupSlots: number;
+  copaBronzeSlots?: number;
+  preAdvanceSlots?: number;
 }
 
 export interface FederationStandingClub {
@@ -14,7 +16,13 @@ export interface FederationStandingClub {
   badgeUrl: string | null;
 }
 
-export type InternationalTarget = "estadores" | "pre-estadores" | "federation-cup";
+export type InternationalTarget =
+  | "estadores"
+  | "pre-estadores"
+  | "federation-cup"
+  | "copa-de-prata"
+  | "copa-de-bronze"
+  | "recopa";
 
 export interface InternationalSelection {
   target: InternationalTarget;
@@ -23,16 +31,21 @@ export interface InternationalSelection {
   missingFederations: string[];
 }
 
-const TARGET_SLOT_FIELD: Record<InternationalTarget, keyof FederationQuota> = {
+const TARGET_SLOT_FIELD: Partial<Record<InternationalTarget, keyof FederationQuota>> = {
   estadores: "directSlots",
   "pre-estadores": "preEstadoresSlots",
   "federation-cup": "federationCupSlots",
+  "copa-de-prata": "federationCupSlots",
+  "copa-de-bronze": "copaBronzeSlots",
 };
 
 function startPositionForTarget(target: InternationalTarget, quota: FederationQuota): number {
   if (target === "estadores") return 0;
   if (target === "pre-estadores") return quota.directSlots;
-  return quota.directSlots + quota.preEstadoresSlots;
+  if (target === "federation-cup" || target === "copa-de-prata") {
+    return quota.directSlots + quota.preEstadoresSlots;
+  }
+  return quota.directSlots + quota.preEstadoresSlots + (quota.federationCupSlots ?? 0);
 }
 
 /**
@@ -92,6 +105,14 @@ export function selectInternationalEntries(options: {
   standings: readonly FederationStandingClub[];
 }): InternationalSelection {
   const slotField = TARGET_SLOT_FIELD[options.target];
+  if (!slotField) {
+    return {
+      target: options.target,
+      editionYear: options.editionYear,
+      clubs: [],
+      missingFederations: [],
+    };
+  }
   const standingsByFederation = standingsForEdition(options.standings, options.editionYear);
   const selected: FederationStandingClub[] = [];
   const seen = new Set<string>();
@@ -124,6 +145,8 @@ export function selectInternationalEntries(options: {
 export function targetForCompetitionKey(key: string): InternationalTarget | null {
   if (key === "estadores") return "estadores";
   if (key === "repescagem") return "pre-estadores";
-  if (key === "copa-da-federacao") return "federation-cup";
+  if (key === "copa-da-federacao" || key === "copa-de-prata") return "copa-de-prata";
+  if (key === "copa-de-bronze") return "copa-de-bronze";
+  if (key === "recopa") return "recopa";
   return null;
 }

@@ -337,7 +337,7 @@ export function AdminClient({
                 <th className="p-2">Federação</th>
                 <th className="p-2 text-center">Diretas</th>
                 <th className="p-2 text-center">Pré-Estadores</th>
-                <th className="p-2 text-center">Copa da Federação</th>
+                <th className="p-2 text-center">Copa de Prata</th>
               </tr>
             </thead>
             <tbody>

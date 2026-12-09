@@ -1,0 +1,11 @@
+{
+  "simulations": 1000,
+  "matchesPerSimulation": 380,
+  "totalMatches": 380000,
+  "averageGoals": 2.749634210526316,
+  "drawRate": 0.23998947368421053,
+  "homeWinRate": 0.5235578947368421,
+  "awayWinRate": 0.23645263157894736,
+  "upsetRate": 0.23645263157894736,
+  "goleadaRate": 0.1699842105263158
+}

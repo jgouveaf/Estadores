@@ -114,7 +114,13 @@ export const loadUniverseDataset = cache(async (): Promise<UniverseDataset> => {
               competitionName: "Pré-Estadores",
               label: season.label.replace(/^Repescagem/, "Pré-Estadores"),
             }
-          : season,
+          : season.competitionKey === "copa-da-federacao"
+            ? {
+                ...season,
+                competitionName: "Copa de Prata",
+                label: season.label.replace(/^Copa da Federação/, "Copa de Prata"),
+              }
+            : season,
       ),
     };
   } catch {

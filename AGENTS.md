@@ -37,3 +37,12 @@ Construir uma plataforma persistente para migrar e administrar o Universo Estado
 
 As fontes autorizadas estão em `src/data/sources.ts`. O coletor só lê páginas públicas ou exportações fornecidas pelo administrador. Não contorna autenticação, CAPTCHA ou controles de acesso.
 
+## Hierarquia internacional
+
+- A hierarquia oficial é Estadores, Pré-Estadores, Copa de Prata, Copa de Bronze e Recopa.
+- A antiga Copa da Federação conserva os registros históricos, mas é publicada como Copa de Prata. Nunca criar uma competição paralela com o nome antigo.
+- A distribuição inicial é 37 diretos para Estadores, 32 para Pré-Estadores, 35 diretos para Prata e 32 para Bronze.
+- A Pré-Estadores envia 19 clubes à Estadores e 13 à Prata.
+- Estadores deve terminar com 56 clubes, Prata com 48 e Bronze com 32. Não permitir participantes duplicados entre elas.
+- Ratings históricos precisam de fonte, incerteza, versão de metodologia e indicação clara de estimativa. Não inventar dados ausentes.
+

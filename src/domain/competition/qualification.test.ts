@@ -43,7 +43,10 @@ describe("international qualification", () => {
   it("resolves the competition key to its quota target", () => {
     expect(targetForCompetitionKey("estadores")).toBe("estadores");
     expect(targetForCompetitionKey("repescagem")).toBe("pre-estadores");
-    expect(targetForCompetitionKey("copa-da-federacao")).toBe("federation-cup");
+    expect(targetForCompetitionKey("copa-da-federacao")).toBe("copa-de-prata");
+    expect(targetForCompetitionKey("copa-de-prata")).toBe("copa-de-prata");
+    expect(targetForCompetitionKey("copa-de-bronze")).toBe("copa-de-bronze");
+    expect(targetForCompetitionKey("recopa")).toBe("recopa");
     expect(targetForCompetitionKey("paulisteirao")).toBeNull();
   });
 

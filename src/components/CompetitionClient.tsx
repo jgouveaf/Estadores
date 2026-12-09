@@ -61,7 +61,8 @@ const BASE_REGULATION: Regulation = {
 const DESTINATION_OPTIONS = [
   "Estadores (Direto)",
   "Pré-Estadores",
-  "Copa da Federação",
+  "Copa de Prata",
+  "Copa de Bronze",
   "Série A (Acesso)",
   "Série B (Rebaixamento)",
   "Série C (Rebaixamento)",
@@ -1797,7 +1798,7 @@ export function CompetitionClient({
           <div>
             <h2 className="text-base font-extrabold">Regulamento & Vagas por Posição</h2>
             <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
-              Defina quais posições se classificam para Estadores, Pré-Estadores, Copa da Federação, Acesso ou Rebaixamento.
+              Defina quais posições se classificam para Estadores, Pré-Estadores, Copa de Prata, Copa de Bronze, Acesso ou Rebaixamento.
             </p>
           </div>
 
