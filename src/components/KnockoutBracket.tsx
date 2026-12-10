@@ -196,7 +196,12 @@ export function KnockoutBracket({
         ties: buildRoundTies(rMatches, season.participants),
       };
     })
-    .filter((c) => c.ties.length > 0);
+    .filter((column) =>
+      column.ties.length > 0
+      || (season.id.startsWith("recopa-auto-")
+        && /final/i.test(column.name)
+        && !/semi/i.test(column.name)),
+    );
 
   if (parsedRounds.length === 0) {
     return (
@@ -212,8 +217,30 @@ export function KnockoutBracket({
     lastRound.name.toLowerCase().includes("final") && !lastRound.name.toLowerCase().includes("semi");
   const preFinalRounds = isFinalRound ? parsedRounds.slice(0, -1) : parsedRounds;
 
+  const isPendingRecopaFinal =
+    isFinalRound && season.id.startsWith("recopa-auto-") && lastRound.ties.length === 0;
+  const pendingRecopaTie: BracketTie | null = isPendingRecopaFinal
+    ? {
+        key: "recopa-final-pending",
+        title: "Aguardando semifinal",
+        homeId: "",
+        awayId: "",
+        homeName: season.participants[0]?.name ?? "Campeão da Estadores",
+        awayName: "Vencedor da semifinal",
+        homeBadge: season.participants[0]?.badgeUrl ?? null,
+        awayBadge: null,
+        legs: [],
+        homeAgg: null,
+        awayAgg: null,
+        penText: null,
+        winnerSide: null,
+        isBye: false,
+      }
+    : null;
   const finalTie = isFinalRound
-    ? (lastRound.ties.find((t) => !t.title.toLowerCase().includes("3")) ?? lastRound.ties[0])
+    ? (lastRound.ties.find((t) => !t.title.toLowerCase().includes("3"))
+      ?? lastRound.ties[0]
+      ?? pendingRecopaTie)
     : null;
   const thirdPlaceTie = isFinalRound
     ? lastRound.ties.find((t) => t !== finalTie && t.title.toLowerCase().includes("3"))
@@ -276,6 +303,11 @@ export function KnockoutBracket({
               <div className="text-3xl leading-none" aria-hidden="true">
                 🏆
               </div>
+              {isPendingRecopaFinal && (
+                <div className="text-[10px] font-semibold" style={{ color: "var(--text-muted)" }}>
+                  Aguardando a conclusão da semifinal
+                </div>
+              )}
               <TieCard tie={finalTie} highlightFinal />
               {thirdPlaceTie && (
                 <div className="space-y-1.5 pt-2">

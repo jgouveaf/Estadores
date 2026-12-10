@@ -1,4 +1,8 @@
 import type { UniverseSeason } from "@/lib/universe-data";
+import {
+  isExcludedCompetitionEdition,
+  normalizeMineiraoSeriesBAsLeague,
+} from "../season-grouping";
 import { createClient } from "./server";
 
 export interface ResultOverride {
@@ -50,9 +54,12 @@ export async function loadPersistedCompetitionState(
   sourceSeasons: UniverseSeason[],
 ): Promise<UniverseSeason[]> {
   const supabase = await createClient();
-  if (!supabase) return sourceSeasons;
+  const visibleSourceSeasons = sourceSeasons.filter((season) =>
+    !isExcludedCompetitionEdition(season.competitionKey, season.label),
+  ).map(normalizeMineiraoSeriesBAsLeague);
+  if (!supabase) return visibleSourceSeasons;
 
-  let baseSeasons = sourceSeasons;
+  let baseSeasons = visibleSourceSeasons;
   if (baseSeasons.length === 0) {
     const { data: draftRows } = await supabase
       .from("seasons")
@@ -86,7 +93,9 @@ export async function loadPersistedCompetitionState(
         rounds: [],
         matches: [],
       };
-    });
+    }).filter((season) =>
+      !isExcludedCompetitionEdition(season.competitionKey, season.label),
+    ).map(normalizeMineiraoSeriesBAsLeague);
   }
 
   const [{ data: overrides }, { data: managedPhases }] = await Promise.all([
@@ -110,7 +119,11 @@ export async function loadPersistedCompetitionState(
     .map((row) => row.payload)
     .filter(isUniverseSeason)
     .map((season) => applyResultOverrides(season, overrideById))
-    .filter((season) => !existingIds.has(season.id));
+    .filter((season) =>
+      !existingIds.has(season.id)
+      && !isExcludedCompetitionEdition(season.competitionKey, season.label),
+    )
+    .map(normalizeMineiraoSeriesBAsLeague);
   const persistedLabels = new Set(persistedPhases.map((season) => season.label));
   return [
     ...persistedPhases,

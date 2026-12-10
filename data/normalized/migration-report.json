@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-08T00:59:31.994Z",
+  "generatedAt": "2026-12-10T00:05:48.829Z",
   "totals": {
     "clubs": 482,
     "seasonsOrPhases": 119,
     "matches": 8320,
-    "validatedLeaguePhases": 33,
+    "validatedLeaguePhases": 34,
     "mismatchedLeaguePhases": 0,
     "issues": 33
   },
@@ -328,9 +328,9 @@
       "matchesCount": 66,
       "playedCount": 66,
       "byesCount": 0,
-      "standingsChecked": 0,
+      "standingsChecked": 12,
       "standingsMismatches": [],
-      "status": "knockout_or_no_table"
+      "status": "validated"
     },
     {
       "competitionKey": "mineirao",

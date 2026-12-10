@@ -10,10 +10,23 @@ import {
   validateFinalInternationalTotals,
   type InternationalClubCandidate,
 } from "../src/domain/competition/international";
+import { officialSources } from "../src/data/sources";
 import type { UniverseClub, UniverseDataset } from "../src/lib/universe-data";
-import type { FederationStandingClub } from "../src/domain/competition/qualification";
 
 const YEAR = 2027;
+
+interface FederationQuotaProposal {
+  editionYear: number;
+  methodologyVersion: string;
+  quotas: Array<{
+    federationCode: string;
+    directSlots: number;
+    preEstadoresSlots: number;
+    federationCupSlots: number;
+    copaBronzeSlots: number;
+    coefficient: number;
+  }>;
+}
 
 function sqlText(value: string): string {
   return `'${value.replace(/'/g, "''")}'`;
@@ -40,118 +53,126 @@ function candidateFromClub(
 }
 
 async function main() {
+  const quotaProposal = JSON.parse(
+    await readFile(
+      path.join(process.cwd(), "data", "validation", `federation-quota-proposal-${YEAR}.json`),
+      "utf8",
+    ),
+  ) as FederationQuotaProposal;
+  const sourceFederations = [...new Set(
+    officialSources
+      .filter((source) => source.kind === "league" && source.federationCode)
+      .map((source) => source.federationCode as string),
+  )].sort();
+  const quotaCodes = quotaProposal.quotas.map((quota) => quota.federationCode).sort();
+  if (
+    quotaProposal.editionYear !== YEAR
+    || quotaProposal.quotas.length !== sourceFederations.length
+    || new Set(quotaCodes).size !== quotaCodes.length
+    || quotaCodes.some((code, index) => code !== sourceFederations[index])
+  ) {
+    throw new Error(`A proposta de cotas deve cobrir exatamente todas as federações de ${YEAR}.`);
+  }
+
   const dataset = JSON.parse(
     await readFile(path.join(process.cwd(), "data", "normalized", "universe.json"), "utf8"),
   ) as UniverseDataset;
   const activeClubs = dataset.clubs.filter((club) => Boolean(club.id));
   const strengths = deriveClubStrengths(activeClubs, dataset.seasons);
 
-  const standings: FederationStandingClub[] = [];
-  for (const federationCode of [...new Set(activeClubs.map((club) => club.federationCode).filter(Boolean))] as string[]) {
+  const rankedByFederation = new Map<string, Array<{ club: UniverseClub; position: number }>>();
+  for (const federationCode of sourceFederations) {
     const federationClubs = activeClubs.filter((club) => club.federationCode === federationCode);
-    const positions = new Map<string, number>();
-    federationClubs
+    const rankedClubs = federationClubs
       .sort((left, right) =>
         (strengths.get(right.id) ?? 0) - (strengths.get(left.id) ?? 0)
-        || left.canonicalName.localeCompare(right.canonicalName),
-      )
-      .forEach((club, index) => positions.set(club.id, index + 1));
-    federationClubs
-      .sort((left, right) =>
-        (positions.get(left.id) ?? 999) - (positions.get(right.id) ?? 999),
-      )
-      .forEach((club) => {
-        standings.push({
-          federationCode,
-          year: YEAR - 1,
-          clubId: club.id,
-          name: club.canonicalName,
-          badgeUrl: club.badgeUrl,
-        });
-      });
+        || left.canonicalName.localeCompare(right.canonicalName)
+        || left.id.localeCompare(right.id),
+      );
+    if (rankedClubs.length === 0) {
+      throw new Error(`Nenhum clube ativo encontrado para a federação ${federationCode}.`);
+    }
+    rankedByFederation.set(
+      federationCode,
+      rankedClubs.map((club, index) => ({ club, position: index + 1 })),
+    );
   }
 
-  const used = new Set<string>();
   const estadores: InternationalClubCandidate[] = [];
   const preEstadores: InternationalClubCandidate[] = [];
   const copaPrataDirect: InternationalClubCandidate[] = [];
+  const copaBronze: InternationalClubCandidate[] = [];
+  const quotaByFederation = new Map<string, FederationQuotaProposal["quotas"][number]>();
+  const toCandidate = (
+    federationCode: string,
+    rankedClub: { club: UniverseClub; position: number },
+  ) => candidateFromClub(
+    rankedClub.club,
+    rankedClub.position,
+    federationCode,
+    strengths.get(rankedClub.club.id) ?? 50,
+  );
 
-  const rankedPool = [...standings]
-    .map((row, index) => ({ row, index }))
-    .sort((left, right) =>
-      (strengths.get(right.row.clubId) ?? 0) - (strengths.get(left.row.clubId) ?? 0)
-      || left.row.federationCode.localeCompare(right.row.federationCode)
-      || left.row.clubId.localeCompare(right.row.clubId),
-    );
+  for (const quota of quotaProposal.quotas) {
+    const { federationCode, directSlots, preEstadoresSlots, federationCupSlots, copaBronzeSlots } = quota;
+    if (
+      [directSlots, preEstadoresSlots, federationCupSlots, copaBronzeSlots]
+        .some((slots) => !Number.isInteger(slots) || slots < 1)
+    ) {
+      throw new Error(`${federationCode}: cada competição deve ter ao menos uma vaga inteira.`);
+    }
+    quotaByFederation.set(federationCode, quota);
+    const ranked = rankedByFederation.get(federationCode) ?? [];
+    const totalSlots = directSlots + preEstadoresSlots + federationCupSlots + copaBronzeSlots;
+    if (totalSlots > ranked.length) {
+      throw new Error(`${federationCode}: ${totalSlots} vagas excedem os ${ranked.length} clubes ativos.`);
+    }
 
-  for (const { row } of rankedPool) {
-    if (estadores.length >= INTERNATIONAL_SLOT_PLAN.estadoresDirect) break;
-    if (used.has(row.clubId)) continue;
-    const club = activeClubs.find((item) => item.id === row.clubId);
-    if (!club) continue;
-    const position = rankedPool.findIndex((item) => item.row.clubId === row.clubId) + 1;
-    const candidate = candidateFromClub(
-      club,
-      position,
-      row.federationCode,
-      strengths.get(club.id) ?? 50,
-    );
-    estadores.push(candidate);
-    used.add(candidate.clubId);
+    estadores.push(...ranked.slice(0, directSlots).map((entry) => toCandidate(federationCode, entry)));
+    preEstadores.push(...ranked.slice(directSlots, directSlots + preEstadoresSlots)
+      .map((entry) => toCandidate(federationCode, entry)));
+    copaPrataDirect.push(...ranked.slice(
+      directSlots + preEstadoresSlots,
+      directSlots + preEstadoresSlots + federationCupSlots,
+    ).map((entry) => toCandidate(federationCode, entry)));
+    copaBronze.push(...ranked.slice(
+      directSlots + preEstadoresSlots + federationCupSlots,
+      totalSlots,
+    ).map((entry) => toCandidate(federationCode, entry)));
   }
 
-  for (const { row } of rankedPool) {
-    if (preEstadores.length >= INTERNATIONAL_SLOT_PLAN.preEstadores) break;
-    if (used.has(row.clubId)) continue;
-    const club = activeClubs.find((item) => item.id === row.clubId);
-    if (!club) continue;
-    const candidate = candidateFromClub(
-      club,
-      rankedPool.findIndex((item) => item.row.clubId === row.clubId) + 1,
-      row.federationCode,
-      strengths.get(club.id) ?? 50,
-    );
-    preEstadores.push(candidate);
-    used.add(candidate.clubId);
-  }
+  const orderByStrength = (left: InternationalClubCandidate, right: InternationalClubCandidate) =>
+    (right.performanceScore ?? 0) - (left.performanceScore ?? 0)
+    || left.federationCode.localeCompare(right.federationCode)
+    || left.clubId.localeCompare(right.clubId);
+  estadores.sort(orderByStrength);
+  preEstadores.sort(orderByStrength);
+  copaPrataDirect.sort(orderByStrength);
+  copaBronze.sort(orderByStrength);
 
-  for (const { row } of rankedPool) {
-    if (copaPrataDirect.length >= INTERNATIONAL_SLOT_PLAN.copaPrataDirect) break;
-    if (used.has(row.clubId)) continue;
-    const club = activeClubs.find((item) => item.id === row.clubId);
-    if (!club) continue;
-    const candidate = candidateFromClub(
-      club,
-      rankedPool.findIndex((item) => item.row.clubId === row.clubId) + 1,
-      row.federationCode,
-      strengths.get(club.id) ?? 50,
-    );
-    copaPrataDirect.push(candidate);
-    used.add(candidate.clubId);
+  const actualTotals = {
+    estadores: estadores.length,
+    preEstadores: preEstadores.length,
+    copaPrata: copaPrataDirect.length,
+    copaBronze: copaBronze.length,
+  };
+  if (
+    actualTotals.estadores !== INTERNATIONAL_SLOT_PLAN.estadoresDirect
+    || actualTotals.preEstadores !== INTERNATIONAL_SLOT_PLAN.preEstadores
+    || actualTotals.copaPrata !== INTERNATIONAL_SLOT_PLAN.copaPrataDirect
+    || actualTotals.copaBronze !== INTERNATIONAL_SLOT_PLAN.copaBronze
+  ) {
+    throw new Error(`Totais incompatíveis com o plano internacional: ${JSON.stringify(actualTotals)}.`);
   }
 
   const preToEstadores = preEstadores.slice(0, INTERNATIONAL_SLOT_PLAN.preEstadoresToEstadores);
   const preToPrata = preEstadores.slice(INTERNATIONAL_SLOT_PLAN.preEstadoresToEstadores);
   const estadoresFinal = [...estadores, ...preToEstadores];
   const copaPrataFinal = [...copaPrataDirect, ...preToPrata];
-
-  const copaBronze: InternationalClubCandidate[] = [];
-  for (const { row } of rankedPool) {
-    if (copaBronze.length >= INTERNATIONAL_SLOT_PLAN.copaBronzeTotal) break;
-    if (used.has(row.clubId)) continue;
-    const club = activeClubs.find((item) => item.id === row.clubId);
-    if (!club) continue;
-    copaBronze.push(candidateFromClub(
-      club,
-      rankedPool.findIndex((item) => item.row.clubId === row.clubId) + 1,
-      row.federationCode,
-      strengths.get(club.id) ?? 50,
-    ));
-    used.add(club.id);
-  }
-
-  if (copaBronze.length !== INTERNATIONAL_SLOT_PLAN.copaBronzeTotal) {
-    throw new Error(`Copa de Bronze proposal incomplete: ${copaBronze.length}/32`);
+  const directIds = [...estadores, ...preEstadores, ...copaPrataDirect, ...copaBronze]
+    .map((entry) => entry.clubId);
+  if (new Set(directIds).size !== directIds.length) {
+    throw new Error("A distribuição por federação produziu clube duplicado entre competições.");
   }
 
   validateFinalInternationalTotals(estadoresFinal, copaPrataFinal, copaBronze);
@@ -250,6 +271,7 @@ async function main() {
       estadores: preToEstadores.map((entry) => entry.clubId),
       copaPrata: preToPrata.map((entry) => entry.clubId),
     },
+    federationQuotas: [...quotaByFederation.values()],
     finals: {
       estadores: estadoresFinal.map((entry) => entry.clubId),
       copaPrata: copaPrataFinal.map((entry) => entry.clubId),
@@ -283,6 +305,16 @@ async function main() {
 
   const sql = [
     "begin;",
+    `do $$ begin
+       if exists (
+         select 1 from public.international_slot_proposals
+         where edition_year = ${YEAR}
+           and methodology_version = 'international-tier-2027-v1'
+           and status <> 'draft'
+       ) then
+         raise exception 'A proposta 2027 já foi aprovada ou revisada; ela não será sobrescrita.';
+       end if;
+     end $$;`,
     `insert into public.international_slot_proposals
       (edition_year,status,methodology_version,distribution,validation_errors)
      values (${YEAR}, 'draft', 'international-tier-2027-v1',
@@ -290,20 +322,14 @@ async function main() {
        '[]'::jsonb)
      on conflict (edition_year, methodology_version) do update
      set distribution = excluded.distribution,
-         validation_errors = excluded.validation_errors,
-         status = 'draft',
-         approved_at = null,
-         approved_by = null;`,
+         validation_errors = excluded.validation_errors
+     where international_slot_proposals.status = 'draft';`,
     ...rows.map((row) =>
       `insert into public.managed_phases
         (external_phase_id,competition_key,edition_year,payload,updated_at)
        values (${sqlText(row.external_phase_id)},${sqlText(row.competition_key)},${YEAR},
          ${sqlJson(row.payload)},now())
-       on conflict (external_phase_id) do update
-       set competition_key=excluded.competition_key,
-           edition_year=excluded.edition_year,
-           payload=excluded.payload,
-           updated_at=now();`,
+       on conflict (external_phase_id) do nothing;`,
     ),
     "commit;",
   ].join("\n");

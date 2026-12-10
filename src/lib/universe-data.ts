@@ -4,6 +4,10 @@ import { cache } from "react";
 import { officialSources } from "@/data/sources";
 import { calculateStandings } from "@/domain/competition/standings";
 import type { CompetitionRecord, Regulation, StandingRow } from "@/domain/competition/types";
+import {
+  isExcludedCompetitionEdition,
+  normalizeMineiraoSeriesBAsLeague,
+} from "./season-grouping";
 
 export interface UniverseClub {
   id: string;
@@ -125,7 +129,12 @@ export const loadUniverseDataset = cache(async (): Promise<UniverseDataset> => {
     const dataset = JSON.parse(raw) as UniverseDataset;
     return {
       ...dataset,
-      seasons: dataset.seasons.map(normalizeUniverseCompetitionName),
+      seasons: dataset.seasons
+        .filter((season) =>
+          !isExcludedCompetitionEdition(season.competitionKey, season.label),
+        )
+        .map(normalizeMineiraoSeriesBAsLeague)
+        .map(normalizeUniverseCompetitionName),
     };
   } catch {
     return { generatedAt: "", clubs: [], seasons: [] };

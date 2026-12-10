@@ -6,6 +6,38 @@ export interface EditionBundle {
   phases: UniverseSeason[];
 }
 
+export function isExcludedPaulisteiraoEdition(
+  competitionKey: string,
+  label: string,
+): boolean {
+  if (competitionKey !== "paulisteirao") return false;
+  const year = Number(label.match(/\b20\d{2}\b/)?.[0]);
+  return year >= 2011 && year <= 2024;
+}
+
+export function isExcludedCompetitionEdition(
+  competitionKey: string,
+  label: string,
+): boolean {
+  return isExcludedPaulisteiraoEdition(competitionKey, label)
+    || (competitionKey === "mineirao" && /\b2027\b/.test(label));
+}
+
+export function normalizeMineiraoSeriesBAsLeague<T extends UniverseSeason>(season: T): T {
+  if (
+    season.competitionKey !== "mineirao"
+    || !/^Série\s+B\b/i.test(season.label.trim())
+  ) {
+    return season;
+  }
+  return {
+    ...season,
+    format: "league",
+    participants: season.participants.map((participant) => ({ ...participant, group: null })),
+    matches: season.matches.map((match) => ({ ...match, group: null })),
+  };
+}
+
 function isKnockoutPhaseName(text: string): boolean {
   const lower = text.toLowerCase();
   return (
