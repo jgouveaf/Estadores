@@ -5,7 +5,14 @@ import { useMemo, useState } from "react";
 import { ClubBadge } from "@/components/ClubBadge";
 import { KnockoutBracket } from "@/components/KnockoutBracket";
 import { createSeededKnockoutOpening, selectGroupQualifiers } from "@/domain/competition/group-to-knockout";
-import { championForPhase } from "@/domain/competition/automatic-transition";
+import {
+  addRecopaFinal,
+  buildRecopaSeason,
+  championForPhase,
+  isPhaseChampion,
+  preEstadoresProgression,
+  type PhaseChampion,
+} from "@/domain/competition/automatic-transition";
 import { calculateStandings } from "@/domain/competition/standings";
 import {
   buildDivisionSnapshot,
@@ -19,8 +26,13 @@ import {
   type PlannedDivision,
 } from "@/domain/competition/season-plan";
 import {
+  combineApprovedPreEstadoresEntries,
+  effectiveQuotas,
+  rangesFromApprovedDirectAllocation,
+  rangesFromFederationQuota,
   selectInternationalEntries,
   targetForCompetitionKey,
+  type DirectInternationalDestination,
   type InternationalTarget,
 } from "@/domain/competition/qualification";
 import type { QualificationContext } from "@/lib/qualification-data";
@@ -84,15 +96,73 @@ function isTopDivisionSeason(phase: UniverseSeason): boolean {
 function buildInitialSlotRules(
   phase: UniverseSeason,
   isTopDivision = isTopDivisionSeason(phase),
+  qualificationContext?: QualificationContext | null,
 ): QualificationSlotRule[] {
   const rules: QualificationSlotRule[] = [];
   const total = phase.participants.length;
+  const relegationRule = phase.zones.last2 > 0 && total >= phase.zones.last2
+    ? {
+        id: "rule-rel",
+        fromPos: total - phase.zones.last2 + 1,
+        toPos: total,
+        destination: "Rebaixamento",
+        color: "var(--zone-relegation)",
+      }
+    : null;
+
+  if (phase.scope === "domestic" && isTopDivision && phase.federationCode && qualificationContext) {
+    const phaseYear = Number.parseInt(parseCategoryAndYear(phase).year, 10);
+    if (Number.isFinite(phaseYear)) {
+      const targetYear = phaseYear + 1;
+      const placementCapacity = Math.max(0, total - phase.zones.last2);
+      const allocation = qualificationContext.approvedDirectAllocations.find(
+        (entry) => entry.editionYear === targetYear,
+      );
+      let placementRanges = allocation
+        ? rangesFromApprovedDirectAllocation(
+            qualificationContext.standings.filter(
+              (standing) => standing.federationCode === phase.federationCode
+                && standing.year === phaseYear,
+            ),
+            allocation.assignments,
+            placementCapacity,
+          )
+        : [];
+      if (placementRanges.length === 0) {
+        const quota = effectiveQuotas(qualificationContext.quotas, targetYear)
+          .find((entry) => entry.federationCode === phase.federationCode);
+        if (quota) placementRanges = rangesFromFederationQuota(quota, placementCapacity);
+      }
+      if (placementRanges.length > 0) {
+        const placementLabels: Record<DirectInternationalDestination, { label: string; color: string }> = {
+          estadores: { label: "Estadores (Direto)", color: "var(--zone-direct)" },
+          "pre-estadores": { label: "Pré-Estadores", color: "var(--zone-playoff)" },
+          "copa-de-prata": { label: "Copa de Prata", color: "var(--zone-silver)" },
+          "copa-de-bronze": { label: "Copa de Bronze", color: "var(--zone-bronze)" },
+        };
+        const placementRules = placementRanges.map((range, index) => {
+          const placement = placementLabels[range.destination];
+          return {
+            id: `rule-international-${range.destination}-${range.fromPos}-${index}`,
+            fromPos: range.fromPos,
+            toPos: range.toPos,
+            destination: placement.label,
+            color: placement.color,
+          };
+        });
+        return relegationRule ? [...placementRules, relegationRule] : placementRules;
+      }
+    }
+  }
+
   if (phase.zones.first > 0) {
     rules.push({
       id: "rule-direct",
       fromPos: 1,
       toPos: phase.zones.first,
-      destination: isTopDivision ? "Estadores (Direto)" : "Acesso",
+      destination: phase.scope === "international"
+        ? "Classificação ao mata-mata"
+        : isTopDivision ? "Estadores (Direto)" : "Acesso",
       color: "var(--zone-direct)",
     });
   }
@@ -101,20 +171,38 @@ function buildInitialSlotRules(
       id: "rule-playoff",
       fromPos: phase.zones.first + 1,
       toPos: phase.zones.first + phase.zones.first2,
-      destination: isTopDivision ? "Pré-Estadores" : "Acesso",
+      destination: phase.scope === "international"
+        ? "Classificação ao mata-mata"
+        : isTopDivision ? "Pré-Estadores" : "Acesso",
       color: "var(--zone-playoff)",
     });
   }
-  if (phase.zones.last2 > 0 && total >= phase.zones.last2) {
-    rules.push({
-      id: "rule-rel",
-      fromPos: total - phase.zones.last2 + 1,
-      toPos: total,
-      destination: "Rebaixamento",
-      color: "var(--zone-relegation)",
-    });
-  }
+  if (relegationRule) rules.push(relegationRule);
   return rules;
+}
+
+function mergePhaseMatches(
+  phase: UniverseSeason,
+  current: readonly UniverseMatch[],
+  updates: readonly UniverseMatch[],
+): UniverseMatch[] {
+  const merged = new Map((current.length > 0 ? current : phase.matches).map((match) => [match.id, match]));
+  for (const match of updates) merged.set(match.id, match);
+  return [...merged.values()];
+}
+
+function objectRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : {};
+}
+
+function isUniverseMatch(value: unknown): value is UniverseMatch {
+  const match = objectRecord(value);
+  return typeof match.id === "string"
+    && (match.status === "played" || match.status === "scheduled" || match.status === "bye")
+    && typeof match.homeTeamId === "string"
+    && typeof match.awayTeamId === "string";
 }
 
 export function CompetitionClient({
@@ -169,7 +257,10 @@ export function CompetitionClient({
 
   // Configurable regulation slot rules per phase ID
   const [rulesByPhase, setRulesByPhase] = useState<Record<string, QualificationSlotRule[]>>(() =>
-    Object.fromEntries(initialSeasons.map((s) => [s.id, buildInitialSlotRules(s)])),
+    Object.fromEntries(initialSeasons.map((s) => [
+      s.id,
+      buildInitialSlotRules(s, undefined, qualificationContext),
+    ])),
   );
 
   const [activeTab, setActiveTab] = useState<"table" | "rules" | "champions">("table");
@@ -422,7 +513,8 @@ export function CompetitionClient({
       const phase = latestLeaguePhase(category, year);
       if (!phase || phase.participants.length < 2) return;
       const phaseMatches = matchesByPhase[phase.id] ?? phase.matches;
-      const rules = rulesByPhase[phase.id] ?? buildInitialSlotRules(phase, index === 0);
+      const rules = rulesByPhase[phase.id]
+        ?? buildInitialSlotRules(phase, index === 0, qualificationContext);
       const snapshot = buildDivisionSnapshot(
         phase,
         index,
@@ -446,7 +538,7 @@ export function CompetitionClient({
       0,
       matchesByPhase[phase.id] ?? phase.matches,
       Object.values(byCategory).flatMap((years) => Object.values(years).flat()),
-      buildInitialSlotRules(phase, true),
+      buildInitialSlotRules(phase, true, qualificationContext),
     );
     return {
       category: "Edição Principal",
@@ -483,10 +575,31 @@ export function CompetitionClient({
         (standing) => standing.year <= editionYear - 1,
       ),
     });
-    if (selection.clubs.length < 2) return null;
+    let selectedClubs = selection.clubs;
+    if (target === "estadores" || target === "copa-de-prata") {
+      const issue = qualificationContext.preAdvancementIssues
+        .find((entry) => entry.editionYear === editionYear);
+      if (issue) throw new Error(issue.message);
+      const advancement = qualificationContext.approvedPreAdvancements
+        .find((entry) => entry.editionYear === editionYear);
+      if (!advancement) {
+        throw new Error(`Não há progressão aprovada da Pré-Estadores para ${editionYear}.`);
+      }
+      if (selection.missingFederations.length > 0) {
+        throw new Error(
+          `Cotas diretas incompletas em ${selection.missingFederations.join(", ")} para ${editionYear}.`,
+        );
+      }
+      selectedClubs = combineApprovedPreEstadoresEntries(
+        selection.clubs,
+        target === "estadores" ? advancement.estadores : advancement.copaPrata,
+        target,
+      );
+    }
+    if (selectedClubs.length < 2) return null;
 
     const base = buildCarryOverPlanned();
-    const participants: Participant[] = selection.clubs.map((club) => ({
+    const participants: Participant[] = selectedClubs.map((club) => ({
       teamExternalId: club.clubId,
       clubId: club.clubId,
       name: club.name,
@@ -541,7 +654,7 @@ export function CompetitionClient({
     const newRulesMap: Record<string, QualificationSlotRule[]> = {};
     for (const season of created) {
       newMatchesMap[season.id] = season.matches;
-      newRulesMap[season.id] = buildInitialSlotRules(season);
+      newRulesMap[season.id] = buildInitialSlotRules(season, undefined, qualificationContext);
     }
     setSeasonsList((previous) => [...created, ...previous]);
     setMatchesByPhase((previous) => ({ ...previous, ...newMatchesMap }));
@@ -579,8 +692,14 @@ export function CompetitionClient({
 
     if (primaryPhase.scope === "international") {
       const target = targetForCompetitionKey(primaryPhase.competitionKey);
-      const planned = target ? buildInternationalPlanned(target, nextYear) : null;
-      const division = planned ?? buildCarryOverPlanned();
+      let division: PlannedDivision | null;
+      try {
+        const planned = target ? buildInternationalPlanned(target, nextYear) : null;
+        division = planned ?? (target === null || target === "recopa" ? buildCarryOverPlanned() : null);
+      } catch (error) {
+        setSeasonStatus(error instanceof Error ? error.message : "Falha ao validar a progressão internacional.");
+        return;
+      }
       if (!division) {
         setSeasonStatus("Não há participantes suficientes para gerar a próxima edição internacional.");
         return;
@@ -663,7 +782,7 @@ export function CompetitionClient({
         catIdx,
         matchesByPhase[basePhase.id] ?? basePhase.matches,
         Object.values(byCategory[missingCat] ?? {}).flat(),
-        buildInitialSlotRules(basePhase, catIdx === 0),
+        buildInitialSlotRules(basePhase, catIdx === 0, qualificationContext),
       );
 
       // Clubs from baseYear of this division that were NOT promoted into an existing higher division of selectedYear
@@ -763,7 +882,13 @@ export function CompetitionClient({
         return;
       }
       const target = targetForCompetitionKey(primaryPhase.competitionKey);
-      const planned = target ? buildInternationalPlanned(target, String(targetYear)) : null;
+      let planned: PlannedDivision | null;
+      try {
+        planned = target ? buildInternationalPlanned(target, String(targetYear)) : null;
+      } catch (error) {
+        setSeasonStatus(error instanceof Error ? error.message : "Falha ao validar a progressão internacional.");
+        return;
+      }
       if (!planned) {
         setSeasonStatus(
           `Não há classificados estaduais suficientes de ${targetYear - 1} para criar a edição ${targetYear}.`,
@@ -935,6 +1060,7 @@ export function CompetitionClient({
       setPersistenceStatus("Supabase não está configurado neste ambiente.");
       return;
     }
+    const database = supabase;
     if (!silent) setPersistenceStatus("Salvando resultados...");
     const { error } = await supabase.from("match_result_overrides").upsert(
       matches.map((match) => ({
@@ -957,42 +1083,231 @@ export function CompetitionClient({
       return;
     }
 
-    const completeMatches = matches.map((match) =>
-      match.status === "scheduled" ? { ...match, status: "scheduled" as const } : match,
+    const completeMatches = mergePhaseMatches(
+      phase,
+      matchesByPhase[phase.id] ?? phase.matches,
+      matches,
     );
-    if (["estadores", "copa-da-federacao", "copa-de-bronze", "recopa"].includes(phase.competitionKey)) {
-      const champion = championForPhase(phase, completeMatches);
-      if (champion) {
-        const year = Number.parseInt(selectedYear, 10) || new Date().getFullYear();
-        const field =
-          phase.competitionKey === "estadores" ? "estadores"
-          : phase.competitionKey === "copa-da-federacao" ? "prata"
-          : phase.competitionKey === "copa-de-bronze" ? "bronze"
-          : "recopa";
-        const { data: existing } = await supabase
-          .from("international_slot_proposals")
-          .select("id,distribution")
-          .eq("edition_year", year)
-          .maybeSingle();
-        const distribution = (existing?.distribution as Record<string, unknown> | null) ?? {};
-        const champions = (distribution.champions as Record<string, string | null> | undefined) ?? {};
-        const nextDistribution = {
-          ...distribution,
-          champions: { ...champions, [field]: champion.clubId },
-        };
-        const { error: proposalError } = await supabase
-          .from("international_slot_proposals")
-          .upsert({
-            edition_year: year,
-            status: "draft",
-            methodology_version: "international-tier-2027-v1",
-            distribution: nextDistribution,
-            validation_errors: [],
-          }, { onConflict: "edition_year,methodology_version" });
-        if (proposalError) {
-          setPersistenceStatus(`Resultados salvos; campeão pendente: ${proposalError.message}`);
+    const year = Number.parseInt(selectedYear, 10);
+    if (!Number.isInteger(year) || year < 1900 || year > 2200) {
+      setPersistenceStatus("Resultados salvos; edição inválida para gerar progressões automáticas.");
+      return;
+    }
+
+    async function updateDraftDistribution(
+      update: (distribution: Record<string, unknown>) => Record<string, unknown>,
+    ): Promise<Record<string, unknown> | null> {
+      const methodologyVersion = "international-tier-2027-v1";
+      const { data: existing, error: readError } = await database
+        .from("international_slot_proposals")
+        .select("status,distribution,validation_errors")
+        .eq("edition_year", year)
+        .eq("methodology_version", methodologyVersion)
+        .maybeSingle();
+      if (readError) {
+        setPersistenceStatus(`Resultados salvos; proposta pendente: ${readError.message}`);
+        return null;
+      }
+      if (existing && existing.status !== "draft") {
+        setPersistenceStatus(
+          `Resultados salvos; proposta ${existing.status} preservada sem alteração automática.`,
+        );
+        return null;
+      }
+      const nextDistribution = update(objectRecord(existing?.distribution));
+      const { error: writeError } = await database
+        .from("international_slot_proposals")
+        .upsert({
+          edition_year: year,
+          status: existing?.status ?? "draft",
+          methodology_version: methodologyVersion,
+          distribution: nextDistribution,
+          validation_errors: existing?.validation_errors ?? [],
+        }, { onConflict: "edition_year,methodology_version" });
+      if (writeError) {
+        setPersistenceStatus(`Resultados salvos; proposta pendente: ${writeError.message}`);
+        return null;
+      }
+      return nextDistribution;
+    }
+
+    if (["repescagem", "pre-estadores"].includes(phase.competitionKey)) {
+      try {
+        const progression = preEstadoresProgression(phase, completeMatches);
+        if (progression) {
+          const distribution = await updateDraftDistribution((current) => ({
+            ...current,
+            preEstadoresProgression: {
+              sourceSeasonId: phase.id,
+              rankedClubIds: progression.rankedClubIds,
+              destinations: {
+                estadores: progression.estadores,
+                "copa-de-prata": progression.copaPrata,
+              },
+              criteria: [
+                "points_per_match",
+                "wins_per_match",
+                "goal_difference_per_match",
+                "goals_for_per_match",
+                "canonical_club_id",
+              ],
+            },
+          }));
+          if (!distribution) return;
+          setPersistenceStatus(
+            "Resultados salvos; proposta de avanço registrada: 19 para Estadores e 13 para Copa de Prata.",
+          );
           return;
         }
+      } catch (progressionError) {
+        setPersistenceStatus(
+          `Resultados salvos; avanço da Pré-Estadores pendente: ${
+            progressionError instanceof Error ? progressionError.message : "dados inválidos"
+          }`,
+        );
+        return;
+      }
+    }
+
+    const championField =
+      phase.competitionKey === "estadores" ? "estadores"
+      : ["copa-da-federacao", "copa-de-prata"].includes(phase.competitionKey) ? "prata"
+      : phase.competitionKey === "copa-de-bronze" ? "bronze"
+      : null;
+    if (championField) {
+      const champion = championForPhase(phase, completeMatches);
+      if (champion) {
+        const distribution = await updateDraftDistribution((current) => {
+          const champions = objectRecord(current.champions);
+          const championParticipants = objectRecord(current.championParticipants);
+          return {
+            ...current,
+            champions: { ...champions, [championField]: champion.clubId },
+            championParticipants: {
+              ...championParticipants,
+              [championField]: champion,
+            },
+          };
+        });
+        if (!distribution) return;
+
+        const savedChampions = objectRecord(distribution.championParticipants);
+        const recopaChampions: {
+          estadores: PhaseChampion | null;
+          prata: PhaseChampion | null;
+          bronze: PhaseChampion | null;
+        } = {
+          estadores: isPhaseChampion(savedChampions.estadores) ? savedChampions.estadores : null,
+          prata: isPhaseChampion(savedChampions.prata) ? savedChampions.prata : null,
+          bronze: isPhaseChampion(savedChampions.bronze) ? savedChampions.bronze : null,
+        };
+        const allChampionsPresent = Object.values(recopaChampions).every(Boolean);
+        const recopa = buildRecopaSeason(recopaChampions, year);
+        if (allChampionsPresent && !recopa) {
+          setPersistenceStatus(
+            "Campeões duplicados ou inválidos; a Recopa não foi gerada e os dados foram preservados.",
+          );
+          return;
+        }
+        if (recopa) {
+          const { data: existingRecopa, error: existingRecopaError } = await supabase
+            .from("managed_phases")
+            .select("payload")
+            .eq("external_phase_id", recopa.id)
+            .maybeSingle();
+          if (existingRecopaError) {
+            setPersistenceStatus(`Campeões salvos; chave da Recopa pendente: ${existingRecopaError.message}`);
+            return;
+          }
+          if (existingRecopa) {
+            if (objectRecord(existingRecopa.payload).id !== recopa.id) {
+              setPersistenceStatus("Fase da Recopa existente com conteúdo incompatível; preservada.");
+              return;
+            }
+            setPersistenceStatus("Resultados salvos; fase existente da Recopa preservada.");
+            return;
+          }
+          const { error: recopaError } = await supabase.from("managed_phases").upsert({
+            external_phase_id: recopa.id,
+            competition_key: "recopa",
+            edition_year: year,
+            payload: recopa,
+            created_by: null,
+            updated_at: new Date().toISOString(),
+          }, { onConflict: "external_phase_id", ignoreDuplicates: true });
+          if (recopaError) {
+            setPersistenceStatus(`Campeões salvos; chave da Recopa pendente: ${recopaError.message}`);
+            return;
+          }
+          setPersistenceStatus(
+            "Resultados salvos; semifinal da Recopa gerada entre Copa de Prata e Copa de Bronze.",
+          );
+          return;
+        }
+      }
+    }
+
+    if (phase.competitionKey === "recopa" && phase.id.startsWith("recopa-auto-")) {
+      const progressed = addRecopaFinal(
+        { ...phase, matches: completeMatches },
+        completeMatches,
+      );
+      if (progressed) {
+        const { data: existingPhase, error: phaseReadError } = await supabase
+          .from("managed_phases")
+          .select("payload")
+          .eq("external_phase_id", phase.id)
+          .maybeSingle();
+        if (phaseReadError) {
+          setPersistenceStatus(`Semifinal salva; final da Recopa pendente: ${phaseReadError.message}`);
+          return;
+        }
+        if (!existingPhase) {
+          setPersistenceStatus("Semifinal salva; fase automática da Recopa não encontrada para atualização.");
+          return;
+        }
+        const savedPayload = objectRecord(existingPhase.payload);
+        if (savedPayload.id !== phase.id) {
+          setPersistenceStatus("Fase automática da Recopa incompatível; nenhum dado foi alterado.");
+          return;
+        }
+        const savedMatches = Array.isArray(savedPayload.matches)
+          ? savedPayload.matches.filter(isUniverseMatch)
+          : [];
+        const finalRoundId = phase.rounds.find((round) =>
+          /final/i.test(round.name) && !/semi/i.test(round.name),
+        )?.id;
+        if (finalRoundId && savedMatches.some((match) => match.roundId === finalRoundId)) {
+          setPersistenceStatus("Final da Recopa já existe; a fase foi preservada sem alteração.");
+          return;
+        }
+        const latestMatches = mergePhaseMatches(phase, savedMatches, completeMatches);
+        const latestProgression = addRecopaFinal(
+          { ...phase, matches: latestMatches },
+          latestMatches,
+        );
+        if (!latestProgression) {
+          setPersistenceStatus("Semifinal salva; progressão da Recopa aguarda uma decisão válida.");
+          return;
+        }
+        const { error: phaseWriteError } = await supabase.from("managed_phases").upsert({
+          external_phase_id: latestProgression.id,
+          competition_key: "recopa",
+          edition_year: year,
+          payload: latestProgression,
+          created_by: null,
+          updated_at: new Date().toISOString(),
+        }, { onConflict: "external_phase_id" });
+        if (phaseWriteError) {
+          setPersistenceStatus(`Semifinal salva; final da Recopa pendente: ${phaseWriteError.message}`);
+          return;
+        }
+        setMatchesByPhase((previous) => ({ ...previous, [phase.id]: latestProgression.matches }));
+        setSeasonsList((previous) => previous.map((season) =>
+          season.id === phase.id ? { ...season, matches: latestProgression.matches } : season,
+        ));
+        setPersistenceStatus("Semifinal salva; final da Recopa gerada automaticamente.");
+        return;
       }
     }
     setPersistenceStatus("Resultados salvos permanentemente.");
@@ -1320,7 +1635,7 @@ export function CompetitionClient({
                 Próxima fase: mata-mata
               </h2>
               <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                Gere a chave usando a classificação final. O sistema completa com os melhores da posição seguinte e usa BYEs quando necessário.
+                Gere a chave usando a classificação final. Só avançam as vagas definidas por grupo; lugares restantes na chave recebem BYE.
               </p>
             </div>
             <div className="flex flex-wrap items-end gap-3">
@@ -1930,6 +2245,8 @@ export function CompetitionClient({
               >
                 <option value="var(--zone-direct)">Azul (Direto/Acesso)</option>
                 <option value="var(--zone-playoff)">Ciano (Pré-Estadores)</option>
+                <option value="var(--zone-silver)">Prata (Copa de Prata)</option>
+                <option value="var(--zone-bronze)">Bronze (Copa de Bronze)</option>
                 <option value="var(--zone-relegation)">Vermelho (Rebaixamento)</option>
                 <option value="var(--gold)">Dourado (Título/Especial)</option>
               </select>

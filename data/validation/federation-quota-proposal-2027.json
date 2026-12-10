@@ -1,0 +1,249 @@
+{
+  "editionYear": 2027,
+  "methodologyVersion": "federation-quota-performance-v1",
+  "coefficientMethodologyVersion": "federation-coefficient-v1",
+  "coefficientThroughYear": 2026,
+  "minimumSlotsPerFederation": 1,
+  "totals": {
+    "estadoresDirect": 37,
+    "preEstadores": 32,
+    "copaPrataDirect": 35,
+    "copaBronze": 32
+  },
+  "quotas": [
+    {
+      "federationCode": "AC",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 2.8889
+    },
+    {
+      "federationCode": "AL",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 4.7308
+    },
+    {
+      "federationCode": "AM",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 6
+    },
+    {
+      "federationCode": "AP",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 3.1111
+    },
+    {
+      "federationCode": "BA",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 8.2955
+    },
+    {
+      "federationCode": "CE",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 6.35
+    },
+    {
+      "federationCode": "DF",
+      "editionYear": 2027,
+      "directSlots": 2,
+      "preEstadoresSlots": 2,
+      "federationCupSlots": 2,
+      "copaBronzeSlots": 2,
+      "coefficient": 9.1818
+    },
+    {
+      "federationCode": "ES",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 4.0769
+    },
+    {
+      "federationCode": "GO",
+      "editionYear": 2027,
+      "directSlots": 2,
+      "preEstadoresSlots": 2,
+      "federationCupSlots": 2,
+      "copaBronzeSlots": 2,
+      "coefficient": 10.2733
+    },
+    {
+      "federationCode": "MA",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 2.0909
+    },
+    {
+      "federationCode": "MG",
+      "editionYear": 2027,
+      "directSlots": 2,
+      "preEstadoresSlots": 2,
+      "federationCupSlots": 2,
+      "copaBronzeSlots": 2,
+      "coefficient": 17.2742
+    },
+    {
+      "federationCode": "MT",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 7.6215
+    },
+    {
+      "federationCode": "PA",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 6.5
+    },
+    {
+      "federationCode": "PB",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 2.5
+    },
+    {
+      "federationCode": "PE",
+      "editionYear": 2027,
+      "directSlots": 2,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 2,
+      "copaBronzeSlots": 1,
+      "coefficient": 8.75
+    },
+    {
+      "federationCode": "PI",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 3.7143
+    },
+    {
+      "federationCode": "PR",
+      "editionYear": 2027,
+      "directSlots": 2,
+      "preEstadoresSlots": 2,
+      "federationCupSlots": 2,
+      "copaBronzeSlots": 2,
+      "coefficient": 14.2569
+    },
+    {
+      "federationCode": "RJ",
+      "editionYear": 2027,
+      "directSlots": 3,
+      "preEstadoresSlots": 2,
+      "federationCupSlots": 2,
+      "copaBronzeSlots": 2,
+      "coefficient": 29.583
+    },
+    {
+      "federationCode": "RN",
+      "editionYear": 2027,
+      "directSlots": 2,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 2,
+      "copaBronzeSlots": 1,
+      "coefficient": 8.5
+    },
+    {
+      "federationCode": "RO",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 6.2222
+    },
+    {
+      "federationCode": "RR",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 5.9444
+    },
+    {
+      "federationCode": "RS",
+      "editionYear": 2027,
+      "directSlots": 2,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 2,
+      "copaBronzeSlots": 1,
+      "coefficient": 8.4194
+    },
+    {
+      "federationCode": "SC",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 8.3846
+    },
+    {
+      "federationCode": "SE",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 4.3929
+    },
+    {
+      "federationCode": "SP",
+      "editionYear": 2027,
+      "directSlots": 3,
+      "preEstadoresSlots": 2,
+      "federationCupSlots": 2,
+      "copaBronzeSlots": 2,
+      "coefficient": 30.1158
+    },
+    {
+      "federationCode": "TO",
+      "editionYear": 2027,
+      "directSlots": 1,
+      "preEstadoresSlots": 1,
+      "federationCupSlots": 1,
+      "copaBronzeSlots": 1,
+      "coefficient": 5.8889
+    }
+  ]
+}

@@ -16,6 +16,7 @@
     "import:supabase": "tsx scripts/import-to-supabase.ts",
     "validate:monte-carlo": "tsx scripts/monte-carlo.ts",
     "populate:international-tier": "tsx scripts/populate-international-tier.ts",
+    "propose:federation-quotas": "tsx scripts/propose-federation-quotas.ts",
     "research:historical-ratings": "tsx scripts/build-historical-ratings.ts",
     "validate:coefficients": "tsx scripts/build-federation-coefficients.ts",
     "research:rsssf-sweep": "tsx scripts/collect-historical-rsssf-sweep.ts",

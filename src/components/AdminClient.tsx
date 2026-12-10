@@ -26,6 +26,7 @@ export function AdminClient({
     directSlots: number;
     playoffSlots: number;
     federationCupSlots: number;
+    copaBronzeSlots: number;
   }>;
 }) {
   const [email, setEmail] = useState("");
@@ -326,7 +327,7 @@ export function AdminClient({
         <div>
           <h2 className="text-base font-extrabold">Vagas Estaduais → Competições Internacionais</h2>
           <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
-            Cotas observadas nas listas reais de participantes. Entradas INTL não entram nesta distribuição.
+            Cotas por federação para Estadores, Pré-Estadores, Copa de Prata e Copa de Bronze.
           </p>
         </div>
         <div className="sports-table-wrap">
@@ -338,6 +339,7 @@ export function AdminClient({
                 <th className="p-2 text-center">Diretas</th>
                 <th className="p-2 text-center">Pré-Estadores</th>
                 <th className="p-2 text-center">Copa de Prata</th>
+                <th className="p-2 text-center">Copa de Bronze</th>
               </tr>
             </thead>
             <tbody>
@@ -348,6 +350,7 @@ export function AdminClient({
                   <td className="p-2 text-center" style={{ color: "var(--accent)" }}>{quota.directSlots}</td>
                   <td className="p-2 text-center" style={{ color: "var(--gold)" }}>{quota.playoffSlots}</td>
                   <td className="p-2 text-center text-cyan-300">{quota.federationCupSlots}</td>
+                  <td className="p-2 text-center" style={{ color: "var(--zone-bronze)" }}>{quota.copaBronzeSlots}</td>
                 </tr>
               ))}
             </tbody>

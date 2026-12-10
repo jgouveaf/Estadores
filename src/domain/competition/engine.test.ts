@@ -109,7 +109,7 @@ describe("Competition engine", () => {
     expect(createSeededKnockoutOpening(qualifiers, { twoLegged: false, seed: 2026 })).toHaveLength(1);
   });
 
-  it("fills an irregular bracket with best next-placed teams before assigning BYEs", () => {
+  it("preserves configured qualifiers and assigns BYEs instead of adding extra teams", () => {
     const groups = ["A", "B", "C", "D", "E"];
     const participants = groups.flatMap((group) => [1, 2, 3].map((seed) => ({ id: `${group}${seed}`, group })));
     const matches = groups.flatMap((group) => [
@@ -119,12 +119,27 @@ describe("Competition engine", () => {
     ]);
 
     const qualifiers = selectGroupQualifiers(participants, matches, 2, baseReg);
-    expect(qualifiers).toHaveLength(15);
-    expect(qualifiers.filter((qualifier) => qualifier.position === 3)).toHaveLength(5);
+    expect(qualifiers).toHaveLength(10);
+    expect(qualifiers.every((qualifier) => qualifier.position <= 2)).toBe(true);
 
     const opening = createSeededKnockoutOpening(qualifiers, { twoLegged: false, seed: 2027 });
     expect(opening).toHaveLength(8);
-    expect(opening.filter((match) => match.status === "bye")).toHaveLength(1);
+    expect(opening.filter((match) => match.status === "bye")).toHaveLength(6);
+  });
+
+  it("builds the Gauchão-style 12-team playoff with four BYEs", () => {
+    const groups = ["A", "B", "C"];
+    const participants = groups.flatMap((group) =>
+      Array.from({ length: 5 }, (_, index) => ({ id: `${group}${index + 1}`, group })),
+    );
+    const qualifiers = selectGroupQualifiers(participants, [], 4, baseReg);
+
+    expect(qualifiers).toHaveLength(12);
+    expect(qualifiers.every((qualifier) => qualifier.position <= 4)).toBe(true);
+
+    const opening = createSeededKnockoutOpening(qualifiers, { twoLegged: false, seed: 2025 });
+    expect(opening).toHaveLength(8);
+    expect(opening.filter((match) => match.status === "bye")).toHaveLength(4);
   });
 
   it("simulates deterministically with seed and allows upsets", () => {

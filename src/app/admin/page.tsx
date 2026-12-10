@@ -17,7 +17,7 @@ export default async function AdminPage() {
   const { data: quotaRows } = supabase
     ? await supabase
         .from("federation_qualification_quotas")
-        .select("edition_year,direct_slots,pre_estadores_slots,federation_cup_slots,federations!inner(code)")
+        .select("edition_year,direct_slots,pre_estadores_slots,federation_cup_slots,copa_bronze_slots,federations!inner(code)")
         .order("edition_year", { ascending: false })
     : { data: [] };
   const qualificationQuotas = (quotaRows ?? []).map((row) => ({
@@ -26,6 +26,7 @@ export default async function AdminPage() {
     directSlots: row.direct_slots,
     playoffSlots: row.pre_estadores_slots,
     federationCupSlots: row.federation_cup_slots,
+    copaBronzeSlots: row.copa_bronze_slots,
   }));
 
   return (

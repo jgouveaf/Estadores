@@ -3,6 +3,11 @@ import path from "node:path";
 import { officialSources } from "../src/data/sources";
 import { calculateStandings } from "../src/domain/competition/standings";
 import type { CompetitionRecord, Regulation } from "../src/domain/competition/types";
+import {
+  filterKnockoutParticipants,
+  isExcludedCompetitionEdition,
+  normalizeMineiraoSeriesBAsLeague,
+} from "../src/lib/season-grouping";
 
 interface RawMatch {
   dt?: { qt_g1?: number; qt_g2?: number; qt_p1?: number; qt_p2?: number };
@@ -289,6 +294,7 @@ async function main() {
           continue;
         }
         const seasonLabel = unit.labelPrefix ? `${unit.labelPrefix} — ${phaseTitle}` : phaseTitle;
+        if (isExcludedCompetitionEdition(source.key, seasonLabel)) continue;
 
         // Collect team IDs that actually appear in matches of this phase
         const activeTeamIdsInMatches = new Set<string>();
@@ -396,8 +402,11 @@ async function main() {
           : hasGroups
             ? "groups"
             : "league";
+        const phaseParticipants = format === "knockout"
+          ? filterKnockoutParticipants(participants, activeTeamIdsInMatches)
+          : participants;
 
-        seasons.push({
+        const normalizedSeason = normalizeMineiraoSeriesBAsLeague({
           id: `${source.key}::${unit.unitId}::${phaseId}`,
           competitionKey: source.key,
           competitionName: source.name,
@@ -413,15 +422,16 @@ async function main() {
             last: phase.last ?? 0,
             last2: phase.last2 ?? 0,
           },
-          participants,
+          participants: phaseParticipants,
           rounds: phaseRounds,
           matches: phaseMatches,
         });
+        seasons.push(normalizedSeason);
 
         // Validate standings for league phases (non-grouped) against Copa Fácil's precomputed dt string
-        if (format === "league" && participants.length > 0) {
-          const participantIds = participants.map((p) => p.teamExternalId);
-          const records: CompetitionRecord[] = phaseMatches
+        if (normalizedSeason.format === "league" && normalizedSeason.participants.length > 0) {
+          const participantIds = normalizedSeason.participants.map((p) => p.teamExternalId);
+          const records: CompetitionRecord[] = normalizedSeason.matches
             .filter((m) => m.status === "played" || m.status === "bye")
             .map((m) =>
               m.status === "bye"
@@ -441,7 +451,7 @@ async function main() {
           const mismatches: ValidationEntry["standingsMismatches"] = [];
           let checked = 0;
 
-          for (const p of participants) {
+          for (const p of normalizedSeason.participants) {
             const rawDt = parseDtStats(teams[p.teamExternalId]?.dt?.[phaseId]?.dt);
             const row = computedMap.get(p.teamExternalId);
             if (!rawDt || !row) continue;
@@ -467,8 +477,8 @@ async function main() {
             competitionKey: source.key,
             seasonLabel,
             phaseTitle,
-            participantsCount: participants.length,
-            matchesCount: phaseMatches.length,
+            participantsCount: normalizedSeason.participants.length,
+            matchesCount: normalizedSeason.matches.length,
             playedCount,
             byesCount,
             standingsChecked: checked,
@@ -480,8 +490,8 @@ async function main() {
             competitionKey: source.key,
             seasonLabel,
             phaseTitle,
-            participantsCount: participants.length,
-            matchesCount: phaseMatches.length,
+            participantsCount: normalizedSeason.participants.length,
+            matchesCount: normalizedSeason.matches.length,
             playedCount,
             byesCount,
             standingsChecked: 0,

@@ -12,6 +12,8 @@
   --gold: #d7aa48;
   --zone-direct: #2563eb;
   --zone-playoff: #06b6d4;
+  --zone-silver: #c0c7d1;
+  --zone-bronze: #cd7f32;
   --zone-relegation: #ef4444;
 }
 
@@ -26,6 +28,8 @@
   --gold: #b8860b;
   --zone-direct: #2563eb;
   --zone-playoff: #0891b2;
+  --zone-silver: #64748b;
+  --zone-bronze: #a16207;
   --zone-relegation: #dc2626;
 }
 

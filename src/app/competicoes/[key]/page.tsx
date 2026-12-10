@@ -27,6 +27,7 @@ export default async function CompetitionDetailPage({
   const sourceSeasons = dataset.seasons.filter((s) => s.competitionKey === key);
   const seasons = await loadPersistedCompetitionState(key, sourceSeasons);
   const qualificationContext = source.kind === "international"
+    || (source.kind === "league" && Boolean(source.federationCode))
     ? await loadQualificationContext()
     : null;
 
