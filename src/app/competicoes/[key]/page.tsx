@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { CompetitionClient } from "@/components/CompetitionClient";
 import { SiteShell } from "@/components/SiteShell";
-import { officialSources } from "@/data/sources";
+import { isStateChampionship, officialSources } from "@/data/sources";
 import { loadUniverseDataset } from "@/lib/universe-data";
 import { loadPersistedCompetitionState } from "@/lib/supabase/competition-state";
 import { loadQualificationContext } from "@/lib/qualification-data";
@@ -25,7 +25,12 @@ export default async function CompetitionDetailPage({
 
   const dataset = await loadUniverseDataset();
   const sourceSeasons = dataset.seasons.filter((s) => s.competitionKey === key);
-  const seasons = await loadPersistedCompetitionState(key, sourceSeasons);
+  // State championships are decided by the league table; knockouts imported
+  // from Copa Fácil must not appear as a second phase.
+  const allowKnockout = !isStateChampionship(key);
+  const seasons = await loadPersistedCompetitionState(key, sourceSeasons, {
+    allowKnockout,
+  });
   const qualificationContext = source.kind === "international"
     ? await loadQualificationContext()
     : null;
@@ -38,6 +43,7 @@ export default async function CompetitionDetailPage({
         seasons={seasons}
         initialSeasonId={season}
         qualificationContext={qualificationContext}
+        allowKnockout={allowKnockout}
       />
     </SiteShell>
   );

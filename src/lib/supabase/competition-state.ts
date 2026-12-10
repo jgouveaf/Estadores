@@ -48,12 +48,15 @@ export function isUniverseSeason(value: unknown): value is UniverseSeason {
 export async function loadPersistedCompetitionState(
   competitionKey: string,
   sourceSeasons: UniverseSeason[],
+  options: { allowKnockout?: boolean } = {},
 ): Promise<UniverseSeason[]> {
   const supabase = await createClient();
-  if (!supabase) return sourceSeasons;
+  const allowKnockout = options.allowKnockout ?? true;
+  const keepPhase = (season: UniverseSeason) => allowKnockout || season.format !== "knockout";
+  if (!supabase) return sourceSeasons.filter(keepPhase);
 
-  let baseSeasons = sourceSeasons;
-  if (baseSeasons.length === 0) {
+  let baseSeasons = sourceSeasons.filter(keepPhase);
+  if (sourceSeasons.length === 0) {
     const { data: draftRows } = await supabase
       .from("seasons")
       .select("id,label,competitions!inner(slug,name,scope),stages(stage_type),regulation_versions(rules)")
@@ -109,6 +112,7 @@ export async function loadPersistedCompetitionState(
   const persistedPhases = (managedPhases ?? [])
     .map((row) => row.payload)
     .filter(isUniverseSeason)
+    .filter(keepPhase)
     .map((season) => applyResultOverrides(season, overrideById))
     .filter((season) => !existingIds.has(season.id));
   const persistedLabels = new Set(persistedPhases.map((season) => season.label));

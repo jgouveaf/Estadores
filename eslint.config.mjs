@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Scratch scripts used to inspect/convert competition data.
+    "tmp-*.ts",
+    "tmp-*.tsx",
   ]),
 ]);
 

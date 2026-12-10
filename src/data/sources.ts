@@ -44,6 +44,15 @@ export const officialSources: readonly OfficialSource[] = [
   ["bola-de-ouro", "Bola de Ouro", "award", undefined, "https://canva.link/77dgczjdvcyv7o8"],
 ].map(([key, name, kind, federationCode, url]) => ({ key, name, kind, federationCode, url })) as OfficialSource[];
 
+/**
+ * State championships are the `league` sources. They run as a single table and
+ * do not have a knockout stage in this universe, even when the imported data
+ * from Copa Fácil contains groups or a final phase.
+ */
+export function isStateChampionship(key: string): boolean {
+  return officialSources.some((source) => source.key === key && source.kind === "league");
+}
+
 export interface CompetitionRoadmapItem {
   priority: number;
   key: string;

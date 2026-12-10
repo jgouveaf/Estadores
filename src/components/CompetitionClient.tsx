@@ -123,12 +123,14 @@ export function CompetitionClient({
   seasons: initialSeasons,
   initialSeasonId,
   qualificationContext,
+  allowKnockout = true,
 }: {
   competitionName: string;
   federationCode: string | null;
   seasons: UniverseSeason[];
   initialSeasonId?: string;
   qualificationContext?: QualificationContext | null;
+  allowKnockout?: boolean;
 }) {
   const [seasonsList, setSeasonsList] = useState<UniverseSeason[]>(initialSeasons);
   const { categories, byCategory } = useMemo(
@@ -842,6 +844,7 @@ export function CompetitionClient({
 
   function handlePrepareKnockout() {
     setKnockoutError(null);
+    if (!allowKnockout) return;
     if (primaryPhase.format !== "groups") return;
     if (knockoutPhases.length > 0) {
       setKnockoutError("Esta edição já possui uma fase mata-mata.");
@@ -875,7 +878,12 @@ export function CompetitionClient({
         ...participantById.get(qualifier.participantId)!,
         group: null,
       }));
-      const newId = `auto-${primaryPhase.competitionKey}-${selectedYear}-knockout`;
+      const { category: knockoutCategory } = parseCategoryAndYear(primaryPhase);
+      const categorySlug = knockoutCategory.replace(/\s+/g, "-");
+      const knockoutLabel = /^Série\s+/i.test(knockoutCategory)
+        ? `${knockoutCategory} - ${selectedYear} — Mata-Mata`
+        : `${competitionName} ${selectedYear} — Mata-Mata`;
+      const newId = `auto-${primaryPhase.competitionKey}-${categorySlug}-${selectedYear}-knockout`;
       const roundName = opening[0]?.roundName ?? "Mata-Mata";
       const roundId = `${newId}-r-1`;
       const matches: UniverseMatch[] = opening.map((match, index) => {
@@ -904,7 +912,7 @@ export function CompetitionClient({
         competitionName,
         scope: primaryPhase.scope,
         federationCode,
-        label: `${competitionName} ${selectedYear} — Mata-Mata`,
+        label: knockoutLabel,
         divisionName: primaryPhase.divisionName,
         format: "knockout",
         twoLegged: knockoutTwoLegged,
@@ -1312,7 +1320,7 @@ export function CompetitionClient({
         </section>
       )}
 
-      {primaryPhase.format === "groups" && knockoutPhases.length === 0 && (
+      {allowKnockout && primaryPhase.format === "groups" && knockoutPhases.length === 0 && (
         <section className="sports-card p-5 space-y-4 border" style={{ borderColor: "var(--gold)" }}>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-1">
