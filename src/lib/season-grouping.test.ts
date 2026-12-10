@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  filterKnockoutParticipants,
   isExcludedCompetitionEdition,
   isExcludedPaulisteiraoEdition,
   normalizeMineiraoSeriesBAsLeague,
@@ -68,5 +69,17 @@ describe("Mineirão edition and league normalization", () => {
     expect(normalized.participants).toHaveLength(12);
     expect(normalized.participants.every((participant) => participant.group === null)).toBe(true);
     expect(normalized.matches.every((match) => match.group === null)).toBe(true);
+  });
+
+  it("keeps only teams with actual matches in a knockout phase", () => {
+    const participants = Array.from({ length: 27 }, (_, index) => ({
+      teamExternalId: `team-${index + 1}`,
+    }));
+    const activeTeams = new Set(Array.from({ length: 12 }, (_, index) => `team-${index + 1}`));
+
+    expect(filterKnockoutParticipants(participants, activeTeams)).toHaveLength(12);
+    expect(filterKnockoutParticipants(participants, activeTeams).map((team) => team.teamExternalId))
+      .toEqual([...activeTeams]);
+    expect(filterKnockoutParticipants(participants, new Set())).toHaveLength(27);
   });
 });

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T00:05:48.791Z",
+  "generatedAt": "2026-12-10T00:27:25.339Z",
   "clubs": [
     {
       "id": "sp-palmeiras",
@@ -81323,20 +81323,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oDjP-bWdpZsqJthy.png?alt=media&token=1&m=1766420824766"
         },
         {
-          "teamExternalId": "-Oh5oEukO72zcBhy8YUh",
-          "clubId": "rs-sao-luiz",
-          "name": "São Luiz",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oEukO72zcBhy8YUh.png?alt=media&token=1&m=1766420799628"
-        },
-        {
-          "teamExternalId": "-Oh5oGEdVt8Rf47oWaGf",
-          "clubId": "rs-guarany",
-          "name": "Guarany",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oGEdVt8Rf47oWaGf.png?alt=media&token=1&m=1766420777573"
-        },
-        {
           "teamExternalId": "-Oh5oHTElQIX2VhnOXQ8",
           "clubId": "rs-internacional",
           "name": "Internacional",
@@ -81386,13 +81372,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oPvDzDm1lu6_-eXv.png?alt=media&token=1&m=1766420527662"
         },
         {
-          "teamExternalId": "-Oh5oUEycS1XuRYrPQ4H",
-          "clubId": "rs-pelotas",
-          "name": "Pelotas",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oUEycS1XuRYrPQ4H.png?alt=media&token=1&m=1766420500768"
-        },
-        {
           "teamExternalId": "-Oh5oUxc4oWi1HWSFF5d",
           "clubId": "rs-brasil-de-pelotas",
           "name": "Brasil de Pelotas",
@@ -81400,95 +81379,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oUxc4oWi1HWSFF5d.png?alt=media&token=1&m=1766420469803"
         },
         {
-          "teamExternalId": "-Oh5oat_0Xim0J4OvLAs",
-          "clubId": "rs-aimore",
-          "name": "Aimoré",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oat_0Xim0J4OvLAs.png?alt=media&token=1&m=1766420402033"
-        },
-        {
           "teamExternalId": "-Oh5ocfmi3gvwCQmCZZU",
           "clubId": "rs-passo-fundo",
           "name": "Passo Fundo",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5ocfmi3gvwCQmCZZU.png?alt=media&token=1&m=1766420363715"
-        },
-        {
-          "teamExternalId": "-Oh5oeuK5AiBg5VQV6rl",
-          "clubId": "rs-centro-esportivo-gramadense",
-          "name": "Centro Esportivo Gramadense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oeuK5AiBg5VQV6rl.png?alt=media&token=1&m=1766420335377"
-        },
-        {
-          "teamExternalId": "-Oh5olsj1mTKjie38wij",
-          "clubId": "rs-veranopolis",
-          "name": "Veranópolis",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5olsj1mTKjie38wij.png?alt=media&token=1&m=1766420306570"
-        },
-        {
-          "teamExternalId": "-Oh5on_PMdnTVy6A1duD",
-          "clubId": "rs-bage",
-          "name": "Bagé",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5on_PMdnTVy6A1duD.png?alt=media&token=1&m=1766420262060"
-        },
-        {
-          "teamExternalId": "-Oh5oxw74fEzdp_c_AHg",
-          "clubId": "rs-lejaedense",
-          "name": "Lejaedense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oxw74fEzdp_c_AHg.png?alt=media&token=1&m=1766420228381"
-        },
-        {
-          "teamExternalId": "-Oh5ozi_uQg5A1osnTwn",
-          "clubId": "rs-santa-cruz-rs",
-          "name": "Santa Cruz-RS",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5ozi_uQg5A1osnTwn.png?alt=media&token=1&m=1766420184664"
-        },
-        {
-          "teamExternalId": "-Oh5p0gbRFg9lDDnB4U6",
-          "clubId": "rs-sociedade-esportiva-recreativa-e-cultural-brasil",
-          "name": "Sociedade Esportiva Recreativa e Cultural Brasil",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5p0gbRFg9lDDnB4U6.png?alt=media&token=1&m=1766419886985"
-        },
-        {
-          "teamExternalId": "-Oh5p9NdF0FvSuDCarq_",
-          "clubId": "rs-gloria",
-          "name": "Glória",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5p9NdF0FvSuDCarq_.png?alt=media&token=1&m=1766420150756"
-        },
-        {
-          "teamExternalId": "-Oh5pAaX8MUrm-zNnFBG",
-          "clubId": "rs-esportivo",
-          "name": "Esportivo",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5pAaX8MUrm-zNnFBG.png?alt=media&token=1&m=1766420118675"
-        },
-        {
-          "teamExternalId": "-Oh5pFFSwiUF4sUlY9gC",
-          "clubId": "rs-uniao-frederiquense-de-futebol",
-          "name": "União Frederiquense de Futebol",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5pFFSwiUF4sUlY9gC.png?alt=media&token=1&m=1766419930979"
-        },
-        {
-          "teamExternalId": "-Oh5pJInYlrcjqIy1HkM",
-          "clubId": "rs-gaucho",
-          "name": "Gaúcho",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5pJInYlrcjqIy1HkM.png?alt=media&token=1&m=1766420090098"
-        },
-        {
-          "teamExternalId": "-Oh5pLMsZnjZrwaPJmv1",
-          "clubId": "rs-real-sport-club",
-          "name": "Real Sport Club",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5pLMsZnjZrwaPJmv1.png?alt=media&token=1&m=1766420043532"
         }
       ],
       "rounds": [
@@ -83796,13 +83691,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oDjP-bWdpZsqJthy.png?alt=media&token=1&m=1766420824766"
         },
         {
-          "teamExternalId": "-Oh5oEukO72zcBhy8YUh",
-          "clubId": "rs-sao-luiz",
-          "name": "São Luiz",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oEukO72zcBhy8YUh.png?alt=media&token=1&m=1766420799628"
-        },
-        {
           "teamExternalId": "-Oh5oGEdVt8Rf47oWaGf",
           "clubId": "rs-guarany",
           "name": "Guarany",
@@ -83822,13 +83710,6 @@
           "name": "Inter(SM)",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oJWiwlUxwFOVQyj3.png?alt=media&token=1&m=1766420716175"
-        },
-        {
-          "teamExternalId": "-Oh5oLX8s0885npcCKea",
-          "clubId": "rs-novo-hamburgo",
-          "name": "Novo Hamburgo",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oLX8s0885npcCKea.png?alt=media&token=1&m=1766420667035"
         },
         {
           "teamExternalId": "-Oh5oMkP8dJntNki1Ysx",
@@ -83859,13 +83740,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oPvDzDm1lu6_-eXv.png?alt=media&token=1&m=1766420527662"
         },
         {
-          "teamExternalId": "-Oh5oUEycS1XuRYrPQ4H",
-          "clubId": "rs-pelotas",
-          "name": "Pelotas",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oUEycS1XuRYrPQ4H.png?alt=media&token=1&m=1766420500768"
-        },
-        {
           "teamExternalId": "-Oh5oUxc4oWi1HWSFF5d",
           "clubId": "rs-brasil-de-pelotas",
           "name": "Brasil de Pelotas",
@@ -83873,95 +83747,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oUxc4oWi1HWSFF5d.png?alt=media&token=1&m=1766420469803"
         },
         {
-          "teamExternalId": "-Oh5oat_0Xim0J4OvLAs",
-          "clubId": "rs-aimore",
-          "name": "Aimoré",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oat_0Xim0J4OvLAs.png?alt=media&token=1&m=1766420402033"
-        },
-        {
-          "teamExternalId": "-Oh5ocfmi3gvwCQmCZZU",
-          "clubId": "rs-passo-fundo",
-          "name": "Passo Fundo",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5ocfmi3gvwCQmCZZU.png?alt=media&token=1&m=1766420363715"
-        },
-        {
-          "teamExternalId": "-Oh5oeuK5AiBg5VQV6rl",
-          "clubId": "rs-centro-esportivo-gramadense",
-          "name": "Centro Esportivo Gramadense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oeuK5AiBg5VQV6rl.png?alt=media&token=1&m=1766420335377"
-        },
-        {
-          "teamExternalId": "-Oh5olsj1mTKjie38wij",
-          "clubId": "rs-veranopolis",
-          "name": "Veranópolis",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5olsj1mTKjie38wij.png?alt=media&token=1&m=1766420306570"
-        },
-        {
           "teamExternalId": "-Oh5on_PMdnTVy6A1duD",
           "clubId": "rs-bage",
           "name": "Bagé",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5on_PMdnTVy6A1duD.png?alt=media&token=1&m=1766420262060"
-        },
-        {
-          "teamExternalId": "-Oh5oxw74fEzdp_c_AHg",
-          "clubId": "rs-lejaedense",
-          "name": "Lejaedense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oxw74fEzdp_c_AHg.png?alt=media&token=1&m=1766420228381"
-        },
-        {
-          "teamExternalId": "-Oh5ozi_uQg5A1osnTwn",
-          "clubId": "rs-santa-cruz-rs",
-          "name": "Santa Cruz-RS",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5ozi_uQg5A1osnTwn.png?alt=media&token=1&m=1766420184664"
-        },
-        {
-          "teamExternalId": "-Oh5p0gbRFg9lDDnB4U6",
-          "clubId": "rs-sociedade-esportiva-recreativa-e-cultural-brasil",
-          "name": "Sociedade Esportiva Recreativa e Cultural Brasil",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5p0gbRFg9lDDnB4U6.png?alt=media&token=1&m=1766419886985"
-        },
-        {
-          "teamExternalId": "-Oh5p9NdF0FvSuDCarq_",
-          "clubId": "rs-gloria",
-          "name": "Glória",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5p9NdF0FvSuDCarq_.png?alt=media&token=1&m=1766420150756"
-        },
-        {
-          "teamExternalId": "-Oh5pAaX8MUrm-zNnFBG",
-          "clubId": "rs-esportivo",
-          "name": "Esportivo",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5pAaX8MUrm-zNnFBG.png?alt=media&token=1&m=1766420118675"
-        },
-        {
-          "teamExternalId": "-Oh5pFFSwiUF4sUlY9gC",
-          "clubId": "rs-uniao-frederiquense-de-futebol",
-          "name": "União Frederiquense de Futebol",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5pFFSwiUF4sUlY9gC.png?alt=media&token=1&m=1766419930979"
-        },
-        {
-          "teamExternalId": "-Oh5pJInYlrcjqIy1HkM",
-          "clubId": "rs-gaucho",
-          "name": "Gaúcho",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5pJInYlrcjqIy1HkM.png?alt=media&token=1&m=1766420090098"
-        },
-        {
-          "teamExternalId": "-Oh5pLMsZnjZrwaPJmv1",
-          "clubId": "rs-real-sport-club",
-          "name": "Real Sport Club",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5pLMsZnjZrwaPJmv1.png?alt=media&token=1&m=1766420043532"
         }
       ],
       "rounds": [
@@ -91758,13 +91548,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71RAzPSYmigVs7XaR.png?alt=media&token=1&m=1766440543493"
         },
         {
-          "teamExternalId": "-Oh71STOu-2q5-jyAeko",
-          "clubId": "ba-jequie",
-          "name": "Jequié",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71STOu-2q5-jyAeko.png?alt=media&token=1&m=1766440569794"
-        },
-        {
           "teamExternalId": "-Oh71Ts88K2tWsmwf5Ig",
           "clubId": "ba-atletico-ba",
           "name": "Atlético BA",
@@ -91800,20 +91583,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71ZmQbE5paxpzuppj.png?alt=media&token=1&m=1766440449308"
         },
         {
-          "teamExternalId": "-Oh71aYKH96LGj4F7Khp",
-          "clubId": "ba-galicia",
-          "name": "Galícia",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71aYKH96LGj4F7Khp.png?alt=media&token=1&m=1766440895128"
-        },
-        {
-          "teamExternalId": "-Oh71cSIju5I5p5nm6YS",
-          "clubId": "ba-porto-sport-club",
-          "name": "Porto Sport Club",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71cSIju5I5p5nm6YS.png?alt=media&token=1&m=1766440942373"
-        },
-        {
           "teamExternalId": "-Oh71e_IW3Lfgn6bCxEj",
           "clubId": "ba-juazeirense",
           "name": "Juazeirense",
@@ -91821,74 +91590,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71e_IW3Lfgn6bCxEj.png?alt=media&token=1&m=1766441019377"
         },
         {
-          "teamExternalId": "-Oh71iX74CChOm1AsZ1S",
-          "clubId": "ba-jacobina",
-          "name": "Jacobina",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71iX74CChOm1AsZ1S.png?alt=media&token=1&m=1766441195517"
-        },
-        {
-          "teamExternalId": "-Oh71j6pI9x3XRjyLFXB",
-          "clubId": "ba-colo-colo",
-          "name": "Colo Colo",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71j6pI9x3XRjyLFXB.png?alt=media&token=1&m=1766441277692"
-        },
-        {
-          "teamExternalId": "-Oh71wOxMAW69q0mteCu",
-          "clubId": "ba-itabuna",
-          "name": "Itabuna",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71wOxMAW69q0mteCu.png?alt=media&token=1&m=1766441095369"
-        },
-        {
           "teamExternalId": "-Oh71x23tdswhGWDuD_U",
           "clubId": "ba-fluminense-ba",
           "name": "Fluminense BA",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71x23tdswhGWDuD_U.png?alt=media&token=1&m=1766441161272"
-        },
-        {
-          "teamExternalId": "-Oh71zx_b1AVJ5lgHJRE",
-          "clubId": "ba-ypiranga-ba",
-          "name": "Ypiranga BA",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71zx_b1AVJ5lgHJRE.png?alt=media&token=1&m=1766441304050"
-        },
-        {
-          "teamExternalId": "-Oh721_k0R7b_4u0O-bp",
-          "clubId": "ba-vitoria-da-conquista",
-          "name": "Vitória da Conquista",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh721_k0R7b_4u0O-bp.png?alt=media&token=1&m=1766441358141"
-        },
-        {
-          "teamExternalId": "-Oh722sSdVd_uTOJRctn",
-          "clubId": "ba-ssa-fc",
-          "name": "SSA FC",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh722sSdVd_uTOJRctn.png?alt=media&token=1&m=1766441459195"
-        },
-        {
-          "teamExternalId": "-Oh724qGmz1iIpRT29Gm",
-          "clubId": "ba-leonico",
-          "name": "Leônico",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh724qGmz1iIpRT29Gm.png?alt=media&token=1&m=1766441486002"
-        },
-        {
-          "teamExternalId": "-Oh726RupTQVt3gYUXk1",
-          "clubId": "ba-grapiuna",
-          "name": "Grapiúna",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh726RupTQVt3gYUXk1.png?alt=media&token=1&m=1766441559802"
-        },
-        {
-          "teamExternalId": "-Oh728vp1g0a6sLBNDar",
-          "clubId": "ba-teixeira-de-freitas",
-          "name": "Teixeira de Freitas",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh728vp1g0a6sLBNDar.png?alt=media&token=1&m=1766441588080"
         }
       ],
       "rounds": [
@@ -93557,25 +93263,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71RAzPSYmigVs7XaR.png?alt=media&token=1&m=1766440543493"
         },
         {
-          "teamExternalId": "-Oh71STOu-2q5-jyAeko",
-          "clubId": "ba-jequie",
-          "name": "Jequié",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71STOu-2q5-jyAeko.png?alt=media&token=1&m=1766440569794"
-        },
-        {
           "teamExternalId": "-Oh71Ts88K2tWsmwf5Ig",
           "clubId": "ba-atletico-ba",
           "name": "Atlético BA",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71Ts88K2tWsmwf5Ig.png?alt=media&token=1&m=1766440645421"
-        },
-        {
-          "teamExternalId": "-Oh71Vf-hfVJcdtIwdQU",
-          "clubId": "ba-barcelona-ba",
-          "name": "Barcelona BA",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71Vf-hfVJcdtIwdQU.png?alt=media&token=1&m=1766440768967"
         },
         {
           "teamExternalId": "-Oh71X2eJxCTUGAQGEyG",
@@ -93599,46 +93291,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71ZmQbE5paxpzuppj.png?alt=media&token=1&m=1766440449308"
         },
         {
-          "teamExternalId": "-Oh71aYKH96LGj4F7Khp",
-          "clubId": "ba-galicia",
-          "name": "Galícia",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71aYKH96LGj4F7Khp.png?alt=media&token=1&m=1766440895128"
-        },
-        {
-          "teamExternalId": "-Oh71cSIju5I5p5nm6YS",
-          "clubId": "ba-porto-sport-club",
-          "name": "Porto Sport Club",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71cSIju5I5p5nm6YS.png?alt=media&token=1&m=1766440942373"
-        },
-        {
           "teamExternalId": "-Oh71e_IW3Lfgn6bCxEj",
           "clubId": "ba-juazeirense",
           "name": "Juazeirense",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71e_IW3Lfgn6bCxEj.png?alt=media&token=1&m=1766441019377"
-        },
-        {
-          "teamExternalId": "-Oh71iX74CChOm1AsZ1S",
-          "clubId": "ba-jacobina",
-          "name": "Jacobina",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71iX74CChOm1AsZ1S.png?alt=media&token=1&m=1766441195517"
-        },
-        {
-          "teamExternalId": "-Oh71j6pI9x3XRjyLFXB",
-          "clubId": "ba-colo-colo",
-          "name": "Colo Colo",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71j6pI9x3XRjyLFXB.png?alt=media&token=1&m=1766441277692"
-        },
-        {
-          "teamExternalId": "-Oh71wOxMAW69q0mteCu",
-          "clubId": "ba-itabuna",
-          "name": "Itabuna",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71wOxMAW69q0mteCu.png?alt=media&token=1&m=1766441095369"
         },
         {
           "teamExternalId": "-Oh71x23tdswhGWDuD_U",
@@ -93648,46 +93305,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71x23tdswhGWDuD_U.png?alt=media&token=1&m=1766441161272"
         },
         {
-          "teamExternalId": "-Oh71zx_b1AVJ5lgHJRE",
-          "clubId": "ba-ypiranga-ba",
-          "name": "Ypiranga BA",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71zx_b1AVJ5lgHJRE.png?alt=media&token=1&m=1766441304050"
-        },
-        {
           "teamExternalId": "-Oh721_k0R7b_4u0O-bp",
           "clubId": "ba-vitoria-da-conquista",
           "name": "Vitória da Conquista",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh721_k0R7b_4u0O-bp.png?alt=media&token=1&m=1766441358141"
-        },
-        {
-          "teamExternalId": "-Oh722sSdVd_uTOJRctn",
-          "clubId": "ba-ssa-fc",
-          "name": "SSA FC",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh722sSdVd_uTOJRctn.png?alt=media&token=1&m=1766441459195"
-        },
-        {
-          "teamExternalId": "-Oh724qGmz1iIpRT29Gm",
-          "clubId": "ba-leonico",
-          "name": "Leônico",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh724qGmz1iIpRT29Gm.png?alt=media&token=1&m=1766441486002"
-        },
-        {
-          "teamExternalId": "-Oh726RupTQVt3gYUXk1",
-          "clubId": "ba-grapiuna",
-          "name": "Grapiúna",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh726RupTQVt3gYUXk1.png?alt=media&token=1&m=1766441559802"
-        },
-        {
-          "teamExternalId": "-Oh728vp1g0a6sLBNDar",
-          "clubId": "ba-teixeira-de-freitas",
-          "name": "Teixeira de Freitas",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh728vp1g0a6sLBNDar.png?alt=media&token=1&m=1766441588080"
         }
       ],
       "rounds": [
@@ -98235,25 +97857,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAo54M7-djPnD6_99o.png?alt=media&token=1&m=1766503715000"
         },
         {
-          "teamExternalId": "-OhAo6IZg1K5tY-s8394",
-          "clubId": "ce-horizonte-fc",
-          "name": "Horizonte FC",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAo6IZg1K5tY-s8394.png?alt=media&token=1&m=1766503748263"
-        },
-        {
           "teamExternalId": "-OhAo8ZFuw4Wy7s3Pyf1",
           "clubId": "ce-maracana",
           "name": "Maracanã",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAo8ZFuw4Wy7s3Pyf1.png?alt=media&token=1&m=1766503770929"
-        },
-        {
-          "teamExternalId": "-OhAoA1a-2VYlSPGaDBX",
-          "clubId": "ce-quixada",
-          "name": "Quixadá",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoA1a-2VYlSPGaDBX.png?alt=media&token=1&m=1766503791167"
         },
         {
           "teamExternalId": "-OhAoBOhZ47fEHjrAdPw",
@@ -98270,13 +97878,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoCeSlxiY5fA3gSl3.png?alt=media&token=1&m=1766503837864"
         },
         {
-          "teamExternalId": "-OhAoD5mI_Js16WjkrpW",
-          "clubId": "ce-floresta",
-          "name": "Floresta",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoD5mI_Js16WjkrpW.png?alt=media&token=1&m=1766503868287"
-        },
-        {
           "teamExternalId": "-OhAoEeZeWkWU-zVsEDX",
           "clubId": "ce-iguatu",
           "name": "Iguatu",
@@ -98291,46 +97892,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoGMnA41Y3fYfO2Rj.png?alt=media&token=1&m=1766503930154"
         },
         {
-          "teamExternalId": "-OhAoLlM2PKwL7K9qnzf",
-          "clubId": "ce-barbalha",
-          "name": "Barbalha",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoLlM2PKwL7K9qnzf.png?alt=media&token=1&m=1766503950182"
-        },
-        {
-          "teamExternalId": "-OhAoSeiVC4AYE4iyFcc",
-          "clubId": "ce-cariri",
-          "name": "Cariri",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoSeiVC4AYE4iyFcc.png?alt=media&token=1&m=1766503976833"
-        },
-        {
-          "teamExternalId": "-OhAodRMuoyO-iD9GIxJ",
-          "clubId": "ce-tiradentes-ce",
-          "name": "Tiradentes CE",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAodRMuoyO-iD9GIxJ.png?alt=media&token=1&m=1766504012138"
-        },
-        {
-          "teamExternalId": "-OhAoekejr86B5ZRDmjf",
-          "clubId": "ce-itapipoca",
-          "name": "Itapipoca",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoekejr86B5ZRDmjf.png?alt=media&token=1&m=1766504054250"
-        },
-        {
           "teamExternalId": "-OhAoghCZPMVu4DkF-tt",
           "clubId": "ce-uniao-brejo-santo",
           "name": "União Brejo Santo",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoghCZPMVu4DkF-tt.png?alt=media&token=1&m=1766504123865"
-        },
-        {
-          "teamExternalId": "-OhAoi2Y-UbhpgemusJ8",
-          "clubId": "ce-pacatuba",
-          "name": "Pacatuba",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoi2Y-UbhpgemusJ8.png?alt=media&token=1&m=1766504148961"
         }
       ],
       "rounds": [
@@ -99446,25 +99012,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAo54M7-djPnD6_99o.png?alt=media&token=1&m=1766503715000"
         },
         {
-          "teamExternalId": "-OhAo6IZg1K5tY-s8394",
-          "clubId": "ce-horizonte-fc",
-          "name": "Horizonte FC",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAo6IZg1K5tY-s8394.png?alt=media&token=1&m=1766503748263"
-        },
-        {
           "teamExternalId": "-OhAo8ZFuw4Wy7s3Pyf1",
           "clubId": "ce-maracana",
           "name": "Maracanã",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAo8ZFuw4Wy7s3Pyf1.png?alt=media&token=1&m=1766503770929"
-        },
-        {
-          "teamExternalId": "-OhAoA1a-2VYlSPGaDBX",
-          "clubId": "ce-quixada",
-          "name": "Quixadá",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoA1a-2VYlSPGaDBX.png?alt=media&token=1&m=1766503791167"
         },
         {
           "teamExternalId": "-OhAoBOhZ47fEHjrAdPw",
@@ -99474,39 +99026,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoBOhZ47fEHjrAdPw.png?alt=media&token=1&m=1766503812254"
         },
         {
-          "teamExternalId": "-OhAoCeSlxiY5fA3gSl3",
-          "clubId": "ce-tirol",
-          "name": "Tirol",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoCeSlxiY5fA3gSl3.png?alt=media&token=1&m=1766503837864"
-        },
-        {
-          "teamExternalId": "-OhAoD5mI_Js16WjkrpW",
-          "clubId": "ce-floresta",
-          "name": "Floresta",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoD5mI_Js16WjkrpW.png?alt=media&token=1&m=1766503868287"
-        },
-        {
           "teamExternalId": "-OhAoEeZeWkWU-zVsEDX",
           "clubId": "ce-iguatu",
           "name": "Iguatu",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoEeZeWkWU-zVsEDX.png?alt=media&token=1&m=1766503903670"
-        },
-        {
-          "teamExternalId": "-OhAoGMnA41Y3fYfO2Rj",
-          "clubId": "ce-maranguape",
-          "name": "Maranguape",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoGMnA41Y3fYfO2Rj.png?alt=media&token=1&m=1766503930154"
-        },
-        {
-          "teamExternalId": "-OhAoLlM2PKwL7K9qnzf",
-          "clubId": "ce-barbalha",
-          "name": "Barbalha",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoLlM2PKwL7K9qnzf.png?alt=media&token=1&m=1766503950182"
         },
         {
           "teamExternalId": "-OhAoSeiVC4AYE4iyFcc",
@@ -99528,20 +99052,6 @@
           "name": "Itapipoca",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoekejr86B5ZRDmjf.png?alt=media&token=1&m=1766504054250"
-        },
-        {
-          "teamExternalId": "-OhAoghCZPMVu4DkF-tt",
-          "clubId": "ce-uniao-brejo-santo",
-          "name": "União Brejo Santo",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoghCZPMVu4DkF-tt.png?alt=media&token=1&m=1766504123865"
-        },
-        {
-          "teamExternalId": "-OhAoi2Y-UbhpgemusJ8",
-          "clubId": "ce-pacatuba",
-          "name": "Pacatuba",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoi2Y-UbhpgemusJ8.png?alt=media&token=1&m=1766504148961"
         }
       ],
       "rounds": [
@@ -106272,20 +105782,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC09QGDAS6RteUkwky.png?alt=media&token=1&m=1766524093819"
         },
         {
-          "teamExternalId": "-OhC09nI_baSf8QxXhKR",
-          "clubId": "sc-brusque",
-          "name": "Brusque",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC09nI_baSf8QxXhKR.png?alt=media&token=1&m=1766524176271"
-        },
-        {
-          "teamExternalId": "-OhC0BxD9djFYXCkOf_n",
-          "clubId": "sc-camboriu",
-          "name": "Camboriú",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0BxD9djFYXCkOf_n.png?alt=media&token=1&m=1766524212319"
-        },
-        {
           "teamExternalId": "-OhC0EFnuB0D2BZrOwZw",
           "clubId": "sc-marcilio-dias",
           "name": "Marcílio Dias",
@@ -106293,32 +105789,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0EFnuB0D2BZrOwZw.png?alt=media&token=1&m=1766524272381"
         },
         {
-          "teamExternalId": "-OhC0GK6Hog4eKVU3AuQ",
-          "clubId": "sc-concordia",
-          "name": "Concórdia",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0GK6Hog4eKVU3AuQ.png?alt=media&token=1&m=1766524333505"
-        },
-        {
           "teamExternalId": "-OhC0GqWqTyrasKXqoFy",
           "clubId": "sc-joinville",
           "name": "Joinville",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0GqWqTyrasKXqoFy.png?alt=media&token=1&m=1766524420772"
-        },
-        {
-          "teamExternalId": "-OhC0KPfsF-cKvm8iZXU",
-          "clubId": "sc-barra",
-          "name": "Barra",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0KPfsF-cKvm8iZXU.png?alt=media&token=1&m=1766524398177"
-        },
-        {
-          "teamExternalId": "-OhC0MrLW3fF9ZAoc-6Z",
-          "clubId": "sc-carlos-renaux",
-          "name": "Carlos Renaux",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0MrLW3fF9ZAoc-6Z.png?alt=media&token=1&m=1766524510521"
         },
         {
           "teamExternalId": "-OhC0O52f-EXPU1X5TOZ",
@@ -106349,60 +105824,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0XSrG1bqPGLvgtP6.png?alt=media&token=1&m=1766524772727"
         },
         {
-          "teamExternalId": "-OhC0aFdO8JQEmuQJC3W",
-          "clubId": "sc-caravaggio",
-          "name": "Caravaggio",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0aFdO8JQEmuQJC3W.png?alt=media&token=1&m=1766524828320"
-        },
-        {
-          "teamExternalId": "-OhC0bWTHnEtMMFm7a_H",
-          "clubId": "sc-hercilio-luz",
-          "name": "Hercílio Luz",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0bWTHnEtMMFm7a_H.png?alt=media&token=1&m=1766525662019"
-        },
-        {
-          "teamExternalId": "-OhC0f8Jp8iTk7etwbQV",
-          "clubId": "sc-blumenau",
-          "name": "Blumenau",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0f8Jp8iTk7etwbQV.png?alt=media&token=1&m=1766525764452"
-        },
-        {
-          "teamExternalId": "-OhC0fr2uKd3n6FMJxPb",
-          "clubId": "sc-metropolitano",
-          "name": "Metropolitano",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0fr2uKd3n6FMJxPb.png?alt=media&token=1&m=1766525802832"
-        },
-        {
-          "teamExternalId": "-OhC0qqClgt8rqWCDqE7",
-          "clubId": "sc-tubarao",
-          "name": "Tubarão",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0qqClgt8rqWCDqE7.png?alt=media&token=1&m=1766525823211"
-        },
-        {
-          "teamExternalId": "-OhC0wgDVQJ5w4fVeEC4",
-          "clubId": "sc-nacao-esportes",
-          "name": "Nação Esportes",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0wgDVQJ5w4fVeEC4.png?alt=media&token=1&m=1766525851893"
-        },
-        {
           "teamExternalId": "-OhC0yTTyaQUAmc9-HTa",
           "clubId": "sc-fluminense-sc",
           "name": "Fluminense SC",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0yTTyaQUAmc9-HTa.png?alt=media&token=1&m=1766525894071"
-        },
-        {
-          "teamExternalId": "-OhC0zBFqL8HmSE3oLVN",
-          "clubId": "sc-porto-sc",
-          "name": "Porto SC",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0zBFqL8HmSE3oLVN.png?alt=media&token=1&m=1766525944356"
         }
       ],
       "rounds": [
@@ -108078,46 +107504,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC09nI_baSf8QxXhKR.png?alt=media&token=1&m=1766524176271"
         },
         {
-          "teamExternalId": "-OhC0BxD9djFYXCkOf_n",
-          "clubId": "sc-camboriu",
-          "name": "Camboriú",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0BxD9djFYXCkOf_n.png?alt=media&token=1&m=1766524212319"
-        },
-        {
-          "teamExternalId": "-OhC0EFnuB0D2BZrOwZw",
-          "clubId": "sc-marcilio-dias",
-          "name": "Marcílio Dias",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0EFnuB0D2BZrOwZw.png?alt=media&token=1&m=1766524272381"
-        },
-        {
-          "teamExternalId": "-OhC0GK6Hog4eKVU3AuQ",
-          "clubId": "sc-concordia",
-          "name": "Concórdia",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0GK6Hog4eKVU3AuQ.png?alt=media&token=1&m=1766524333505"
-        },
-        {
           "teamExternalId": "-OhC0GqWqTyrasKXqoFy",
           "clubId": "sc-joinville",
           "name": "Joinville",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0GqWqTyrasKXqoFy.png?alt=media&token=1&m=1766524420772"
-        },
-        {
-          "teamExternalId": "-OhC0KPfsF-cKvm8iZXU",
-          "clubId": "sc-barra",
-          "name": "Barra",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0KPfsF-cKvm8iZXU.png?alt=media&token=1&m=1766524398177"
-        },
-        {
-          "teamExternalId": "-OhC0MrLW3fF9ZAoc-6Z",
-          "clubId": "sc-carlos-renaux",
-          "name": "Carlos Renaux",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0MrLW3fF9ZAoc-6Z.png?alt=media&token=1&m=1766524510521"
         },
         {
           "teamExternalId": "-OhC0O52f-EXPU1X5TOZ",
@@ -108148,60 +107539,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0XSrG1bqPGLvgtP6.png?alt=media&token=1&m=1766524772727"
         },
         {
-          "teamExternalId": "-OhC0aFdO8JQEmuQJC3W",
-          "clubId": "sc-caravaggio",
-          "name": "Caravaggio",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0aFdO8JQEmuQJC3W.png?alt=media&token=1&m=1766524828320"
-        },
-        {
-          "teamExternalId": "-OhC0bWTHnEtMMFm7a_H",
-          "clubId": "sc-hercilio-luz",
-          "name": "Hercílio Luz",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0bWTHnEtMMFm7a_H.png?alt=media&token=1&m=1766525662019"
-        },
-        {
           "teamExternalId": "-OhC0f8Jp8iTk7etwbQV",
           "clubId": "sc-blumenau",
           "name": "Blumenau",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0f8Jp8iTk7etwbQV.png?alt=media&token=1&m=1766525764452"
-        },
-        {
-          "teamExternalId": "-OhC0fr2uKd3n6FMJxPb",
-          "clubId": "sc-metropolitano",
-          "name": "Metropolitano",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0fr2uKd3n6FMJxPb.png?alt=media&token=1&m=1766525802832"
-        },
-        {
-          "teamExternalId": "-OhC0qqClgt8rqWCDqE7",
-          "clubId": "sc-tubarao",
-          "name": "Tubarão",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0qqClgt8rqWCDqE7.png?alt=media&token=1&m=1766525823211"
-        },
-        {
-          "teamExternalId": "-OhC0wgDVQJ5w4fVeEC4",
-          "clubId": "sc-nacao-esportes",
-          "name": "Nação Esportes",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0wgDVQJ5w4fVeEC4.png?alt=media&token=1&m=1766525851893"
-        },
-        {
-          "teamExternalId": "-OhC0yTTyaQUAmc9-HTa",
-          "clubId": "sc-fluminense-sc",
-          "name": "Fluminense SC",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0yTTyaQUAmc9-HTa.png?alt=media&token=1&m=1766525894071"
-        },
-        {
-          "teamExternalId": "-OhC0zBFqL8HmSE3oLVN",
-          "clubId": "sc-porto-sc",
-          "name": "Porto SC",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0zBFqL8HmSE3oLVN.png?alt=media&token=1&m=1766525944356"
         }
       ],
       "rounds": [
@@ -109331,13 +108673,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCD1d0dbTFfKiot9V3.png?alt=media&token=1&m=1766527499262"
         },
         {
-          "teamExternalId": "-OhCD2gGRmxUSQGgkJfe",
-          "clubId": "pa-tuna",
-          "name": "Tuna",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCD2gGRmxUSQGgkJfe.png?alt=media&token=1&m=1766527506397"
-        },
-        {
           "teamExternalId": "-OhCD6wL-yQ3KQS-MQGk",
           "clubId": "pa-aguia-de-maraba",
           "name": "Águia de Marabá",
@@ -109352,13 +108687,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCD8d5ghFepXXu1cjP.png?alt=media&token=1&m=1766527626355"
         },
         {
-          "teamExternalId": "-OhCDA5Zhp4z_mIeJmiJ",
-          "clubId": "pa-santa-rosa",
-          "name": "Santa Rosa",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDA5Zhp4z_mIeJmiJ.png?alt=media&token=1&m=1766527639764"
-        },
-        {
           "teamExternalId": "-OhCDBBS9MWuC7G7_iOL",
           "clubId": "pa-cameta",
           "name": "Cametá",
@@ -109371,48 +108699,6 @@
           "name": "São Francisco",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDC_h76VPMOZqB-Is.png?alt=media&token=1&m=1766527661967"
-        },
-        {
-          "teamExternalId": "-OhCDGVeTm2Qu9CugwKq",
-          "clubId": "pa-independente-atletico-clube",
-          "name": "Independente Atlético Clube",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDGVeTm2Qu9CugwKq.png?alt=media&token=1&m=1766527726680"
-        },
-        {
-          "teamExternalId": "-OhCDIdImWskZeIersgE",
-          "clubId": "pa-caete",
-          "name": "Caeté",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDIdImWskZeIersgE.png?alt=media&token=1&m=1766527672367"
-        },
-        {
-          "teamExternalId": "-OhCDMWYKkJScXmofvE5",
-          "clubId": "pa-amazonia",
-          "name": "Amazônia",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDMWYKkJScXmofvE5.png?alt=media&token=1&m=1766527858570"
-        },
-        {
-          "teamExternalId": "-OhCDOvhtFYerIUVukOb",
-          "clubId": "pa-sao-raimundo",
-          "name": "São Raimundo",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDOvhtFYerIUVukOb.png?alt=media&token=1&m=1766527877223"
-        },
-        {
-          "teamExternalId": "-OhCDcxFvA4unVwcRRqg",
-          "clubId": "pa-urumajo",
-          "name": "Urumajó",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDcxFvA4unVwcRRqg.png?alt=media&token=1&m=1766527884780"
-        },
-        {
-          "teamExternalId": "-OhCDdz6BbRC9_sLT7Fi",
-          "clubId": "pa-canaa",
-          "name": "Canaã",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDdz6BbRC9_sLT7Fi.png?alt=media&token=1&m=1766527897464"
         }
       ],
       "rounds": [
@@ -110542,13 +109828,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCD1d0dbTFfKiot9V3.png?alt=media&token=1&m=1766527499262"
         },
         {
-          "teamExternalId": "-OhCD2gGRmxUSQGgkJfe",
-          "clubId": "pa-tuna",
-          "name": "Tuna",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCD2gGRmxUSQGgkJfe.png?alt=media&token=1&m=1766527506397"
-        },
-        {
           "teamExternalId": "-OhCD6wL-yQ3KQS-MQGk",
           "clubId": "pa-aguia-de-maraba",
           "name": "Águia de Marabá",
@@ -110570,60 +109849,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDA5Zhp4z_mIeJmiJ.png?alt=media&token=1&m=1766527639764"
         },
         {
-          "teamExternalId": "-OhCDBBS9MWuC7G7_iOL",
-          "clubId": "pa-cameta",
-          "name": "Cametá",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDBBS9MWuC7G7_iOL.png?alt=media&token=1&m=1766527654004"
-        },
-        {
           "teamExternalId": "-OhCDC_h76VPMOZqB-Is",
           "clubId": "pa-sao-francisco",
           "name": "São Francisco",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDC_h76VPMOZqB-Is.png?alt=media&token=1&m=1766527661967"
-        },
-        {
-          "teamExternalId": "-OhCDGVeTm2Qu9CugwKq",
-          "clubId": "pa-independente-atletico-clube",
-          "name": "Independente Atlético Clube",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDGVeTm2Qu9CugwKq.png?alt=media&token=1&m=1766527726680"
-        },
-        {
-          "teamExternalId": "-OhCDIdImWskZeIersgE",
-          "clubId": "pa-caete",
-          "name": "Caeté",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDIdImWskZeIersgE.png?alt=media&token=1&m=1766527672367"
-        },
-        {
-          "teamExternalId": "-OhCDMWYKkJScXmofvE5",
-          "clubId": "pa-amazonia",
-          "name": "Amazônia",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDMWYKkJScXmofvE5.png?alt=media&token=1&m=1766527858570"
-        },
-        {
-          "teamExternalId": "-OhCDOvhtFYerIUVukOb",
-          "clubId": "pa-sao-raimundo",
-          "name": "São Raimundo",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDOvhtFYerIUVukOb.png?alt=media&token=1&m=1766527877223"
-        },
-        {
-          "teamExternalId": "-OhCDcxFvA4unVwcRRqg",
-          "clubId": "pa-urumajo",
-          "name": "Urumajó",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDcxFvA4unVwcRRqg.png?alt=media&token=1&m=1766527884780"
-        },
-        {
-          "teamExternalId": "-OhCDdz6BbRC9_sLT7Fi",
-          "clubId": "pa-canaa",
-          "name": "Canaã",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCDdz6BbRC9_sLT7Fi.png?alt=media&token=1&m=1766527897464"
         }
       ],
       "rounds": [
@@ -114641,27 +113871,6 @@
       },
       "participants": [
         {
-          "teamExternalId": "-OhGM1dQc6-DT6p0wU6d",
-          "clubId": "ma-iape",
-          "name": "IAPE",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qlshu%2Fteams%2F-OhGM1dQc6-DT6p0wU6d.png?alt=media&token=1&m=1766596660002"
-        },
-        {
-          "teamExternalId": "-OhGM2z1QzFE219DfmUa",
-          "clubId": "ma-itz-sport",
-          "name": "ITZ Sport",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qlshu%2Fteams%2F-OhGM2z1QzFE219DfmUa.png?alt=media&token=1&m=1766596711458"
-        },
-        {
-          "teamExternalId": "-OhGM4Za18lDxyX_pA-3",
-          "clubId": "ma-luminense",
-          "name": "Luminense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qlshu%2Fteams%2F-OhGM4Za18lDxyX_pA-3.png?alt=media&token=1&m=1766596774276"
-        },
-        {
           "teamExternalId": "-OhGM5otKDz6Lwm7wlAy",
           "clubId": "ma-maranhao",
           "name": "Maranhão",
@@ -114695,20 +113904,6 @@
           "name": "Tumtum",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qlshu%2Fteams%2F-OhGM9Wv90--ej_AoCT3.png?alt=media&token=1&m=1766596916702"
-        },
-        {
-          "teamExternalId": "-OhGMBYMrMDdXOjiJuHd",
-          "clubId": "ma-esporte-clube-viana",
-          "name": "Esporte Clube Viana",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qlshu%2Fteams%2F-OhGMBYMrMDdXOjiJuHd.png?alt=media&token=1&m=1766596957125"
-        },
-        {
-          "teamExternalId": "-OhGNiYP725--xrFnS6c",
-          "clubId": "ma-cordino",
-          "name": "Cordino",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qlshu%2Fteams%2F-OhGNiYP725--xrFnS6c.png?alt=media&token=1&m=1766597031819"
         }
       ],
       "rounds": [
@@ -118525,13 +117720,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhl4ef96rjhLW3JM_.png?alt=media&token=1&m=1766602770933"
         },
         {
-          "teamExternalId": "-OhGhlqRhDQiAybiHyVE",
-          "clubId": "am-jc",
-          "name": "JC",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhlqRhDQiAybiHyVE.png?alt=media&token=1&m=1766602754684"
-        },
-        {
           "teamExternalId": "-OhGhmuFVlSfkM3WfLtr",
           "clubId": "am-manauara",
           "name": "Manauara",
@@ -118539,32 +117727,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhmuFVlSfkM3WfLtr.png?alt=media&token=1&m=1766602608746"
         },
         {
-          "teamExternalId": "-OhGhoD1BiIAAamin9_z",
-          "clubId": "am-paratins",
-          "name": "Paratins",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhoD1BiIAAamin9_z.png?alt=media&token=1&m=1766602615630"
-        },
-        {
-          "teamExternalId": "-OhGhpWjh7275UAzot6a",
-          "clubId": "am-manaus",
-          "name": "Manaus",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhpWjh7275UAzot6a.png?alt=media&token=1&m=1766602632137"
-        },
-        {
           "teamExternalId": "-OhGhqW7K1GUPWPlEfeH",
           "clubId": "am-nacional",
           "name": "Nacional",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhqW7K1GUPWPlEfeH.png?alt=media&token=1&m=1766602653408"
-        },
-        {
-          "teamExternalId": "-OhGhriaEr3F7rAnwmVC",
-          "clubId": "am-princesa",
-          "name": "Princesa",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhriaEr3F7rAnwmVC.png?alt=media&token=1&m=1766602705260"
         },
         {
           "teamExternalId": "-OhGhtAyX8NWs1-7Fhxi",
@@ -119192,20 +118359,6 @@
       },
       "participants": [
         {
-          "teamExternalId": "-OhGkj4d01N72KxqK6hj",
-          "clubId": "se-guarany-se",
-          "name": "Guarany-SE",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkj4d01N72KxqK6hj.png?alt=media&token=1&m=1766603454894"
-        },
-        {
-          "teamExternalId": "-OhGklUDHuocG_WIixaY",
-          "clubId": "se-atletico-gloriense",
-          "name": "Atlético Gloriense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGklUDHuocG_WIixaY.png?alt=media&token=1&m=1766603525295"
-        },
-        {
           "teamExternalId": "-OhGknBFOP2QKAM0SiI0",
           "clubId": "se-confianca",
           "name": "Confiança",
@@ -119227,53 +118380,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGktMIRFLvzo0Ib15k.png?alt=media&token=1&m=1766603549481"
         },
         {
-          "teamExternalId": "-OhGkuL9vxDlyhOlGUAT",
-          "clubId": "se-sergipe",
-          "name": "Sergipe",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkuL9vxDlyhOlGUAT.png?alt=media&token=1&m=1766603557078"
-        },
-        {
-          "teamExternalId": "-OhGkvf0l9ONyQ6qXHzJ",
-          "clubId": "se-associacao-desportiva-aracaju",
-          "name": "Associação Desportiva Aracaju",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkvf0l9ONyQ6qXHzJ.png?alt=media&token=1&m=1766603589189"
-        },
-        {
-          "teamExternalId": "-OhGkx8FFWWapM4x3nYy",
-          "clubId": "se-dorense",
-          "name": "Dorense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkx8FFWWapM4x3nYy.png?alt=media&token=1&m=1766603614306"
-        },
-        {
-          "teamExternalId": "-OhGkyAYx9Rj16feQZrv",
-          "clubId": "se-falcon",
-          "name": "Falcon",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkyAYx9Rj16feQZrv.png?alt=media&token=1&m=1766603688607"
-        },
-        {
           "teamExternalId": "-OhGkyXj1om8CHG_W2A1",
           "clubId": "se-lagarto",
           "name": "Lagarto",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkyXj1om8CHG_W2A1.png?alt=media&token=1&m=1766603696386"
-        },
-        {
-          "teamExternalId": "-OhGl-BusK_JZInTmw9U",
-          "clubId": "se-barra",
-          "name": "Barra",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGl-BusK_JZInTmw9U.png?alt=media&token=1&m=1766603705047"
-        },
-        {
-          "teamExternalId": "-OhGl0z8CtVVGHWRYuri",
-          "clubId": "se-associacao-desportiva-carmopolis",
-          "name": "Associação Desportiva Carmópolis",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGl0z8CtVVGHWRYuri.png?alt=media&token=1&m=1766603714010"
         }
       ],
       "rounds": [
@@ -119878,34 +118989,6 @@
       },
       "participants": [
         {
-          "teamExternalId": "-OhGkj4d01N72KxqK6hj",
-          "clubId": "se-guarany-se",
-          "name": "Guarany-SE",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkj4d01N72KxqK6hj.png?alt=media&token=1&m=1766603454894"
-        },
-        {
-          "teamExternalId": "-OhGklUDHuocG_WIixaY",
-          "clubId": "se-atletico-gloriense",
-          "name": "Atlético Gloriense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGklUDHuocG_WIixaY.png?alt=media&token=1&m=1766603525295"
-        },
-        {
-          "teamExternalId": "-OhGknBFOP2QKAM0SiI0",
-          "clubId": "se-confianca",
-          "name": "Confiança",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGknBFOP2QKAM0SiI0.png?alt=media&token=1&m=1766603533393"
-        },
-        {
-          "teamExternalId": "-OhGkrjN6qzolEv5-oTh",
-          "clubId": "se-america-de-propria",
-          "name": "América de Propriá",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkrjN6qzolEv5-oTh.png?alt=media&token=1&m=1766603541996"
-        },
-        {
           "teamExternalId": "-OhGktMIRFLvzo0Ib15k",
           "clubId": "se-itabaiana",
           "name": "Itabaiana",
@@ -119920,27 +119003,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkuL9vxDlyhOlGUAT.png?alt=media&token=1&m=1766603557078"
         },
         {
-          "teamExternalId": "-OhGkvf0l9ONyQ6qXHzJ",
-          "clubId": "se-associacao-desportiva-aracaju",
-          "name": "Associação Desportiva Aracaju",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkvf0l9ONyQ6qXHzJ.png?alt=media&token=1&m=1766603589189"
-        },
-        {
-          "teamExternalId": "-OhGkx8FFWWapM4x3nYy",
-          "clubId": "se-dorense",
-          "name": "Dorense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkx8FFWWapM4x3nYy.png?alt=media&token=1&m=1766603614306"
-        },
-        {
-          "teamExternalId": "-OhGkyAYx9Rj16feQZrv",
-          "clubId": "se-falcon",
-          "name": "Falcon",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkyAYx9Rj16feQZrv.png?alt=media&token=1&m=1766603688607"
-        },
-        {
           "teamExternalId": "-OhGkyXj1om8CHG_W2A1",
           "clubId": "se-lagarto",
           "name": "Lagarto",
@@ -119953,13 +119015,6 @@
           "name": "Barra",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGl-BusK_JZInTmw9U.png?alt=media&token=1&m=1766603705047"
-        },
-        {
-          "teamExternalId": "-OhGl0z8CtVVGHWRYuri",
-          "clubId": "se-associacao-desportiva-carmopolis",
-          "name": "Associação Desportiva Carmópolis",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGl0z8CtVVGHWRYuri.png?alt=media&token=1&m=1766603714010"
         }
       ],
       "rounds": [
@@ -120571,27 +119626,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAkzHDL4yj_pAXFQU.png?alt=media&token=1&m=1766610608875"
         },
         {
-          "teamExternalId": "-OhHAoTSm_QPpct5mpOi",
-          "clubId": "pi-cori-sabba",
-          "name": "Corí-Sabbá",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAoTSm_QPpct5mpOi.png?alt=media&token=1&m=1766610654454"
-        },
-        {
-          "teamExternalId": "-OhHAqUqzdybLgQMVazT",
-          "clubId": "pi-oeirense",
-          "name": "Oeirense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAqUqzdybLgQMVazT.png?alt=media&token=1&m=1766610716864"
-        },
-        {
-          "teamExternalId": "-OhHArZpREEqZ7_3Yr5-",
-          "clubId": "pi-clube-atletico-piauiense",
-          "name": "Clube Atlético Piauiense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHArZpREEqZ7_3Yr5-.png?alt=media&token=1&m=1766610745572"
-        },
-        {
           "teamExternalId": "-OhHAszUdutw1EC0g7QH",
           "clubId": "pi-fluminense",
           "name": "Fluminense",
@@ -120611,41 +119645,6 @@
           "name": "Piauí",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAw7FEbe5jIL_MC-w.png?alt=media&token=1&m=1766610864112"
-        },
-        {
-          "teamExternalId": "-OhHAwpqTZFIjqJ2j6a1",
-          "clubId": "pi-teresina",
-          "name": "Teresina",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAwpqTZFIjqJ2j6a1.png?alt=media&token=1&m=1766610921166"
-        },
-        {
-          "teamExternalId": "-OhHB3vzvx0SqTDBLdIe",
-          "clubId": "pi-river",
-          "name": "Ríver",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHB3vzvx0SqTDBLdIe.png?alt=media&token=1&m=1766610945174"
-        },
-        {
-          "teamExternalId": "-OhHB5TX-Ziybs9fFqnt",
-          "clubId": "pi-4-de-julho",
-          "name": "4 de Julho",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHB5TX-Ziybs9fFqnt.png?alt=media&token=1&m=1766610963750"
-        },
-        {
-          "teamExternalId": "-OhHBESqCQMaAVK3o72m",
-          "clubId": "pi-flamengo-pi",
-          "name": "Flamengo-PI",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHBESqCQMaAVK3o72m.png?alt=media&token=1&m=1766610991249"
-        },
-        {
-          "teamExternalId": "-OhHBG06eSmmmOoChQUq",
-          "clubId": "pi-comercial-pi",
-          "name": "Comercial-PI",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHBG06eSmmmOoChQUq.png?alt=media&token=1&m=1766611021664"
         }
       ],
       "rounds": [
@@ -121257,27 +120256,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAkzHDL4yj_pAXFQU.png?alt=media&token=1&m=1766610608875"
         },
         {
-          "teamExternalId": "-OhHAoTSm_QPpct5mpOi",
-          "clubId": "pi-cori-sabba",
-          "name": "Corí-Sabbá",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAoTSm_QPpct5mpOi.png?alt=media&token=1&m=1766610654454"
-        },
-        {
-          "teamExternalId": "-OhHAqUqzdybLgQMVazT",
-          "clubId": "pi-oeirense",
-          "name": "Oeirense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAqUqzdybLgQMVazT.png?alt=media&token=1&m=1766610716864"
-        },
-        {
-          "teamExternalId": "-OhHArZpREEqZ7_3Yr5-",
-          "clubId": "pi-clube-atletico-piauiense",
-          "name": "Clube Atlético Piauiense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHArZpREEqZ7_3Yr5-.png?alt=media&token=1&m=1766610745572"
-        },
-        {
           "teamExternalId": "-OhHAszUdutw1EC0g7QH",
           "clubId": "pi-fluminense",
           "name": "Fluminense",
@@ -121292,46 +120270,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAup3IU5CaqdPrxE-.png?alt=media&token=1&m=1766610809581"
         },
         {
-          "teamExternalId": "-OhHAw7FEbe5jIL_MC-w",
-          "clubId": "pi-piaui",
-          "name": "Piauí",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAw7FEbe5jIL_MC-w.png?alt=media&token=1&m=1766610864112"
-        },
-        {
-          "teamExternalId": "-OhHAwpqTZFIjqJ2j6a1",
-          "clubId": "pi-teresina",
-          "name": "Teresina",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAwpqTZFIjqJ2j6a1.png?alt=media&token=1&m=1766610921166"
-        },
-        {
-          "teamExternalId": "-OhHB3vzvx0SqTDBLdIe",
-          "clubId": "pi-river",
-          "name": "Ríver",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHB3vzvx0SqTDBLdIe.png?alt=media&token=1&m=1766610945174"
-        },
-        {
           "teamExternalId": "-OhHB5TX-Ziybs9fFqnt",
           "clubId": "pi-4-de-julho",
           "name": "4 de Julho",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHB5TX-Ziybs9fFqnt.png?alt=media&token=1&m=1766610963750"
-        },
-        {
-          "teamExternalId": "-OhHBESqCQMaAVK3o72m",
-          "clubId": "pi-flamengo-pi",
-          "name": "Flamengo-PI",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHBESqCQMaAVK3o72m.png?alt=media&token=1&m=1766610991249"
-        },
-        {
-          "teamExternalId": "-OhHBG06eSmmmOoChQUq",
-          "clubId": "pi-comercial-pi",
-          "name": "Comercial-PI",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHBG06eSmmmOoChQUq.png?alt=media&token=1&m=1766611021664"
         }
       ],
       "rounds": [
@@ -121936,32 +120879,11 @@
       },
       "participants": [
         {
-          "teamExternalId": "-OhHEk_lKptNz16BM7H_",
-          "clubId": "es-capixaba",
-          "name": "Capixaba",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEk_lKptNz16BM7H_.png?alt=media&token=1&m=1766611623463"
-        },
-        {
           "teamExternalId": "-OhHElZ9qnRsMo_BOuG2",
           "clubId": "es-desportiva",
           "name": "Desportiva",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHElZ9qnRsMo_BOuG2.png?alt=media&token=1&m=1766611638080"
-        },
-        {
-          "teamExternalId": "-OhHEmICKXGtR7uKhSq4",
-          "clubId": "es-forte",
-          "name": "Forte",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEmICKXGtR7uKhSq4.png?alt=media&token=1&m=1766611645516"
-        },
-        {
-          "teamExternalId": "-OhHEoG-dohp8J3vl23N",
-          "clubId": "es-porto-vitoria",
-          "name": "Porto Vitória",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEoG-dohp8J3vl23N.png?alt=media&token=1&m=1766611653664"
         },
         {
           "teamExternalId": "-OhHEpPu_F5SqLoL51yO",
@@ -121983,41 +120905,6 @@
           "name": "Rio Branco-VN",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEsO-etLVSCM47_5q.png?alt=media&token=1&m=1766611867359"
-        },
-        {
-          "teamExternalId": "-OhHEu4gWdKacYSNx7C5",
-          "clubId": "es-serra",
-          "name": "Serra",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEu4gWdKacYSNx7C5.png?alt=media&token=1&m=1766611874365"
-        },
-        {
-          "teamExternalId": "-OhHExrHaX2lRm2rlXBt",
-          "clubId": "es-vilavelhense",
-          "name": "Vilavelhense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHExrHaX2lRm2rlXBt.png?alt=media&token=1&m=1766611881556"
-        },
-        {
-          "teamExternalId": "-OhHEzhcs8CgYvpXU5zF",
-          "clubId": "es-vitoria-es",
-          "name": "Vitória(ES)",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEzhcs8CgYvpXU5zF.png?alt=media&token=1&m=1766611887864"
-        },
-        {
-          "teamExternalId": "-OhHF1obMwiW0VXPwD7f",
-          "clubId": "es-nova-venecia",
-          "name": "Nova Venécia",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHF1obMwiW0VXPwD7f.png?alt=media&token=1&m=1766611894089"
-        },
-        {
-          "teamExternalId": "-OhHF3YiicpRsIrxqTxl",
-          "clubId": "es-associacao-jaguare",
-          "name": "Associação Jaguaré",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHF3YiicpRsIrxqTxl.png?alt=media&token=1&m=1766611902088"
         }
       ],
       "rounds": [
@@ -122636,34 +121523,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHElZ9qnRsMo_BOuG2.png?alt=media&token=1&m=1766611638080"
         },
         {
-          "teamExternalId": "-OhHEmICKXGtR7uKhSq4",
-          "clubId": "es-forte",
-          "name": "Forte",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEmICKXGtR7uKhSq4.png?alt=media&token=1&m=1766611645516"
-        },
-        {
-          "teamExternalId": "-OhHEoG-dohp8J3vl23N",
-          "clubId": "es-porto-vitoria",
-          "name": "Porto Vitória",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEoG-dohp8J3vl23N.png?alt=media&token=1&m=1766611653664"
-        },
-        {
-          "teamExternalId": "-OhHEpPu_F5SqLoL51yO",
-          "clubId": "es-real-noroeste",
-          "name": "Real Noroeste",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEpPu_F5SqLoL51yO.png?alt=media&token=1&m=1766611704372"
-        },
-        {
-          "teamExternalId": "-OhHEqWXmUBYvtibOKNn",
-          "clubId": "es-rio-branco",
-          "name": "Rio Branco",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEqWXmUBYvtibOKNn.png?alt=media&token=1&m=1766611666297"
-        },
-        {
           "teamExternalId": "-OhHEsO-etLVSCM47_5q",
           "clubId": "es-rio-branco-vn",
           "name": "Rio Branco-VN",
@@ -122671,39 +121530,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEsO-etLVSCM47_5q.png?alt=media&token=1&m=1766611867359"
         },
         {
-          "teamExternalId": "-OhHEu4gWdKacYSNx7C5",
-          "clubId": "es-serra",
-          "name": "Serra",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEu4gWdKacYSNx7C5.png?alt=media&token=1&m=1766611874365"
-        },
-        {
-          "teamExternalId": "-OhHExrHaX2lRm2rlXBt",
-          "clubId": "es-vilavelhense",
-          "name": "Vilavelhense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHExrHaX2lRm2rlXBt.png?alt=media&token=1&m=1766611881556"
-        },
-        {
           "teamExternalId": "-OhHEzhcs8CgYvpXU5zF",
           "clubId": "es-vitoria-es",
           "name": "Vitória(ES)",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEzhcs8CgYvpXU5zF.png?alt=media&token=1&m=1766611887864"
-        },
-        {
-          "teamExternalId": "-OhHF1obMwiW0VXPwD7f",
-          "clubId": "es-nova-venecia",
-          "name": "Nova Venécia",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHF1obMwiW0VXPwD7f.png?alt=media&token=1&m=1766611894089"
-        },
-        {
-          "teamExternalId": "-OhHF3YiicpRsIrxqTxl",
-          "clubId": "es-associacao-jaguare",
-          "name": "Associação Jaguaré",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHF3YiicpRsIrxqTxl.png?alt=media&token=1&m=1766611902088"
         }
       ],
       "rounds": [
@@ -123099,34 +121930,6 @@
           "name": "Independência",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0jbwp%2Fteams%2F-OhLYCSshdbYX1Ih5Lh6.png?alt=media&token=1&m=1766683968375"
-        },
-        {
-          "teamExternalId": "-OhLYDukvO1S40sG347H",
-          "clubId": "ac-rio-branco",
-          "name": "Rio Branco",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0jbwp%2Fteams%2F-OhLYDukvO1S40sG347H.png?alt=media&token=1&m=1766683980293"
-        },
-        {
-          "teamExternalId": "-OhLYGbpQB2BdcBVng8f",
-          "clubId": "ac-santa-cruz-esporte-clube",
-          "name": "Santa Cruz Esporte Clube",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0jbwp%2Fteams%2F-OhLYGbpQB2BdcBVng8f.png?alt=media&token=1&m=1766683989603"
-        },
-        {
-          "teamExternalId": "-OhLYKN7SDZgG0JMCASq",
-          "clubId": "ac-sao-francisco-ac",
-          "name": "São Francisco (AC)",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0jbwp%2Fteams%2F-OhLYKN7SDZgG0JMCASq.png?alt=media&token=1&m=1766683999142"
-        },
-        {
-          "teamExternalId": "-OhLYLgeZ9AIr8variOr",
-          "clubId": "ac-humaita",
-          "name": "Humaitá",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0jbwp%2Fteams%2F-OhLYLgeZ9AIr8variOr.png?alt=media&token=1&m=1766684008236"
         }
       ],
       "rounds": [
@@ -123503,13 +122306,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0jbwp%2Fteams%2F-OhHJ3iDl6BKjk50Tqky.png?alt=media&token=1&m=1766683936665"
         },
         {
-          "teamExternalId": "-OhHJG6asu6AwfDhJgRs",
-          "clubId": "ac-adesg",
-          "name": "ADESG",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0jbwp%2Fteams%2F-OhHJG6asu6AwfDhJgRs.png?alt=media&token=1&m=1766683946984"
-        },
-        {
           "teamExternalId": "-OhLY90uBW14kD_6X4s4",
           "clubId": "ac-galvez",
           "name": "Galvez",
@@ -123529,27 +122325,6 @@
           "name": "Rio Branco",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0jbwp%2Fteams%2F-OhLYDukvO1S40sG347H.png?alt=media&token=1&m=1766683980293"
-        },
-        {
-          "teamExternalId": "-OhLYGbpQB2BdcBVng8f",
-          "clubId": "ac-santa-cruz-esporte-clube",
-          "name": "Santa Cruz Esporte Clube",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0jbwp%2Fteams%2F-OhLYGbpQB2BdcBVng8f.png?alt=media&token=1&m=1766683989603"
-        },
-        {
-          "teamExternalId": "-OhLYKN7SDZgG0JMCASq",
-          "clubId": "ac-sao-francisco-ac",
-          "name": "São Francisco (AC)",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0jbwp%2Fteams%2F-OhLYKN7SDZgG0JMCASq.png?alt=media&token=1&m=1766683999142"
-        },
-        {
-          "teamExternalId": "-OhLYLgeZ9AIr8variOr",
-          "clubId": "ac-humaita",
-          "name": "Humaitá",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0jbwp%2Fteams%2F-OhLYLgeZ9AIr8variOr.png?alt=media&token=1&m=1766684008236"
         }
       ],
       "rounds": [
@@ -123919,20 +122694,6 @@
       },
       "participants": [
         {
-          "teamExternalId": "-OhL_whVgUY5ewdMFMzB",
-          "clubId": "ap-clube-atletico-cristal",
-          "name": "Clube Atlético Cristal",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhL_whVgUY5ewdMFMzB.png?alt=media&token=1&m=1766684687312"
-        },
-        {
-          "teamExternalId": "-OhL_y8tNqXahdbHBkYn",
-          "clubId": "ap-macapa",
-          "name": "Macapá",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhL_y8tNqXahdbHBkYn.png?alt=media&token=1&m=1766684696284"
-        },
-        {
           "teamExternalId": "-OhL_zLm55qRYf7e_0YH",
           "clubId": "ap-independente",
           "name": "Independente",
@@ -123954,25 +122715,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhLa2OzWBxvWWHK8EOy.png?alt=media&token=1&m=1766684720253"
         },
         {
-          "teamExternalId": "-OhLa3jG6oJI8KJJp2MT",
-          "clubId": "ap-sociedade-esportiva-e-recreativa-sao-jose",
-          "name": "Sociedade Esportiva e Recreativa São José",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhLa3jG6oJI8KJJp2MT.png?alt=media&token=1&m=1766684729950"
-        },
-        {
           "teamExternalId": "-OhLa5WMLt-wVA-41H1y",
           "clubId": "ap-trem",
           "name": "Trem",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhLa5WMLt-wVA-41H1y.png?alt=media&token=1&m=1766684738658"
-        },
-        {
-          "teamExternalId": "-OhLaGAwPF5jz0TWH6nl",
-          "clubId": "ap-ypiranga",
-          "name": "Ypiranga",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhLaGAwPF5jz0TWH6nl.png?alt=media&token=1&m=1766684746074"
         }
       ],
       "rounds": [
@@ -124349,20 +123096,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhL_whVgUY5ewdMFMzB.png?alt=media&token=1&m=1766684687312"
         },
         {
-          "teamExternalId": "-OhL_y8tNqXahdbHBkYn",
-          "clubId": "ap-macapa",
-          "name": "Macapá",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhL_y8tNqXahdbHBkYn.png?alt=media&token=1&m=1766684696284"
-        },
-        {
-          "teamExternalId": "-OhL_zLm55qRYf7e_0YH",
-          "clubId": "ap-independente",
-          "name": "Independente",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhL_zLm55qRYf7e_0YH.png?alt=media&token=1&m=1766684705051"
-        },
-        {
           "teamExternalId": "-OhLa1b2_t2peVd1gQ0i",
           "clubId": "ap-oratorio",
           "name": "Oratório",
@@ -124377,25 +123110,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhLa2OzWBxvWWHK8EOy.png?alt=media&token=1&m=1766684720253"
         },
         {
-          "teamExternalId": "-OhLa3jG6oJI8KJJp2MT",
-          "clubId": "ap-sociedade-esportiva-e-recreativa-sao-jose",
-          "name": "Sociedade Esportiva e Recreativa São José",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhLa3jG6oJI8KJJp2MT.png?alt=media&token=1&m=1766684729950"
-        },
-        {
           "teamExternalId": "-OhLa5WMLt-wVA-41H1y",
           "clubId": "ap-trem",
           "name": "Trem",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhLa5WMLt-wVA-41H1y.png?alt=media&token=1&m=1766684738658"
-        },
-        {
-          "teamExternalId": "-OhLaGAwPF5jz0TWH6nl",
-          "clubId": "ap-ypiranga",
-          "name": "Ypiranga",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhLaGAwPF5jz0TWH6nl.png?alt=media&token=1&m=1766684746074"
         }
       ],
       "rounds": [
@@ -124998,34 +123717,6 @@
           "name": "Barcelona(RO)",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-iavrh%2Fteams%2F-OhLdCEAFvy9MvOwwIN1.png?alt=media&token=1&m=1766772948144"
-        },
-        {
-          "teamExternalId": "-OhLdD7syR9mPl0nFR85",
-          "clubId": "ro-genus",
-          "name": "Genus",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-iavrh%2Fteams%2F-OhLdD7syR9mPl0nFR85.png?alt=media&token=1&m=1766772975443"
-        },
-        {
-          "teamExternalId": "-OhLdER50isPZDippy7K",
-          "clubId": "ro-vilhena",
-          "name": "Vilhena",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-iavrh%2Fteams%2F-OhLdER50isPZDippy7K.png?alt=media&token=1&m=1766773005659"
-        },
-        {
-          "teamExternalId": "-OhLdHI3HU9bGheHPiAK",
-          "clubId": "ro-rolim-de-moura",
-          "name": "Rolim de Moura",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-iavrh%2Fteams%2F-OhLdHI3HU9bGheHPiAK.png?alt=media&token=1&m=1766773022366"
-        },
-        {
-          "teamExternalId": "-OhLdK4dVUA4GgUPcXF2",
-          "clubId": "ro-sociedade-esportiva-uniao-cacoalense",
-          "name": "Sociedade Esportiva União Cacoalense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-iavrh%2Fteams%2F-OhLdK4dVUA4GgUPcXF2.png?alt=media&token=1&m=1766773057039"
         }
       ],
       "rounds": [
@@ -125623,39 +124314,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-iavrh%2Fteams%2F-OhLdA2hEZWutTX24m7Z.png?alt=media&token=1&m=1766772939849"
         },
         {
-          "teamExternalId": "-OhLdCEAFvy9MvOwwIN1",
-          "clubId": "ro-barcelona-ro",
-          "name": "Barcelona(RO)",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-iavrh%2Fteams%2F-OhLdCEAFvy9MvOwwIN1.png?alt=media&token=1&m=1766772948144"
-        },
-        {
           "teamExternalId": "-OhLdD7syR9mPl0nFR85",
           "clubId": "ro-genus",
           "name": "Genus",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-iavrh%2Fteams%2F-OhLdD7syR9mPl0nFR85.png?alt=media&token=1&m=1766772975443"
-        },
-        {
-          "teamExternalId": "-OhLdER50isPZDippy7K",
-          "clubId": "ro-vilhena",
-          "name": "Vilhena",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-iavrh%2Fteams%2F-OhLdER50isPZDippy7K.png?alt=media&token=1&m=1766773005659"
-        },
-        {
-          "teamExternalId": "-OhLdHI3HU9bGheHPiAK",
-          "clubId": "ro-rolim-de-moura",
-          "name": "Rolim de Moura",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-iavrh%2Fteams%2F-OhLdHI3HU9bGheHPiAK.png?alt=media&token=1&m=1766773022366"
-        },
-        {
-          "teamExternalId": "-OhLdK4dVUA4GgUPcXF2",
-          "clubId": "ro-sociedade-esportiva-uniao-cacoalense",
-          "name": "Sociedade Esportiva União Cacoalense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-iavrh%2Fteams%2F-OhLdK4dVUA4GgUPcXF2.png?alt=media&token=1&m=1766773057039"
         }
       ],
       "rounds": [
@@ -126253,39 +124916,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQtdQm1NhH56nXsJ2r.png?alt=media&token=1&m=1766773587227"
         },
         {
-          "teamExternalId": "-OhQtf9kOo9A9MhR_IvV",
-          "clubId": "rr-sao-raimundo",
-          "name": "São Raimundo",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQtf9kOo9A9MhR_IvV.png?alt=media&token=1&m=1766773594629"
-        },
-        {
           "teamExternalId": "-OhQtgItrTXD4Bm2cXSi",
           "clubId": "rr-rio-negro",
           "name": "Rio Negro",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQtgItrTXD4Bm2cXSi.png?alt=media&token=1&m=1766773605428"
-        },
-        {
-          "teamExternalId": "-OhQthdWBfrKDBZ0YV0Y",
-          "clubId": "rr-nautico-rr",
-          "name": "Náutico RR",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQthdWBfrKDBZ0YV0Y.png?alt=media&token=1&m=1766773655195"
-        },
-        {
-          "teamExternalId": "-OhQtlYZy6QNSUWK738-",
-          "clubId": "rr-atletico-roraima",
-          "name": "Atlético Roraima",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQtlYZy6QNSUWK738-.png?alt=media&token=1&m=1766773624434"
-        },
-        {
-          "teamExternalId": "-OhQtmniyX0e-2U5eE_R",
-          "clubId": "rr-progresso",
-          "name": "Progresso",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQtmniyX0e-2U5eE_R.png?alt=media&token=1&m=1766773631446"
         }
       ],
       "rounds": [
@@ -126876,13 +125511,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQtct-FKtJfs67gQcl.png?alt=media&token=1&m=1766773578785"
         },
         {
-          "teamExternalId": "-OhQtdQm1NhH56nXsJ2r",
-          "clubId": "rr-monte-roraima",
-          "name": "Monte Roraima",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQtdQm1NhH56nXsJ2r.png?alt=media&token=1&m=1766773587227"
-        },
-        {
           "teamExternalId": "-OhQtf9kOo9A9MhR_IvV",
           "clubId": "rr-sao-raimundo",
           "name": "São Raimundo",
@@ -126895,27 +125523,6 @@
           "name": "Rio Negro",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQtgItrTXD4Bm2cXSi.png?alt=media&token=1&m=1766773605428"
-        },
-        {
-          "teamExternalId": "-OhQthdWBfrKDBZ0YV0Y",
-          "clubId": "rr-nautico-rr",
-          "name": "Náutico RR",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQthdWBfrKDBZ0YV0Y.png?alt=media&token=1&m=1766773655195"
-        },
-        {
-          "teamExternalId": "-OhQtlYZy6QNSUWK738-",
-          "clubId": "rr-atletico-roraima",
-          "name": "Atlético Roraima",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQtlYZy6QNSUWK738-.png?alt=media&token=1&m=1766773624434"
-        },
-        {
-          "teamExternalId": "-OhQtmniyX0e-2U5eE_R",
-          "clubId": "rr-progresso",
-          "name": "Progresso",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQtmniyX0e-2U5eE_R.png?alt=media&token=1&m=1766773631446"
         }
       ],
       "rounds": [
@@ -127506,13 +126113,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwKrqtvcSbqHpAqZs.png?alt=media&token=1&m=1766774363632"
         },
         {
-          "teamExternalId": "-OhQwNpdeAPzAXiNgz6M",
-          "clubId": "to-araguaina",
-          "name": "Araguaína",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwNpdeAPzAXiNgz6M.png?alt=media&token=1&m=1766774370344"
-        },
-        {
           "teamExternalId": "-OhQwOJiGbE_YZ8Bphc_",
           "clubId": "to-gurupi",
           "name": "Gurupi",
@@ -127525,27 +126125,6 @@
           "name": "União",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwPOQ5ocWyxr7onqp.png?alt=media&token=1&m=1766774387628"
-        },
-        {
-          "teamExternalId": "-OhQwPuCOZa8lYxPzeLQ",
-          "clubId": "to-bela-vista",
-          "name": "Bela Vista",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwPuCOZa8lYxPzeLQ.png?alt=media&token=1&m=1766774402391"
-        },
-        {
-          "teamExternalId": "-OhQwRNFD4cCnF-6PnQh",
-          "clubId": "to-batalhao-futebol",
-          "name": "Batalhão Futebol",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwRNFD4cCnF-6PnQh.png?alt=media&token=1&m=1766774411829"
-        },
-        {
-          "teamExternalId": "-OhQwSSMes8EmvYOawD7",
-          "clubId": "to-tocantins",
-          "name": "Tocantins",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwSSMes8EmvYOawD7.png?alt=media&token=1&m=1766774419036"
         }
       ],
       "rounds": [
@@ -128129,20 +126708,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwJHmHYf7cDaWUejl.png?alt=media&token=1&m=1766774323325"
         },
         {
-          "teamExternalId": "-OhQwKrqtvcSbqHpAqZs",
-          "clubId": "to-capital",
-          "name": "Capital",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwKrqtvcSbqHpAqZs.png?alt=media&token=1&m=1766774363632"
-        },
-        {
-          "teamExternalId": "-OhQwNpdeAPzAXiNgz6M",
-          "clubId": "to-araguaina",
-          "name": "Araguaína",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwNpdeAPzAXiNgz6M.png?alt=media&token=1&m=1766774370344"
-        },
-        {
           "teamExternalId": "-OhQwOJiGbE_YZ8Bphc_",
           "clubId": "to-gurupi",
           "name": "Gurupi",
@@ -128162,20 +126727,6 @@
           "name": "Bela Vista",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwPuCOZa8lYxPzeLQ.png?alt=media&token=1&m=1766774402391"
-        },
-        {
-          "teamExternalId": "-OhQwRNFD4cCnF-6PnQh",
-          "clubId": "to-batalhao-futebol",
-          "name": "Batalhão Futebol",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwRNFD4cCnF-6PnQh.png?alt=media&token=1&m=1766774411829"
-        },
-        {
-          "teamExternalId": "-OhQwSSMes8EmvYOawD7",
-          "clubId": "to-tocantins",
-          "name": "Tocantins",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwSSMes8EmvYOawD7.png?alt=media&token=1&m=1766774419036"
         }
       ],
       "rounds": [
@@ -129645,13 +128196,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2kFRZQp9X4Ns-4rY.png?alt=media&token=1&m=1766877084080"
         },
         {
-          "teamExternalId": "-OhX2mZ32B2ZWLJtCgWR",
-          "clubId": "mt-nova-mutum",
-          "name": "Nova Mutum",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2mZ32B2ZWLJtCgWR.png?alt=media&token=1&m=1766877151882"
-        },
-        {
           "teamExternalId": "-OhX2o81nhW7Nug8trOr",
           "clubId": "mt-uniao",
           "name": "União",
@@ -129659,67 +128203,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2o81nhW7Nug8trOr.png?alt=media&token=1&m=1766877186874"
         },
         {
-          "teamExternalId": "-OhX2y75e5OQ3TrrHW_i",
-          "clubId": "mt-luverdense",
-          "name": "Luverdense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2y75e5OQ3TrrHW_i.png?alt=media&token=1&m=1766877232916"
-        },
-        {
-          "teamExternalId": "-OhX3-t2MTLwRUyiXXa_",
-          "clubId": "mt-clube-sport-sinop",
-          "name": "Clube Sport Sinop",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3-t2MTLwRUyiXXa_.png?alt=media&token=1&m=1766877264260"
-        },
-        {
-          "teamExternalId": "-OhX32gwiXwVBqAAlZON",
-          "clubId": "mt-academia",
-          "name": "Academia",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX32gwiXwVBqAAlZON.png?alt=media&token=1&m=1766877462089"
-        },
-        {
-          "teamExternalId": "-OhX34hPOiEgwqE7-isw",
-          "clubId": "mt-bataguassu",
-          "name": "Bataguassu",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX34hPOiEgwqE7-isw.png?alt=media&token=1&m=1766877506178"
-        },
-        {
-          "teamExternalId": "-OhX36Cfe3LrLEytYTxW",
-          "clubId": "mt-cra",
-          "name": "CRA",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX36Cfe3LrLEytYTxW.png?alt=media&token=1&m=1766877524278"
-        },
-        {
           "teamExternalId": "-OhX38zQLf_FoHaOJmyx",
           "clubId": "mt-costa-rica-ms",
           "name": "Costa Rica-MS",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX38zQLf_FoHaOJmyx.png?alt=media&token=1&m=1766877546302"
-        },
-        {
-          "teamExternalId": "-OhX3A3pvD0Oppn6wy6U",
-          "clubId": "mt-corumbaense",
-          "name": "Corumbaense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3A3pvD0Oppn6wy6U.png?alt=media&token=1&m=1766877568064"
-        },
-        {
-          "teamExternalId": "-OhX3B2LrIZ5g27tyRZm",
-          "clubId": "mt-dourados",
-          "name": "Dourados",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3B2LrIZ5g27tyRZm.png?alt=media&token=1&m=1766877592775"
-        },
-        {
-          "teamExternalId": "-OhX3BwldYnnEK_p47O2",
-          "clubId": "mt-ivinhema",
-          "name": "Ivinhema",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3BwldYnnEK_p47O2.png?alt=media&token=1&m=1766877613370"
         },
         {
           "teamExternalId": "-OhX3Cw9rfz3Xk-W3f51",
@@ -129734,20 +128222,6 @@
           "name": "Operário-MS",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3ECHnskvDqM-8UkN.png?alt=media&token=1&m=1766877667774"
-        },
-        {
-          "teamExternalId": "-OhX3FBFny0Ts9Ep-FlM",
-          "clubId": "mt-pantanal",
-          "name": "Pantanal",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3FBFny0Ts9Ep-FlM.png?alt=media&token=1&m=1766877688736"
-        },
-        {
-          "teamExternalId": "-OhX3LT1Zzvj2O6jgtz_",
-          "clubId": "mt-aguia-negra",
-          "name": "Águia Negra",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3LT1Zzvj2O6jgtz_.png?alt=media&token=1&m=1766877708665"
         }
       ],
       "rounds": [
@@ -131309,46 +129783,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2mZ32B2ZWLJtCgWR.png?alt=media&token=1&m=1766877151882"
         },
         {
-          "teamExternalId": "-OhX2o81nhW7Nug8trOr",
-          "clubId": "mt-uniao",
-          "name": "União",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2o81nhW7Nug8trOr.png?alt=media&token=1&m=1766877186874"
-        },
-        {
           "teamExternalId": "-OhX2y75e5OQ3TrrHW_i",
           "clubId": "mt-luverdense",
           "name": "Luverdense",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2y75e5OQ3TrrHW_i.png?alt=media&token=1&m=1766877232916"
-        },
-        {
-          "teamExternalId": "-OhX3-t2MTLwRUyiXXa_",
-          "clubId": "mt-clube-sport-sinop",
-          "name": "Clube Sport Sinop",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3-t2MTLwRUyiXXa_.png?alt=media&token=1&m=1766877264260"
-        },
-        {
-          "teamExternalId": "-OhX32gwiXwVBqAAlZON",
-          "clubId": "mt-academia",
-          "name": "Academia",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX32gwiXwVBqAAlZON.png?alt=media&token=1&m=1766877462089"
-        },
-        {
-          "teamExternalId": "-OhX34hPOiEgwqE7-isw",
-          "clubId": "mt-bataguassu",
-          "name": "Bataguassu",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX34hPOiEgwqE7-isw.png?alt=media&token=1&m=1766877506178"
-        },
-        {
-          "teamExternalId": "-OhX36Cfe3LrLEytYTxW",
-          "clubId": "mt-cra",
-          "name": "CRA",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX36Cfe3LrLEytYTxW.png?alt=media&token=1&m=1766877524278"
         },
         {
           "teamExternalId": "-OhX38zQLf_FoHaOJmyx",
@@ -131358,53 +129797,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX38zQLf_FoHaOJmyx.png?alt=media&token=1&m=1766877546302"
         },
         {
-          "teamExternalId": "-OhX3A3pvD0Oppn6wy6U",
-          "clubId": "mt-corumbaense",
-          "name": "Corumbaense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3A3pvD0Oppn6wy6U.png?alt=media&token=1&m=1766877568064"
-        },
-        {
-          "teamExternalId": "-OhX3B2LrIZ5g27tyRZm",
-          "clubId": "mt-dourados",
-          "name": "Dourados",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3B2LrIZ5g27tyRZm.png?alt=media&token=1&m=1766877592775"
-        },
-        {
-          "teamExternalId": "-OhX3BwldYnnEK_p47O2",
-          "clubId": "mt-ivinhema",
-          "name": "Ivinhema",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3BwldYnnEK_p47O2.png?alt=media&token=1&m=1766877613370"
-        },
-        {
-          "teamExternalId": "-OhX3Cw9rfz3Xk-W3f51",
-          "clubId": "mt-naviraiense",
-          "name": "Naviraiense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3Cw9rfz3Xk-W3f51.png?alt=media&token=1&m=1766877633787"
-        },
-        {
           "teamExternalId": "-OhX3ECHnskvDqM-8UkN",
           "clubId": "mt-operario-ms",
           "name": "Operário-MS",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3ECHnskvDqM-8UkN.png?alt=media&token=1&m=1766877667774"
-        },
-        {
-          "teamExternalId": "-OhX3FBFny0Ts9Ep-FlM",
-          "clubId": "mt-pantanal",
-          "name": "Pantanal",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3FBFny0Ts9Ep-FlM.png?alt=media&token=1&m=1766877688736"
-        },
-        {
-          "teamExternalId": "-OhX3LT1Zzvj2O6jgtz_",
-          "clubId": "mt-aguia-negra",
-          "name": "Águia Negra",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3LT1Zzvj2O6jgtz_.png?alt=media&token=1&m=1766877708665"
         }
       ],
       "rounds": [
@@ -132959,48 +131356,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2kFRZQp9X4Ns-4rY.png?alt=media&token=1&m=1766877084080"
         },
         {
-          "teamExternalId": "-OhX2mZ32B2ZWLJtCgWR",
-          "clubId": "mt-nova-mutum",
-          "name": "Nova Mutum",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2mZ32B2ZWLJtCgWR.png?alt=media&token=1&m=1766877151882"
-        },
-        {
-          "teamExternalId": "-OhX2o81nhW7Nug8trOr",
-          "clubId": "mt-uniao",
-          "name": "União",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2o81nhW7Nug8trOr.png?alt=media&token=1&m=1766877186874"
-        },
-        {
-          "teamExternalId": "-OhX2y75e5OQ3TrrHW_i",
-          "clubId": "mt-luverdense",
-          "name": "Luverdense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2y75e5OQ3TrrHW_i.png?alt=media&token=1&m=1766877232916"
-        },
-        {
-          "teamExternalId": "-OhX3-t2MTLwRUyiXXa_",
-          "clubId": "mt-clube-sport-sinop",
-          "name": "Clube Sport Sinop",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3-t2MTLwRUyiXXa_.png?alt=media&token=1&m=1766877264260"
-        },
-        {
-          "teamExternalId": "-OhX32gwiXwVBqAAlZON",
-          "clubId": "mt-academia",
-          "name": "Academia",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX32gwiXwVBqAAlZON.png?alt=media&token=1&m=1766877462089"
-        },
-        {
-          "teamExternalId": "-OhX34hPOiEgwqE7-isw",
-          "clubId": "mt-bataguassu",
-          "name": "Bataguassu",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX34hPOiEgwqE7-isw.png?alt=media&token=1&m=1766877506178"
-        },
-        {
           "teamExternalId": "-OhX36Cfe3LrLEytYTxW",
           "clubId": "mt-cra",
           "name": "CRA",
@@ -133013,41 +131368,6 @@
           "name": "Costa Rica-MS",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX38zQLf_FoHaOJmyx.png?alt=media&token=1&m=1766877546302"
-        },
-        {
-          "teamExternalId": "-OhX3A3pvD0Oppn6wy6U",
-          "clubId": "mt-corumbaense",
-          "name": "Corumbaense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3A3pvD0Oppn6wy6U.png?alt=media&token=1&m=1766877568064"
-        },
-        {
-          "teamExternalId": "-OhX3B2LrIZ5g27tyRZm",
-          "clubId": "mt-dourados",
-          "name": "Dourados",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3B2LrIZ5g27tyRZm.png?alt=media&token=1&m=1766877592775"
-        },
-        {
-          "teamExternalId": "-OhX3BwldYnnEK_p47O2",
-          "clubId": "mt-ivinhema",
-          "name": "Ivinhema",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3BwldYnnEK_p47O2.png?alt=media&token=1&m=1766877613370"
-        },
-        {
-          "teamExternalId": "-OhX3Cw9rfz3Xk-W3f51",
-          "clubId": "mt-naviraiense",
-          "name": "Naviraiense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3Cw9rfz3Xk-W3f51.png?alt=media&token=1&m=1766877633787"
-        },
-        {
-          "teamExternalId": "-OhX3ECHnskvDqM-8UkN",
-          "clubId": "mt-operario-ms",
-          "name": "Operário-MS",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3ECHnskvDqM-8UkN.png?alt=media&token=1&m=1766877667774"
         },
         {
           "teamExternalId": "-OhX3FBFny0Ts9Ep-FlM",
@@ -139189,25 +137509,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oHTElQIX2VhnOXQ8.png?alt=media&token=1&m=1766420749164"
         },
         {
-          "teamExternalId": "-OhRbLUk08SI1Csx1Ll2",
-          "clubId": "rs-avenida",
-          "name": "Avenida",
-          "group": "A",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5o6wDgxxhC7X3sxjk.png?alt=media&token=1&m=1766420919068"
-        },
-        {
           "teamExternalId": "-OhRbRR3m_XnKRLpWKHH",
           "clubId": "intl-atletico-pr",
           "name": "Atlético-PR",
           "group": "G",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fjufr%2Fteams%2F-OhRbRR3m_XnKRLpWKHH.png?alt=media&token=1&m=1784333885854"
-        },
-        {
-          "teamExternalId": "-OhRbSb-mlaKebwgArDd",
-          "clubId": "pr-londrina",
-          "name": "Londrina",
-          "group": "B",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2qqk6%2Fteams%2F-Oh605izHoBTwIbnLd6y.png?alt=media&token=1&m=1766423392083"
         },
         {
           "teamExternalId": "-OhRb_LZ5ukv-7aGgDD8",
@@ -139217,32 +137523,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71X2eJxCTUGAQGEyG.png?alt=media&token=1&m=1766440827697"
         },
         {
-          "teamExternalId": "-OhRbbMzdlpOeVhaJIEn",
-          "clubId": "ba-jacuipense",
-          "name": "Jacuipense",
-          "group": "H",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71YS6r3K66Xq91I13.png?alt=media&token=1&m=1766440859612"
-        },
-        {
-          "teamExternalId": "-OhRbhZPNiaAkK2vkYZQ",
-          "clubId": "pe-santa-cruz",
-          "name": "Santa Cruz",
-          "group": "C",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-zzvlr%2Fteams%2F-Oh7EHUIRn3_pZ1Qdg2f.png?alt=media&token=1&m=1766444502278"
-        },
-        {
           "teamExternalId": "-OhRbuTmmBna5bOE2_ML",
           "clubId": "intl-ceara",
           "name": "Ceará",
           "group": "F",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fjufr%2Fteams%2F-OhRbuTmmBna5bOE2_ML.png?alt=media&token=1&m=1766787261732"
-        },
-        {
-          "teamExternalId": "-OhRcMbQ7yfcYW0mI6D0",
-          "clubId": "go-crac",
-          "name": "CRAC",
-          "group": "F",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3q79b%2Fteams%2F-OhAwt7_jOj5OdAszUmt.png?alt=media&token=1&m=1766506391162"
         },
         {
           "teamExternalId": "-OhRcNaKB0ABYmPBXSUQ",
@@ -139259,13 +137544,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0O52f-EXPU1X5TOZ.png?alt=media&token=1&m=1766524538888"
         },
         {
-          "teamExternalId": "-OhRcT-ijOtyzQdGudBm",
-          "clubId": "sc-joinville",
-          "name": "Joinville",
-          "group": "G",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0GqWqTyrasKXqoFy.png?alt=media&token=1&m=1766524420772"
-        },
-        {
           "teamExternalId": "-OhRcaXOtzdZ7xMBFRbW",
           "clubId": "pa-remo",
           "name": "Remo",
@@ -139273,109 +137551,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCCysS__iNUNG52dMC.png?alt=media&token=1&m=1766527472977"
         },
         {
-          "teamExternalId": "-OhRdKtqkxn1nsAe0YSB",
-          "clubId": "al-asa",
-          "name": "ASA",
-          "group": "G",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2m2df%2Fteams%2F-OhCIeyQ2Lokk-SSnDY5.png?alt=media&token=1&m=1766528960071"
-        },
-        {
-          "teamExternalId": "-OhRdLEVjRQSo-c3argV",
-          "clubId": "al-crb",
-          "name": "CRB",
-          "group": "E",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2m2df%2Fteams%2F-OhCIfIUMdIwJqiaDnIh.png?alt=media&token=1&m=1766528968662"
-        },
-        {
           "teamExternalId": "-OhRdOSNclJ7WlsEw9jt",
           "clubId": "rn-abc",
           "name": "ABC",
           "group": "H",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-txao1%2Fteams%2F-OhCMV0TilYIgSmMmYqI.png?alt=media&token=1&m=1766529729524"
-        },
-        {
-          "teamExternalId": "-OhRdWzbCUArkPuzl9xB",
-          "clubId": "intl-sampaio-correa",
-          "name": "Sampaio Corrêa",
-          "group": "F",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fjufr%2Fteams%2F-OhRdWzbCUArkPuzl9xB.png?alt=media&token=1&m=1766787898125"
-        },
-        {
-          "teamExternalId": "-OhRdhooxIuYSyFpNFxx",
-          "clubId": "pb-botafogo-pb",
-          "name": "Botafogo-PB",
-          "group": "E",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2f37o%2Fteams%2F-OhGQ578FJOob0UabpYL.png?alt=media&token=1&m=1766597739431"
-        },
-        {
-          "teamExternalId": "-OhRdkRYUHxFmx55qMvU",
-          "clubId": "df-brasiliense",
-          "name": "Brasiliense",
-          "group": "C",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-srbiw%2Fteams%2F-OhGf1o0y039QJmqG0LC.png?alt=media&token=1&m=1766601962558"
-        },
-        {
-          "teamExternalId": "-OhRdtUvd4gWEKnZxMi6",
-          "clubId": "am-nacional",
-          "name": "Nacional",
-          "group": "G",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhqW7K1GUPWPlEfeH.png?alt=media&token=1&m=1766602653408"
-        },
-        {
-          "teamExternalId": "-OhRdwZ5xxGfgZNHGCXK",
-          "clubId": "se-confianca",
-          "name": "Confiança",
-          "group": "C",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGknBFOP2QKAM0SiI0.png?alt=media&token=1&m=1766603533393"
-        },
-        {
-          "teamExternalId": "-OhRdyz_Pg9_Je90x1Ov",
-          "clubId": "pi-altos",
-          "name": "Altos",
-          "group": "B",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAkzHDL4yj_pAXFQU.png?alt=media&token=1&m=1766610608875"
-        },
-        {
-          "teamExternalId": "-OhRe1jLohUVCP8wjVuZ",
-          "clubId": "es-desportiva",
-          "name": "Desportiva",
-          "group": "E",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHElZ9qnRsMo_BOuG2.png?alt=media&token=1&m=1766611638080"
-        },
-        {
-          "teamExternalId": "-OhRe8iDAlQ9rppbnBa0",
-          "clubId": "ac-vasco-ac",
-          "name": "Vasco-AC",
-          "group": "A",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0jbwp%2Fteams%2F-OhHJ3iDl6BKjk50Tqky.png?alt=media&token=1&m=1766683936665"
-        },
-        {
-          "teamExternalId": "-OhReGncW7PxNXnl3yyl",
-          "clubId": "intl-santos-ap",
-          "name": "Santos-AP",
-          "group": "B",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fjufr%2Fteams%2F-OhReGncW7PxNXnl3yyl.png?alt=media&token=1&m=1766788689223"
-        },
-        {
-          "teamExternalId": "-OhReMwpV03EtUxJrsde",
-          "clubId": "ro-porto-velho",
-          "name": "Porto Velho",
-          "group": "H",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-iavrh%2Fteams%2F-OhLd6vXB3LtDAMWcfyG.png?alt=media&token=1&m=1766772925176"
-        },
-        {
-          "teamExternalId": "-OhReOgfqmjmD8RkRTJC",
-          "clubId": "rr-gas",
-          "name": "GAS",
-          "group": "D",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQtc-KoilKlWXmNaGI.png?alt=media&token=1&m=1766773570797"
-        },
-        {
-          "teamExternalId": "-OhReR6C9uh-8BwFOy4P",
-          "clubId": "to-tocantinopolis",
-          "name": "Tocantinópolis",
-          "group": "H",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwJHmHYf7cDaWUejl.png?alt=media&token=1&m=1766774323325"
         },
         {
           "teamExternalId": "-OhRf9cG7gx7gHt_LN0s",
@@ -139404,20 +137584,6 @@
           "name": "Fortaleza",
           "group": "C",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAo54M7-djPnD6_99o.png?alt=media&token=1&m=1766503715000"
-        },
-        {
-          "teamExternalId": "-OhRfHdw74AbbyyCeqeP",
-          "clubId": "sc-criciuma",
-          "name": "Criciúma",
-          "group": "D",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0Ul6hFRAuQBe1RSY.png?alt=media&token=1&m=1766524587726"
-        },
-        {
-          "teamExternalId": "-OhRfIvW265aTu0NE7gg",
-          "clubId": "go-vila-nova",
-          "name": "Vila Nova",
-          "group": "A",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3q79b%2Fteams%2F-OhAwy3nzn4l34ZOzHAF.png?alt=media&token=1&m=1766506463263"
         },
         {
           "teamExternalId": "-OhRfKLpy64Cz2hw_F8D",
@@ -139462,25 +137628,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3q79b%2Fteams%2F-OhAx3PCojeIIlb4O3on.png?alt=media&token=1&m=1766506579739"
         },
         {
-          "teamExternalId": "-OhRfWhm-jaEkUrEclG-",
-          "clubId": "pa-paysandu",
-          "name": "Paysandu",
-          "group": "D",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCCzK7KNYgMD7YRSw3.png?alt=media&token=1&m=1766527480760"
-        },
-        {
           "teamExternalId": "-OhRf_ea-sXepnXQdAvO",
           "clubId": "pe-nautico",
           "name": "Naútico",
           "group": "A",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-zzvlr%2Fteams%2F-Oh7EEbOLTuknZ7bS4Ly.png?alt=media&token=1&m=1766444559092"
-        },
-        {
-          "teamExternalId": "-OhRfebRPUWMm24aP52-",
-          "clubId": "mt-cuiaba",
-          "name": "Cuiabá",
-          "group": "F",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2eusng4J5wLsyalL.png?alt=media&token=1&m=1766876925106"
         }
       ],
       "rounds": [
@@ -146391,74 +144543,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2gXu-WL6GnZID_-s.png?alt=media&token=1&m=1766876960860"
         },
         {
-          "teamExternalId": "-OjGgpCLYs2C2iwNh4Ko",
-          "clubId": "to-tocantinopolis",
-          "name": "Tocantinópolis",
-          "group": "G",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-f0w9p%2Fteams%2F-OhQwJHmHYf7cDaWUejl.png?alt=media&token=1&m=1766774323325"
-        },
-        {
-          "teamExternalId": "-OjGgsfConHAc8JSWCvp",
-          "clubId": "rr-gas",
-          "name": "GAS",
-          "group": "H",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQtc-KoilKlWXmNaGI.png?alt=media&token=1&m=1766773570797"
-        },
-        {
-          "teamExternalId": "-OjGgxSQI_x7pacbb57y",
-          "clubId": "intl-guapore",
-          "name": "Guaporé",
-          "group": "C",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fu1s1%2Fteams%2F-OjGgxSQI_x7pacbb57y.png?alt=media&token=1&m=1768755251034"
-        },
-        {
-          "teamExternalId": "-OjGh2s12XHMrZbgPVwx",
-          "clubId": "ap-trem",
-          "name": "Trem",
-          "group": "A",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5ipzs%2Fteams%2F-OhLa5WMLt-wVA-41H1y.png?alt=media&token=1&m=1766684738658"
-        },
-        {
-          "teamExternalId": "-OjGh9p1YX5tMR7Y2ZgK",
-          "clubId": "ac-independencia",
-          "name": "Independência",
-          "group": "B",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0jbwp%2Fteams%2F-OhLYCSshdbYX1Ih5Lh6.png?alt=media&token=1&m=1766683968375"
-        },
-        {
-          "teamExternalId": "-OjGhFeZZUdTwYE84SgM",
-          "clubId": "es-capixaba",
-          "name": "Capixaba",
-          "group": "H",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-5s2nn%2Fteams%2F-OhHEk_lKptNz16BM7H_.png?alt=media&token=1&m=1766611623463"
-        },
-        {
-          "teamExternalId": "-OjGhVrVAJtZJ37c5S9x",
-          "clubId": "pi-4-de-julho",
-          "name": "4 de Julho",
-          "group": "E",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHB5TX-Ziybs9fFqnt.png?alt=media&token=1&m=1766610963750"
-        },
-        {
           "teamExternalId": "-OjGhd2pXSCumh_A2Cew",
           "clubId": "se-itabaiana",
           "name": "Itabaiana",
           "group": "F",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGktMIRFLvzo0Ib15k.png?alt=media&token=1&m=1766603549481"
-        },
-        {
-          "teamExternalId": "-OjGhlwmIAXbz5uHTZZI",
-          "clubId": "am-amazonas-fc",
-          "name": "Amazonas FC",
-          "group": "D",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhl4ef96rjhLW3JM_.png?alt=media&token=1&m=1766602770933"
-        },
-        {
-          "teamExternalId": "-OjGhtbjFYdW3uaeeoLd",
-          "clubId": "intl-sampaio-correa",
-          "name": "Sampaio Corrêa",
-          "group": "C",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fjufr%2Fteams%2F-OhRdWzbCUArkPuzl9xB.png?alt=media&token=1&m=1766787898125"
         },
         {
           "teamExternalId": "-OjGi36r47PLLwIMjkxW",
@@ -146468,67 +144557,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-srbiw%2Fteams%2F-OhGf1o0y039QJmqG0LC.png?alt=media&token=1&m=1766601962558"
         },
         {
-          "teamExternalId": "-OjGiEHQzddMTOdArY87",
-          "clubId": "pb-botafogo-pb",
-          "name": "Botafogo-PB",
-          "group": "H",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2f37o%2Fteams%2F-OhGQ578FJOob0UabpYL.png?alt=media&token=1&m=1766597739431"
-        },
-        {
-          "teamExternalId": "-OjGiUJVcUfyonb_lW1l",
-          "clubId": "rn-america-rn",
-          "name": "América RN",
-          "group": "G",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-txao1%2Fteams%2F-OhCMXJA33QIXrP42TOY.png?alt=media&token=1&m=1766529846803"
-        },
-        {
-          "teamExternalId": "-OjGiaHFUQwoMyqc6VTs",
-          "clubId": "al-crb",
-          "name": "CRB",
-          "group": "F",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2m2df%2Fteams%2F-OhCIfIUMdIwJqiaDnIh.png?alt=media&token=1&m=1766528968662"
-        },
-        {
-          "teamExternalId": "-OjGiaTrjalU9PrsYYgX",
-          "clubId": "al-asa",
-          "name": "ASA",
-          "group": "D",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2m2df%2Fteams%2F-OhCIeyQ2Lokk-SSnDY5.png?alt=media&token=1&m=1766528960071"
-        },
-        {
           "teamExternalId": "-OjGinVDNbUb25omzMrq",
           "clubId": "pa-remo",
           "name": "Remo",
           "group": "E",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCCysS__iNUNG52dMC.png?alt=media&token=1&m=1766527472977"
-        },
-        {
-          "teamExternalId": "-OjGiu0iCBKMJoPZLxWQ",
-          "clubId": "sc-criciuma",
-          "name": "Criciúma",
-          "group": "B",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0Ul6hFRAuQBe1RSY.png?alt=media&token=1&m=1766524587726"
-        },
-        {
-          "teamExternalId": "-OjGiuf7Nnw6Zmnq8bYb",
-          "clubId": "sc-brusque",
-          "name": "Brusque",
-          "group": "A",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC09nI_baSf8QxXhKR.png?alt=media&token=1&m=1766524176271"
-        },
-        {
-          "teamExternalId": "-OjGizy5S1yzAChhBqHQ",
-          "clubId": "go-goias",
-          "name": "Goiás",
-          "group": "C",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3q79b%2Fteams%2F-OhAx3PCojeIIlb4O3on.png?alt=media&token=1&m=1766506579739"
-        },
-        {
-          "teamExternalId": "-OjGj-odN2srfgb12-of",
-          "clubId": "go-anapolis",
-          "name": "Anápolis",
-          "group": "F",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3q79b%2Fteams%2F-OhAx1UOLgHR3XWZql5d.png?alt=media&token=1&m=1766506555501"
         },
         {
           "teamExternalId": "-OjGj42qMjSjTJzh2dyv",
@@ -146552,13 +144585,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71X2eJxCTUGAQGEyG.png?alt=media&token=1&m=1766440827697"
         },
         {
-          "teamExternalId": "-OjGjFpg_zABygITFd_N",
-          "clubId": "ba-juazeirense",
-          "name": "Juazeirense",
-          "group": "D",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71e_IW3Lfgn6bCxEj.png?alt=media&token=1&m=1766441019377"
-        },
-        {
           "teamExternalId": "-OjGk-zj2cPdT8SV_KwA",
           "clubId": "rs-internacional",
           "name": "Internacional",
@@ -146573,13 +144599,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oMkP8dJntNki1Ysx.png?alt=media&token=1&m=1766420633389"
         },
         {
-          "teamExternalId": "-OjGk1VzeDoNM296hjBm",
-          "clubId": "intl-ypiranga",
-          "name": "Ypiranga",
-          "group": "A",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fjufr%2Fteams%2F-OhRbItqISXHzB_RzQNm.png?alt=media&token=1&m=1766787055335"
-        },
-        {
           "teamExternalId": "-OjGk2-Kwm7Aev3k248z",
           "clubId": "rs-juventude",
           "name": "Juventude",
@@ -146592,13 +144611,6 @@
           "name": "Atlético PR",
           "group": "E",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fu1s1%2Fteams%2F-OjGk9Jv142d75UWUqPF.png?alt=media&token=1&m=1768754333794"
-        },
-        {
-          "teamExternalId": "-OjGkAPXHwT2mGhSeRq8",
-          "clubId": "pr-londrina",
-          "name": "Londrina",
-          "group": "G",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2qqk6%2Fteams%2F-Oh605izHoBTwIbnLd6y.png?alt=media&token=1&m=1766423392083"
         },
         {
           "teamExternalId": "-OjGkGkSDB1kUHfUjFqL",
@@ -146699,13 +144711,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-s815c%2Fteams%2F-Ogy-KH0j_kstiQgYXy6.png?alt=media&token=1&m=1766343011439"
         },
         {
-          "teamExternalId": "-OjGpUsBTj5hNYmhwcAx",
-          "clubId": "pa-paysandu",
-          "name": "Paysandu",
-          "group": "F",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCCzK7KNYgMD7YRSw3.png?alt=media&token=1&m=1766527480760"
-        },
-        {
           "teamExternalId": "-OjGpWxINucQA_I756sj",
           "clubId": "mg-america-mg",
           "name": "América-MG",
@@ -146713,25 +144718,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3u833%2Fteams%2F-Oh1tFXjgOcZJCZWHnY3.png?alt=media&token=1&m=1766354812823"
         },
         {
-          "teamExternalId": "-OjGpY7dUctr5aEhkIwU",
-          "clubId": "pe-santa-cruz",
-          "name": "Santa Cruz",
-          "group": "E",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-zzvlr%2Fteams%2F-Oh7EHUIRn3_pZ1Qdg2f.png?alt=media&token=1&m=1766444502278"
-        },
-        {
           "teamExternalId": "-OjGpZUYLbQyO1yp5PH8",
           "clubId": "sc-chapecoense",
           "name": "Chapecoense",
           "group": "C",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0O52f-EXPU1X5TOZ.png?alt=media&token=1&m=1766524538888"
-        },
-        {
-          "teamExternalId": "-OjGp_4iSGY3-4a0rnQW",
-          "clubId": "intl-ceara",
-          "name": "Ceará",
-          "group": "B",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fjufr%2Fteams%2F-OhRbuTmmBna5bOE2_ML.png?alt=media&token=1&m=1766787261732"
         },
         {
           "teamExternalId": "-OjGpg6kW1zUqOP_sjN9",
@@ -146760,13 +144751,6 @@
           "name": "Coritiba",
           "group": "D",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2qqk6%2Fteams%2F-Oh60Bkkqwm-5KFyVs24.png?alt=media&token=1&m=1766423582125"
-        },
-        {
-          "teamExternalId": "-OjGpnFyMx1oiaWtTd3G",
-          "clubId": "sc-figueirense",
-          "name": "Figueirense",
-          "group": "E",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0Vr9IksKICc9FJlM.png?alt=media&token=1&m=1766524670273"
         },
         {
           "teamExternalId": "-OjGpo1Z6zHVxU3Dae7J",
@@ -153684,13 +151668,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-edfpx%2Fteams%2F-OeYQ8ecRy-8KkDBmlUG.png?alt=media&token=1&m=1763679827438"
         },
         {
-          "teamExternalId": "-OxvDBBdRFO9p8M6DILP",
-          "clubId": "mt-mixto",
-          "name": "Mixto",
-          "group": "D",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2gXu-WL6GnZID_-s.png?alt=media&token=1&m=1766876960860"
-        },
-        {
           "teamExternalId": "-OxvDBBdRFO9p8M6DILQ",
           "clubId": "intl-santos",
           "name": "Santos",
@@ -153747,13 +151724,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3u833%2Fteams%2F-Oh1tAhGsNlVEI8a0iiu.png?alt=media&token=1&m=1766354614272"
         },
         {
-          "teamExternalId": "-OxvDBBdRFO9p8M6DILY",
-          "clubId": "intl-britania-pr",
-          "name": "Britânia-PR",
-          "group": "C",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Felksy%2Fteams%2F-OxvDBBdRFO9p8M6DILY.png?alt=media&token=1&m=1784483557423"
-        },
-        {
           "teamExternalId": "-OxvDBBdRFO9p8M6DILZ",
           "clubId": "intl-ypiranga-ba",
           "name": "Ypiranga-BA",
@@ -153803,13 +151773,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dy64l%2Fteams%2F-Oh71X2eJxCTUGAQGEyG.png?alt=media&token=1&m=1766440827697"
         },
         {
-          "teamExternalId": "-OxvDBBdRFO9p8M6DILf",
-          "clubId": "sp-portuguesa",
-          "name": "Portuguesa",
-          "group": "A",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-edfpx%2Fteams%2F-OeYSw2XPOI2nF8mBmTa.png?alt=media&token=1&m=1763729246856"
-        },
-        {
           "teamExternalId": "-OxvDBBdRFO9p8M6DILg",
           "clubId": "pe-santa-cruz",
           "name": "Santa Cruz",
@@ -153824,60 +151787,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fjufr%2Fteams%2F-OhRbuTmmBna5bOE2_ML.png?alt=media&token=1&m=1766787261732"
         },
         {
-          "teamExternalId": "-OxvDBBdRFO9p8M6DILi",
-          "clubId": "intl-operario-mt",
-          "name": "Operário-MT",
-          "group": "H",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Felksy%2Fteams%2F-OxvDBBdRFO9p8M6DILi.png?alt=media&token=1&m=1784482492179"
-        },
-        {
-          "teamExternalId": "-OxvDBBdRFO9p8M6DILj",
-          "clubId": "rr-atletico-roraima",
-          "name": "Atlético Roraima",
-          "group": "C",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-t0qp4%2Fteams%2F-OhQtlYZy6QNSUWK738-.png?alt=media&token=1&m=1766773624434"
-        },
-        {
-          "teamExternalId": "-OxvDBBdRFO9p8M6DILk",
-          "clubId": "intl-ypiranga-ro",
-          "name": "Ypiranga-RO",
-          "group": "H",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Felksy%2Fteams%2F-OxvDBBdRFO9p8M6DILk.png?alt=media&token=1&m=1784482419072"
-        },
-        {
-          "teamExternalId": "-OxvDBBdRFO9p8M6DILl",
-          "clubId": "intl-caxias-sc",
-          "name": "Caxias-SC",
-          "group": "B",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Felksy%2Fteams%2F-OxvDBBdRFO9p8M6DILl.png?alt=media&token=1&m=1784482333073"
-        },
-        {
-          "teamExternalId": "-OxvDBBdRFO9p8M6DILm",
-          "clubId": "pa-remo",
-          "name": "Remo",
-          "group": "F",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCCysS__iNUNG52dMC.png?alt=media&token=1&m=1766527472977"
-        },
-        {
-          "teamExternalId": "-OxvDBBdRFO9p8M6DILn",
-          "clubId": "al-asa",
-          "name": "ASA",
-          "group": "D",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2m2df%2Fteams%2F-OhCIeyQ2Lokk-SSnDY5.png?alt=media&token=1&m=1766528960071"
-        },
-        {
           "teamExternalId": "-OxvDBBdRFO9p8M6DILo",
           "clubId": "al-crb",
           "name": "CRB",
           "group": "C",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2m2df%2Fteams%2F-OhCIfIUMdIwJqiaDnIh.png?alt=media&token=1&m=1766528968662"
-        },
-        {
-          "teamExternalId": "-OxvDBBdRFO9p8M6DILp",
-          "clubId": "rn-abc",
-          "name": "ABC",
-          "group": "E",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-txao1%2Fteams%2F-OhCMV0TilYIgSmMmYqI.png?alt=media&token=1&m=1766529729524"
         },
         {
           "teamExternalId": "-OxvDBBdRFO9p8M6DILq",
@@ -153887,34 +151801,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fjufr%2Fteams%2F-OhRdWzbCUArkPuzl9xB.png?alt=media&token=1&m=1766787898125"
         },
         {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTcl",
-          "clubId": "pb-botafogo-pb",
-          "name": "Botafogo-PB",
-          "group": "A",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2f37o%2Fteams%2F-OhGQ578FJOob0UabpYL.png?alt=media&token=1&m=1766597739431"
-        },
-        {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTcm",
-          "clubId": "intl-amapa-clube",
-          "name": "Amapá Clube",
-          "group": "G",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Felksy%2Fteams%2F-OxvDBBefS3_3EeRbTcm.png?alt=media&token=1&m=1784481804702"
-        },
-        {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTcn",
-          "clubId": "am-nacional",
-          "name": "Nacional",
-          "group": "E",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhqW7K1GUPWPlEfeH.png?alt=media&token=1&m=1766602653408"
-        },
-        {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTco",
-          "clubId": "se-confianca",
-          "name": "Confiança",
-          "group": "B",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGknBFOP2QKAM0SiI0.png?alt=media&token=1&m=1766603533393"
-        },
-        {
           "teamExternalId": "-OxvDBBefS3_3EeRbTcp",
           "clubId": "intl-rio-branco-ac",
           "name": "Rio Branco-AC",
@@ -153922,39 +151808,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Felksy%2Fteams%2F-OxvDBBefS3_3EeRbTcp.png?alt=media&token=1&m=1784481668082"
         },
         {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTcq",
-          "clubId": "intl-rio-branco-es",
-          "name": "Rio Branco-ES",
-          "group": "B",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Felksy%2Fteams%2F-OxvDBBefS3_3EeRbTcq.png?alt=media&token=1&m=1784481635089"
-        },
-        {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTcr",
-          "clubId": "pi-flamengo-pi",
-          "name": "Flamengo-PI",
-          "group": "G",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHBESqCQMaAVK3o72m.png?alt=media&token=1&m=1766610991249"
-        },
-        {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTcs",
-          "clubId": "se-sergipe",
-          "name": "Sergipe",
-          "group": "C",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkuL9vxDlyhOlGUAT.png?alt=media&token=1&m=1766603557078"
-        },
-        {
           "teamExternalId": "-OxvDBBefS3_3EeRbTct",
           "clubId": "rj-bangu",
           "name": "Bangu",
           "group": "A",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-s815c%2Fteams%2F-Ogy-LI0Yv-j1FHFtKSg.png?alt=media&token=1&m=1766342998972"
-        },
-        {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTcu",
-          "clubId": "al-csa",
-          "name": "CSA",
-          "group": "A",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2m2df%2Fteams%2F-OhCIxWS2dsgWmgLybIs.png?alt=media&token=1&m=1766528992224"
         },
         {
           "teamExternalId": "-OxvDBBefS3_3EeRbTcv",
@@ -153983,34 +151841,6 @@
           "name": "Coritiba",
           "group": "G",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2qqk6%2Fteams%2F-Oh60Bkkqwm-5KFyVs24.png?alt=media&token=1&m=1766423582125"
-        },
-        {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTcz",
-          "clubId": "go-goiania",
-          "name": "Goiânia",
-          "group": "E",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3q79b%2Fteams%2F-OhAxMjAQ1TykgyJtSYw.png?alt=media&token=1&m=1766506773544"
-        },
-        {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTd-",
-          "clubId": "intl-ferroviario-pr",
-          "name": "Ferroviário-PR",
-          "group": "D",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Felksy%2Fteams%2F-OxvDBBefS3_3EeRbTd-.png?alt=media&token=1&m=1784480999738"
-        },
-        {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTd0",
-          "clubId": "go-vila-nova",
-          "name": "Vila Nova",
-          "group": "G",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3q79b%2Fteams%2F-OhAwy3nzn4l34ZOzHAF.png?alt=media&token=1&m=1766506463263"
-        },
-        {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTd1",
-          "clubId": "sc-figueirense",
-          "name": "Figueirense",
-          "group": "F",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0Vr9IksKICc9FJlM.png?alt=media&token=1&m=1766524670273"
         },
         {
           "teamExternalId": "-OxvDBBefS3_3EeRbTd2",
@@ -154048,25 +151878,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3q79b%2Fteams%2F-OhAx3PCojeIIlb4O3on.png?alt=media&token=1&m=1766506579739"
         },
         {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTd7",
-          "clubId": "pa-paysandu",
-          "name": "Paysandu",
-          "group": "H",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCCzK7KNYgMD7YRSw3.png?alt=media&token=1&m=1766527480760"
-        },
-        {
           "teamExternalId": "-OxvDBBefS3_3EeRbTd8",
           "clubId": "pe-nautico",
           "name": "Naútico",
           "group": "E",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-zzvlr%2Fteams%2F-Oh7EEbOLTuknZ7bS4Ly.png?alt=media&token=1&m=1766444559092"
-        },
-        {
-          "teamExternalId": "-OxvDBBefS3_3EeRbTd9",
-          "clubId": "sc-avai",
-          "name": "Avaí",
-          "group": "F",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC09QGDAS6RteUkwky.png?alt=media&token=1&m=1766524093819"
         }
       ],
       "rounds": [
@@ -162797,20 +160613,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGktMIRFLvzo0Ib15k.png?alt=media&token=1&m=1766603549481"
         },
         {
-          "teamExternalId": "-OhR-4NkCUJJSRB_hxsm",
-          "clubId": "am-amazonas-fc",
-          "name": "Amazonas FC",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhl4ef96rjhLW3JM_.png?alt=media&token=1&m=1766602770933"
-        },
-        {
-          "teamExternalId": "-OhR-FnMFx9SH4AdE7Rk",
-          "clubId": "ma-maranhao",
-          "name": "Maranhão",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qlshu%2Fteams%2F-OhGM5otKDz6Lwm7wlAy.png?alt=media&token=1&m=1766596798271"
-        },
-        {
           "teamExternalId": "-OhR-QBTduxhbNguYlQX",
           "clubId": "rn-america-rn",
           "name": "América RN",
@@ -162823,13 +160625,6 @@
           "name": "CSA",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2m2df%2Fteams%2F-OhCIxWS2dsgWmgLybIs.png?alt=media&token=1&m=1766528992224"
-        },
-        {
-          "teamExternalId": "-OhR-YwYT3JbgMc2YzQl",
-          "clubId": "pa-castanhal",
-          "name": "Castanhal",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCD1d0dbTFfKiot9V3.png?alt=media&token=1&m=1766527499262"
         },
         {
           "teamExternalId": "-OhR-ZOSDrG5dIPO5hmA",
@@ -162881,32 +160676,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAo54M7-djPnD6_99o.png?alt=media&token=1&m=1766503715000"
         },
         {
-          "teamExternalId": "-OhR-l_D2VFA_oQmSLdv",
-          "clubId": "ce-ferroviario",
-          "name": "Ferroviário",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAo3GHj8qVEXB9fjkp.png?alt=media&token=1&m=1766503700016"
-        },
-        {
-          "teamExternalId": "-OhR-oqPJfA3pReJdwME",
-          "clubId": "ce-iguatu",
-          "name": "Iguatu",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoEeZeWkWU-zVsEDX.png?alt=media&token=1&m=1766503903670"
-        },
-        {
           "teamExternalId": "-OhR-tZzeVc4qo52w8WA",
           "clubId": "pe-nautico",
           "name": "Naútico",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-zzvlr%2Fteams%2F-Oh7EEbOLTuknZ7bS4Ly.png?alt=media&token=1&m=1766444559092"
-        },
-        {
-          "teamExternalId": "-OhR-up1iWNzgPMmIBOv",
-          "clubId": "pe-maguary",
-          "name": "Maguary",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-zzvlr%2Fteams%2F-Oh7ECl-3Ra-PvcsDT6a.png?alt=media&token=1&m=1766444532570"
         },
         {
           "teamExternalId": "-OhR-vLEV92NNJcsG3BM",
@@ -162965,13 +160739,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3u833%2Fteams%2F-Oh1tc1uU25YcfC-Ld-0.png?alt=media&token=1&m=1766354934436"
         },
         {
-          "teamExternalId": "-OhR0PmHQlnWg2EOryF6",
-          "clubId": "rj-volta-redonda",
-          "name": "Volta Redonda",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-s815c%2Fteams%2F-Ogy-RoiEMaCNjx1sYSQ.png?alt=media&token=1&m=1766342949779"
-        },
-        {
           "teamExternalId": "-OhR0QKAJmxbnLH_Hdx-",
           "clubId": "intl-fluminense",
           "name": "Fluminense",
@@ -162998,132 +160765,6 @@
           "name": "Mixto",
           "group": "H",
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2gXu-WL6GnZID_-s.png?alt=media&token=1&m=1766876960860"
-        },
-        {
-          "teamExternalId": "-OhX8jAs6AVDVK-J-auD",
-          "clubId": "mt-operario-ms",
-          "name": "Operário-MS",
-          "group": "G",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3ECHnskvDqM-8UkN.png?alt=media&token=1&m=1766877667774"
-        },
-        {
-          "teamExternalId": "-OjE5DvlSg4L7T3oVjr4",
-          "clubId": "mt-cuiaba",
-          "name": "Cuiabá",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2eusng4J5wLsyalL.png?alt=media&token=1&m=1766876925106"
-        },
-        {
-          "teamExternalId": "-OjE5GskrCC4JJxyAEoc",
-          "clubId": "mt-primavera-atletico",
-          "name": "Primavera Atlético",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2kFRZQp9X4Ns-4rY.png?alt=media&token=1&m=1766877084080"
-        },
-        {
-          "teamExternalId": "-OjE5bt7WsWoyF8MhsZw",
-          "clubId": "pi-altos",
-          "name": "Altos",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAkzHDL4yj_pAXFQU.png?alt=media&token=1&m=1766610608875"
-        },
-        {
-          "teamExternalId": "-OjE5kJR2lwoKvF5jKwN",
-          "clubId": "se-lagarto",
-          "name": "Lagarto",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkyXj1om8CHG_W2A1.png?alt=media&token=1&m=1766603696386"
-        },
-        {
-          "teamExternalId": "-OjE67UgqCBAs6GT13mI",
-          "clubId": "am-manauara",
-          "name": "Manauara",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhmuFVlSfkM3WfLtr.png?alt=media&token=1&m=1766602608746"
-        },
-        {
-          "teamExternalId": "-OjE6J4RIHAtPqrVBXp2",
-          "clubId": "ma-moto-club",
-          "name": "Moto Club",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qlshu%2Fteams%2F-OhGM6CPoQ9Zauo61s6X.png?alt=media&token=1&m=1766596846163"
-        },
-        {
-          "teamExternalId": "-OjE6Sqo_Y2XoNDU9eZh",
-          "clubId": "rn-abc",
-          "name": "ABC",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-txao1%2Fteams%2F-OhCMV0TilYIgSmMmYqI.png?alt=media&token=1&m=1766529729524"
-        },
-        {
-          "teamExternalId": "-OjE7rVySY9hB6yx1XJR",
-          "clubId": "ce-ceara-sc",
-          "name": "Ceará SC",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAoBOhZ47fEHjrAdPw.png?alt=media&token=1&m=1766503812254"
-        },
-        {
-          "teamExternalId": "-OjE89WVxAjGuGFp1G52",
-          "clubId": "pe-santa-cruz",
-          "name": "Santa Cruz",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-zzvlr%2Fteams%2F-Oh7EHUIRn3_pZ1Qdg2f.png?alt=media&token=1&m=1766444502278"
-        },
-        {
-          "teamExternalId": "-OjE8Acbq44TQhjfS3uN",
-          "clubId": "pe-retro",
-          "name": "Retrô",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-zzvlr%2Fteams%2F-Oh7EG739sZKoKqu7NXi.png?alt=media&token=1&m=1766501768585"
-        },
-        {
-          "teamExternalId": "-OjE8hZ84X1IrkHtAt4k",
-          "clubId": "intl-operario",
-          "name": "Operário",
-          "group": "G",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fu1s1%2Fteams%2F-OjGpo1Z6zHVxU3Dae7J.png?alt=media&token=1&m=1768752307593"
-        },
-        {
-          "teamExternalId": "-OjE8rFWuB9x1OFiPwrm",
-          "clubId": "sc-chapecoense",
-          "name": "Chapecoense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0O52f-EXPU1X5TOZ.png?alt=media&token=1&m=1766524538888"
-        },
-        {
-          "teamExternalId": "-OjE8xFQHGmpImsNg5AL",
-          "clubId": "go-atletico-go",
-          "name": "Atlético-GO",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3q79b%2Fteams%2F-OhAxGxRs6Q32mD391sC.png?alt=media&token=1&m=1766506677148"
-        },
-        {
-          "teamExternalId": "-OjE9ZcDmPjphXVzoxQq",
-          "clubId": "rs-sao-jose",
-          "name": "São José",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oDjP-bWdpZsqJthy.png?alt=media&token=1&m=1766420824766"
-        },
-        {
-          "teamExternalId": "-OjE9oNUjQwb35XhTi1F",
-          "clubId": "rj-bangu",
-          "name": "Bangu",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-s815c%2Fteams%2F-Ogy-LI0Yv-j1FHFtKSg.png?alt=media&token=1&m=1766342998972"
-        },
-        {
-          "teamExternalId": "-OjE9pacxIZR1P15GMdE",
-          "clubId": "rj-portuguesa-rj",
-          "name": "Portuguesa-RJ",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-s815c%2Fteams%2F-Ogy-KH0j_kstiQgYXy6.png?alt=media&token=1&m=1766343011439"
-        },
-        {
-          "teamExternalId": "-OjE9uhUmvFDPW8-WKHn",
-          "clubId": "sp-novorizontino",
-          "name": "Novorizontino",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-edfpx%2Fteams%2F-OeYSZ-3PT0P5RJaenQ_.png?alt=media&token=1&m=1763679871228"
         }
       ],
       "rounds": [
@@ -165499,74 +163140,11 @@
       },
       "participants": [
         {
-          "teamExternalId": "-OhQzx1SZxM0T2J2PhXl",
-          "clubId": "intl-fluminense-pi",
-          "name": "Fluminense-PI",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-jr44m%2Fteams%2F-OhQzx1SZxM0T2J2PhXl.png?alt=media&token=1&m=1766775576141"
-        },
-        {
-          "teamExternalId": "-OhR-178uehv7ewNvE3h",
-          "clubId": "se-itabaiana",
-          "name": "Itabaiana",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGktMIRFLvzo0Ib15k.png?alt=media&token=1&m=1766603549481"
-        },
-        {
-          "teamExternalId": "-OhR-4NkCUJJSRB_hxsm",
-          "clubId": "am-amazonas-fc",
-          "name": "Amazonas FC",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhl4ef96rjhLW3JM_.png?alt=media&token=1&m=1766602770933"
-        },
-        {
-          "teamExternalId": "-OhR-FnMFx9SH4AdE7Rk",
-          "clubId": "ma-maranhao",
-          "name": "Maranhão",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qlshu%2Fteams%2F-OhGM5otKDz6Lwm7wlAy.png?alt=media&token=1&m=1766596798271"
-        },
-        {
-          "teamExternalId": "-OhR-QBTduxhbNguYlQX",
-          "clubId": "rn-america-rn",
-          "name": "América RN",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-txao1%2Fteams%2F-OhCMXJA33QIXrP42TOY.png?alt=media&token=1&m=1766529846803"
-        },
-        {
-          "teamExternalId": "-OhR-WM97ouK5oXNqc7f",
-          "clubId": "al-csa",
-          "name": "CSA",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2m2df%2Fteams%2F-OhCIxWS2dsgWmgLybIs.png?alt=media&token=1&m=1766528992224"
-        },
-        {
-          "teamExternalId": "-OhR-YwYT3JbgMc2YzQl",
-          "clubId": "pa-castanhal",
-          "name": "Castanhal",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCD1d0dbTFfKiot9V3.png?alt=media&token=1&m=1766527499262"
-        },
-        {
           "teamExternalId": "-OhR-ZOSDrG5dIPO5hmA",
           "clubId": "pa-paysandu",
           "name": "Paysandu",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ummr3%2Fteams%2F-OhCCzK7KNYgMD7YRSw3.png?alt=media&token=1&m=1766527480760"
-        },
-        {
-          "teamExternalId": "-OhR-_XRATYF4wdn6eV7",
-          "clubId": "intl-bragatino-pa",
-          "name": "Bragatino(PA)",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-jr44m%2Fteams%2F-OhR-_XRATYF4wdn6eV7.png?alt=media&token=1&m=1766775779619"
-        },
-        {
-          "teamExternalId": "-OhR-ct530dYJR2wL6vi",
-          "clubId": "sc-criciuma",
-          "name": "Criciúma",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0Ul6hFRAuQBe1RSY.png?alt=media&token=1&m=1766524587726"
         },
         {
           "teamExternalId": "-OhR-df91Jb6kQDt0Qkz",
@@ -165576,25 +163154,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-7xn4g%2Fteams%2F-OhC0Vr9IksKICc9FJlM.png?alt=media&token=1&m=1766524670273"
         },
         {
-          "teamExternalId": "-OhR-hBRH4kI-DPJGQC1",
-          "clubId": "go-goias",
-          "name": "Goiás",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3q79b%2Fteams%2F-OhAx3PCojeIIlb4O3on.png?alt=media&token=1&m=1766506579739"
-        },
-        {
           "teamExternalId": "-OhR-hhOwGp1I3sAiXNo",
           "clubId": "go-vila-nova",
           "name": "Vila Nova",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3q79b%2Fteams%2F-OhAwy3nzn4l34ZOzHAF.png?alt=media&token=1&m=1766506463263"
-        },
-        {
-          "teamExternalId": "-OhR-l0J-9GTXNL6oVtB",
-          "clubId": "ce-fortaleza",
-          "name": "Fortaleza",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-pwlui%2Fteams%2F-OhAo54M7-djPnD6_99o.png?alt=media&token=1&m=1766503715000"
         },
         {
           "teamExternalId": "-OhR-l_D2VFA_oQmSLdv",
@@ -165618,20 +163182,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-zzvlr%2Fteams%2F-Oh7EEbOLTuknZ7bS4Ly.png?alt=media&token=1&m=1766444559092"
         },
         {
-          "teamExternalId": "-OhR-up1iWNzgPMmIBOv",
-          "clubId": "pe-maguary",
-          "name": "Maguary",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-zzvlr%2Fteams%2F-Oh7ECl-3Ra-PvcsDT6a.png?alt=media&token=1&m=1766444532570"
-        },
-        {
-          "teamExternalId": "-OhR-vLEV92NNJcsG3BM",
-          "clubId": "pe-sport",
-          "name": "Sport",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-zzvlr%2Fteams%2F-Oh7EHmPG-vEKRI0r5mq.png?alt=media&token=1&m=1766444604047"
-        },
-        {
           "teamExternalId": "-OhR006-PiTjQB8sy7Yk",
           "clubId": "intl-vitoria",
           "name": "Vitória",
@@ -165653,20 +163203,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2qqk6%2Fteams%2F-Oh606JcSmj1omU9_hlR.png?alt=media&token=1&m=1766423405380"
         },
         {
-          "teamExternalId": "-OhR064Bon2qP9mqePbu",
-          "clubId": "pr-coritiba",
-          "name": "Coritiba",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-2qqk6%2Fteams%2F-Oh60Bkkqwm-5KFyVs24.png?alt=media&token=1&m=1766423582125"
-        },
-        {
-          "teamExternalId": "-OhR0H4LV7g9_f_vQVUw",
-          "clubId": "rs-caxias",
-          "name": "Caxias",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oPUxrZAImzrusuaO.png?alt=media&token=1&m=1766420546674"
-        },
-        {
           "teamExternalId": "-OhR0KII69VVKnBh3UH9",
           "clubId": "mg-america-mg",
           "name": "América-MG",
@@ -165681,46 +163217,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3u833%2Fteams%2F-Oh1tc1uU25YcfC-Ld-0.png?alt=media&token=1&m=1766354934436"
         },
         {
-          "teamExternalId": "-OhR0PmHQlnWg2EOryF6",
-          "clubId": "rj-volta-redonda",
-          "name": "Volta Redonda",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-s815c%2Fteams%2F-Ogy-RoiEMaCNjx1sYSQ.png?alt=media&token=1&m=1766342949779"
-        },
-        {
-          "teamExternalId": "-OhR0QKAJmxbnLH_Hdx-",
-          "clubId": "intl-fluminense",
-          "name": "Fluminense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fjufr%2Fteams%2F-OhRf9cG7gx7gHt_LN0s.png?alt=media&token=1&m=1784333861655"
-        },
-        {
-          "teamExternalId": "-OhR0UFj6Lg60yyNG-av",
-          "clubId": "intl-reb-bull-bragantino",
-          "name": "Reb Bull Bragantino",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-0255g%2Fjufr%2Fteams%2F-OhRfMOW8aqYlRB4j4k_.png?alt=media&token=1&m=1766789000630"
-        },
-        {
           "teamExternalId": "-OhR0V5HbkkKEIOYQzJc",
           "clubId": "sp-corinthians",
           "name": "Corinthians",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-edfpx%2Fteams%2F-OeYQAK3xfLMmWgTaiCQ.png?alt=media&token=1&m=1763679816185"
-        },
-        {
-          "teamExternalId": "-OhX8fAoThWcWrTRG-Qj",
-          "clubId": "mt-mixto",
-          "name": "Mixto",
-          "group": "H",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2gXu-WL6GnZID_-s.png?alt=media&token=1&m=1766876960860"
-        },
-        {
-          "teamExternalId": "-OhX8jAs6AVDVK-J-auD",
-          "clubId": "mt-operario-ms",
-          "name": "Operário-MS",
-          "group": "G",
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX3ECHnskvDqM-8UkN.png?alt=media&token=1&m=1766877667774"
         },
         {
           "teamExternalId": "-OjE5DvlSg4L7T3oVjr4",
@@ -165730,39 +163231,11 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2eusng4J5wLsyalL.png?alt=media&token=1&m=1766876925106"
         },
         {
-          "teamExternalId": "-OjE5GskrCC4JJxyAEoc",
-          "clubId": "mt-primavera-atletico",
-          "name": "Primavera Atlético",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-wyp54%2Fteams%2F-OhX2kFRZQp9X4Ns-4rY.png?alt=media&token=1&m=1766877084080"
-        },
-        {
-          "teamExternalId": "-OjE5bt7WsWoyF8MhsZw",
-          "clubId": "pi-altos",
-          "name": "Altos",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-nefpq%2Fteams%2F-OhHAkzHDL4yj_pAXFQU.png?alt=media&token=1&m=1766610608875"
-        },
-        {
           "teamExternalId": "-OjE5kJR2lwoKvF5jKwN",
           "clubId": "se-lagarto",
           "name": "Lagarto",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-db5l7%2Fteams%2F-OhGkyXj1om8CHG_W2A1.png?alt=media&token=1&m=1766603696386"
-        },
-        {
-          "teamExternalId": "-OjE67UgqCBAs6GT13mI",
-          "clubId": "am-manauara",
-          "name": "Manauara",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-ba122%2Fteams%2F-OhGhmuFVlSfkM3WfLtr.png?alt=media&token=1&m=1766602608746"
-        },
-        {
-          "teamExternalId": "-OjE6J4RIHAtPqrVBXp2",
-          "clubId": "ma-moto-club",
-          "name": "Moto Club",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qlshu%2Fteams%2F-OhGM6CPoQ9Zauo61s6X.png?alt=media&token=1&m=1766596846163"
         },
         {
           "teamExternalId": "-OjE6Sqo_Y2XoNDU9eZh",
@@ -165812,13 +163285,6 @@
           "name": "Atlético-GO",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-3q79b%2Fteams%2F-OhAxGxRs6Q32mD391sC.png?alt=media&token=1&m=1766506677148"
-        },
-        {
-          "teamExternalId": "-OjE9ZcDmPjphXVzoxQq",
-          "clubId": "rs-sao-jose",
-          "name": "São José",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-qh0cr%2Fteams%2F-Oh5oDjP-bWdpZsqJthy.png?alt=media&token=1&m=1766420824766"
         },
         {
           "teamExternalId": "-OjE9oNUjQwb35XhTi1F",
@@ -167240,13 +164706,6 @@
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dtdpa%2Fvnna%2Fteams%2F-OyG2e795CGpF8OUUDKa.png?alt=media&token=1&m=1784846804452"
         },
         {
-          "teamExternalId": "-OyG2fWCzcggT0t39_MZ",
-          "clubId": "intl-mato-grossense",
-          "name": "Mato-Grossense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dtdpa%2Fvnna%2Fteams%2F-OyG2fWCzcggT0t39_MZ.png?alt=media&token=1&m=1784847066556"
-        },
-        {
           "teamExternalId": "-OyG2gf1q-sJkFyWIOy5",
           "clubId": "intl-baiana",
           "name": "Baiana",
@@ -167259,13 +164718,6 @@
           "name": "Pernambucana",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dtdpa%2Fvnna%2Fteams%2F-OyG2i5nbPbMDJ6JGt9M.png?alt=media&token=1&m=1784851863620"
-        },
-        {
-          "teamExternalId": "-OyG2j4hzv2Al71fsExj",
-          "clubId": "intl-cearense",
-          "name": "Cearense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dtdpa%2Fvnna%2Fteams%2F-OyG2j4hzv2Al71fsExj.png?alt=media&token=1&m=1784852197767"
         },
         {
           "teamExternalId": "-OyG2k65baLEZjOCeSFo",
@@ -167296,13 +164748,6 @@
           "badgeUrl": null
         },
         {
-          "teamExternalId": "-OyG2noJb0b_j3Mv8Knw",
-          "clubId": "intl-maranhense",
-          "name": "Maranhense",
-          "group": null,
-          "badgeUrl": null
-        },
-        {
           "teamExternalId": "-OyG2ofO44gcchg4EH5I",
           "clubId": "intl-piauiense",
           "name": "Piauiense",
@@ -167310,44 +164755,9 @@
           "badgeUrl": null
         },
         {
-          "teamExternalId": "-OyG2pNWRJlS8w_FAdwY",
-          "clubId": "intl-paraense",
-          "name": "Paraense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dtdpa%2Fvnna%2Fteams%2F-OyG2pNWRJlS8w_FAdwY.png?alt=media&token=1&m=1784846404807"
-        },
-        {
           "teamExternalId": "-OyG2q_vkT-ddjhd-VNB",
           "clubId": "intl-amazonense",
           "name": "Amazonense",
-          "group": null,
-          "badgeUrl": null
-        },
-        {
-          "teamExternalId": "-OyG2rw7_vlAR8KA9fbr",
-          "clubId": "intl-acreana",
-          "name": "Acreana",
-          "group": null,
-          "badgeUrl": null
-        },
-        {
-          "teamExternalId": "-OyG2spIgQSAKlPai5U1",
-          "clubId": "intl-rondoniense",
-          "name": "Rondoniense",
-          "group": null,
-          "badgeUrl": null
-        },
-        {
-          "teamExternalId": "-OyG2te13Y-Zuvsx6g2-",
-          "clubId": "intl-roraimense",
-          "name": "Roraimense",
-          "group": null,
-          "badgeUrl": null
-        },
-        {
-          "teamExternalId": "-OyG2uRuKrJBuEy3Te3J",
-          "clubId": "intl-amapaense",
-          "name": "Amapaense",
           "group": null,
           "badgeUrl": null
         }
@@ -168615,13 +166025,6 @@
           "name": "Maranhense",
           "group": null,
           "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dtdpa%2Futc1b%2Fteams%2F-OyJkpVkQPrYPissVr9b.png?alt=media&token=1&m=1784911470345"
-        },
-        {
-          "teamExternalId": "-OyJkpVkQPrYPissVr9c",
-          "clubId": "intl-piauiense",
-          "name": "Piauiense",
-          "group": null,
-          "badgeUrl": "https://firebasestorage.googleapis.com/v0/b/copafacil-web.appspot.com/o/events%2F-dtdpa%2Futc1b%2Fteams%2F-OyJkpVkQPrYPissVr9c.png?alt=media&token=1&m=1784911584374"
         },
         {
           "teamExternalId": "-OyJkpVkQPrYPissVr9d",

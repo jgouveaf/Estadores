@@ -109,7 +109,14 @@ function buildRoundTies(
     }
   }
 
-  return [...tiesMap.values()];
+  return [...tiesMap.values()].sort((a, b) => {
+    const aOrder = Number(a.title.match(/#\s*(\d+)/)?.[1]);
+    const bOrder = Number(b.title.match(/#\s*(\d+)/)?.[1]);
+    if (Number.isFinite(aOrder) && Number.isFinite(bOrder)) return aOrder - bOrder;
+    if (Number.isFinite(aOrder)) return -1;
+    if (Number.isFinite(bOrder)) return 1;
+    return 0;
+  });
 }
 
 function TieCard({ tie, highlightFinal = false }: { tie: BracketTie; highlightFinal?: boolean }) {
@@ -119,18 +126,23 @@ function TieCard({ tie, highlightFinal = false }: { tie: BracketTie; highlightFi
         background: "var(--surface-muted)",
         borderColor: highlightFinal ? "var(--gold)" : "var(--border)",
       }}
-      className="w-44 sm:w-48 border rounded-md overflow-hidden text-[11px] shadow-sm"
+      className="w-full lg:w-44 border rounded-md overflow-hidden text-[11px] shadow-sm"
     >
       {tie.isBye ? (
-        <div className="px-2.5 py-2 flex items-center justify-between gap-1.5">
-          <span className="flex items-center gap-1.5 font-bold truncate">
-            <ClubBadge url={tie.homeBadge} name={tie.homeName} size={16} />
-            <span className="truncate">{tie.homeName}</span>
-          </span>
-          <span className="text-[9px] font-bold uppercase" style={{ color: "var(--text-muted)" }}>
-            BYE
-          </span>
-        </div>
+        <>
+          <div className="px-2.5 py-1.5 flex items-center justify-between gap-1.5 border-b" style={{ borderColor: "var(--border)" }}>
+            <span className="flex items-center gap-1.5 min-w-0 font-bold truncate">
+              <ClubBadge url={tie.homeBadge} name={tie.homeName} size={16} />
+              <span className="truncate">{tie.homeName}</span>
+            </span>
+            <span className="text-[9px] font-bold uppercase shrink-0" style={{ color: "var(--text-muted)" }}>
+              BYE
+            </span>
+          </div>
+          <div className="px-2.5 py-1.5 text-center text-[9px] font-semibold" style={{ color: "var(--text-muted)" }}>
+            Avança sem partida
+          </div>
+        </>
       ) : (
         <>
           <div
@@ -185,7 +197,9 @@ export function KnockoutBracket({
   season: UniverseSeason;
   matches: UniverseMatch[];
 }) {
-  const rounds = season.rounds.length > 0 ? season.rounds : [{ id: "__all__", name: "Mata-Mata", number: 1 }];
+  const rounds = (season.rounds.length > 0 ? season.rounds : [{ id: "__all__", name: "Mata-Mata", number: 1 }])
+    .slice()
+    .sort((a, b) => a.number - b.number);
 
   const parsedRounds = rounds
     .map((r) => {
@@ -245,6 +259,10 @@ export function KnockoutBracket({
   const thirdPlaceTie = isFinalRound
     ? lastRound.ties.find((t) => t !== finalTie && t.title.toLowerCase().includes("3"))
     : null;
+  const mobileRounds = parsedRounds.map((round, index) => {
+    if (index !== parsedRounds.length - 1 || !pendingRecopaTie) return round;
+    return { ...round, ties: [...round.ties, pendingRecopaTie] };
+  });
 
   // Split each pre-final round symmetrically into Left (first half) and Right (second half)
   const leftColumns = preFinalRounds.map((col) => {
@@ -261,7 +279,32 @@ export function KnockoutBracket({
     .filter((col) => col.ties.length > 0);
 
   return (
-    <div className="p-4 sm:p-6 overflow-x-auto">
+    <div className="p-4 sm:p-6">
+      <div className="lg:hidden space-y-4">
+        {mobileRounds.map((round) => (
+          <section key={round.id}>
+            <h3
+              className="text-[10px] font-extrabold uppercase tracking-wider py-1 px-2 rounded mb-2"
+              style={{ background: "var(--surface-muted)", color: "var(--gold)" }}
+            >
+              {round.name}
+            </h3>
+            <div className="space-y-2">
+              {round.ties.map((tie) => (
+                <div key={tie.key} className="space-y-1">
+                  {tie.title && (
+                    <div className="text-[9px] truncate" style={{ color: "var(--text-muted)" }}>
+                      {tie.title}
+                    </div>
+                  )}
+                  <TieCard tie={tie} highlightFinal={tie === finalTie} />
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <div className="hidden lg:block overflow-x-auto">
       <div className="flex items-stretch justify-center gap-3 min-w-max">
         {/* LEFT HALF: Outer rounds -> Center */}
         {leftColumns.map((col, idx) => (
@@ -347,6 +390,7 @@ export function KnockoutBracket({
             </div>
           </div>
         ))}
+      </div>
       </div>
     </div>
   );

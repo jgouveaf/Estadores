@@ -1635,7 +1635,7 @@ export function CompetitionClient({
                 Próxima fase: mata-mata
               </h2>
               <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                Gere a chave usando a classificação final. O sistema completa com os melhores da posição seguinte e usa BYEs quando necessário.
+                Gere a chave usando a classificação final. Só avançam as vagas definidas por grupo; lugares restantes na chave recebem BYE.
               </p>
             </div>
             <div className="flex flex-wrap items-end gap-3">

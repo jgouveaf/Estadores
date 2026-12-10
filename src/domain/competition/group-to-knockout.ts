@@ -1,6 +1,6 @@
 import { generateKnockoutOpeningRound } from "./scheduler";
 import { calculateStandings } from "./standings";
-import type { CompetitionRecord, Regulation, StandingRow } from "./types";
+import type { CompetitionRecord, Regulation } from "./types";
 
 export interface GroupParticipant {
   id: string;
@@ -21,14 +21,6 @@ export interface GroupQualifier {
   participantId: string;
   group: string;
   position: number;
-}
-
-interface RankedGroupRow extends StandingRow {
-  group: string;
-}
-
-function compareRatio(aValue: number, aPlayed: number, bValue: number, bPlayed: number) {
-  return bValue * Math.max(1, aPlayed) - aValue * Math.max(1, bPlayed);
 }
 
 export function selectGroupQualifiers(
@@ -80,27 +72,7 @@ export function selectGroupQualifiers(
     .slice(0, qualifiersPerGroup)
     .map((row) => ({ participantId: row.participantId, group: row.group, position: row.position })));
 
-  let bracketSize = 2;
-  while (bracketSize < fixed.length) bracketSize *= 2;
-  const remainingSlots = bracketSize - fixed.length;
-  if (remainingSlots === 0) return fixed;
-
-  // Só considera a posição imediatamente seguinte. Se ela não completar a
-  // chave, os melhores cabeças recebem BYE em vez de puxar clubes ainda piores.
-  const bestNextPlaced = standingsByGroup
-    .map((standings) => standings[qualifiersPerGroup])
-    .filter((row): row is RankedGroupRow => Boolean(row))
-    .sort((a, b) =>
-      compareRatio(a.points, a.played, b.points, b.played)
-      || compareRatio(a.wins, a.played, b.wins, b.played)
-      || compareRatio(a.goalDifference, a.played, b.goalDifference, b.played)
-      || compareRatio(a.goalsFor, a.played, b.goalsFor, b.played)
-      || a.group.localeCompare(b.group),
-    )
-    .slice(0, remainingSlots)
-    .map((row) => ({ participantId: row.participantId, group: row.group, position: row.position }));
-
-  return [...fixed, ...bestNextPlaced];
+  return fixed;
 }
 
 export function createSeededKnockoutOpening(

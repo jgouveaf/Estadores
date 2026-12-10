@@ -4,6 +4,7 @@ import { officialSources } from "../src/data/sources";
 import { calculateStandings } from "../src/domain/competition/standings";
 import type { CompetitionRecord, Regulation } from "../src/domain/competition/types";
 import {
+  filterKnockoutParticipants,
   isExcludedCompetitionEdition,
   normalizeMineiraoSeriesBAsLeague,
 } from "../src/lib/season-grouping";
@@ -401,6 +402,9 @@ async function main() {
           : hasGroups
             ? "groups"
             : "league";
+        const phaseParticipants = format === "knockout"
+          ? filterKnockoutParticipants(participants, activeTeamIdsInMatches)
+          : participants;
 
         const normalizedSeason = normalizeMineiraoSeriesBAsLeague({
           id: `${source.key}::${unit.unitId}::${phaseId}`,
@@ -418,7 +422,7 @@ async function main() {
             last: phase.last ?? 0,
             last2: phase.last2 ?? 0,
           },
-          participants,
+          participants: phaseParticipants,
           rounds: phaseRounds,
           matches: phaseMatches,
         });

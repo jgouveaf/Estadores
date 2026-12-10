@@ -23,6 +23,14 @@ export function isExcludedCompetitionEdition(
     || (competitionKey === "mineirao" && /\b2027\b/.test(label));
 }
 
+export function filterKnockoutParticipants<T extends { teamExternalId: string }>(
+  participants: readonly T[],
+  activeTeamIds: ReadonlySet<string>,
+): T[] {
+  if (activeTeamIds.size === 0) return [...participants];
+  return participants.filter((participant) => activeTeamIds.has(participant.teamExternalId));
+}
+
 export function normalizeMineiraoSeriesBAsLeague<T extends UniverseSeason>(season: T): T {
   if (
     season.competitionKey !== "mineirao"
