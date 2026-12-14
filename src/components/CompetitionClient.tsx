@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ClubBadge } from "@/components/ClubBadge";
 import { KnockoutBracket } from "@/components/KnockoutBracket";
 import { createSeededKnockoutOpening, selectGroupQualifiers } from "@/domain/competition/group-to-knockout";
@@ -83,16 +83,26 @@ function isTopDivisionSeason(phase: UniverseSeason): boolean {
 
 function buildInitialSlotRules(
   phase: UniverseSeason,
+  hasMultipleDivisions = false,
   isTopDivision = isTopDivisionSeason(phase),
 ): QualificationSlotRule[] {
   const rules: QualificationSlotRule[] = [];
   const total = phase.participants.length;
+  const extendedZones = phase.zones as typeof phase.zones & {
+    federationCup?: number;
+    copaBronze?: number;
+  };
   if (phase.zones.first > 0) {
+    const isGroups = phase.format === "groups";
     rules.push({
       id: "rule-direct",
       fromPos: 1,
       toPos: phase.zones.first,
-      destination: isTopDivision ? "Estadores (Direto)" : "Acesso",
+      destination: isGroups
+        ? "Classificado (Mata-Mata)"
+        : isTopDivision
+          ? "Estadores (Direto)"
+          : "Acesso",
       color: "var(--zone-direct)",
     });
   }
@@ -105,7 +115,29 @@ function buildInitialSlotRules(
       color: "var(--zone-playoff)",
     });
   }
-  if (phase.zones.last2 > 0 && total >= phase.zones.last2) {
+  let nextInternationalPosition = phase.zones.first + phase.zones.first2 + 1;
+  if (isTopDivision && (extendedZones.federationCup ?? 0) > 0) {
+    const slots = extendedZones.federationCup ?? 0;
+    rules.push({
+      id: "rule-prata",
+      fromPos: nextInternationalPosition,
+      toPos: nextInternationalPosition + slots - 1,
+      destination: "Copa de Prata",
+      color: "var(--gold)",
+    });
+    nextInternationalPosition += slots;
+  }
+  if (isTopDivision && (extendedZones.copaBronze ?? 0) > 0) {
+    const slots = extendedZones.copaBronze ?? 0;
+    rules.push({
+      id: "rule-bronze",
+      fromPos: nextInternationalPosition,
+      toPos: nextInternationalPosition + slots - 1,
+      destination: "Copa de Bronze",
+      color: "#cd7f32",
+    });
+  }
+  if (hasMultipleDivisions && phase.zones.last2 > 0 && total >= phase.zones.last2) {
     rules.push({
       id: "rule-rel",
       fromPos: total - phase.zones.last2 + 1,
@@ -114,7 +146,39 @@ function buildInitialSlotRules(
       color: "var(--zone-relegation)",
     });
   }
-  return rules;
+  // A club may qualify internationally and still be relegated. The table has
+  // one marker per row, so merge overlapping rules instead of silently hiding
+  // the later one.
+  const perPosition = Array.from({ length: total }, (_, index) => {
+    const position = index + 1;
+    const matches = rules.filter((rule) => position >= rule.fromPos && position <= rule.toPos);
+    return {
+      position,
+      destination: matches.map((rule) => rule.destination).join(" + "),
+      color: matches.length > 1 ? "var(--gold)" : (matches[0]?.color ?? "transparent"),
+    };
+  }).filter((entry) => entry.destination);
+  const merged: QualificationSlotRule[] = [];
+  for (const entry of perPosition) {
+    const previous = merged.at(-1);
+    if (
+      previous &&
+      previous.toPos === entry.position - 1 &&
+      previous.destination === entry.destination &&
+      previous.color === entry.color
+    ) {
+      previous.toPos = entry.position;
+    } else {
+      merged.push({
+        id: `rule-auto-${entry.position}`,
+        fromPos: entry.position,
+        toPos: entry.position,
+        destination: entry.destination,
+        color: entry.color,
+      });
+    }
+  }
+  return merged;
 }
 
 export function CompetitionClient({
@@ -137,7 +201,6 @@ export function CompetitionClient({
     () => groupSeasonsByCategoryAndYear(seasonsList),
     [seasonsList],
   );
-
   const initialParsed = useMemo(() => {
     const found = initialSeasons.find((s) => s.id === initialSeasonId) ?? initialSeasons[0];
     return found ? parseCategoryAndYear(found) : { category: categories[0] ?? "", year: "" };
@@ -171,8 +234,58 @@ export function CompetitionClient({
 
   // Configurable regulation slot rules per phase ID
   const [rulesByPhase, setRulesByPhase] = useState<Record<string, QualificationSlotRule[]>>(() =>
-    Object.fromEntries(initialSeasons.map((s) => [s.id, buildInitialSlotRules(s)])),
+    Object.fromEntries(initialSeasons.map((s) => [s.id, buildInitialSlotRules(s, categories.length > 1)])),
   );
+  const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
+
+  const competitionKey = initialSeasons[0]?.competitionKey ?? "";
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/state")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelled || !data) return;
+        const customForComp = (data.customSeasons ?? []).filter(
+          (s: UniverseSeason) => s.competitionKey === competitionKey,
+        );
+        if (customForComp.length > 0) {
+          setSeasonsList((prev) => {
+            const existingIds = new Set(prev.map((x) => x.id));
+            const additions = customForComp.filter((x: UniverseSeason) => !existingIds.has(x.id));
+            return additions.length > 0 ? [...additions, ...prev] : prev;
+          });
+        }
+        if (data.matchOverrides && Object.keys(data.matchOverrides).length > 0) {
+          setMatchesByPhase((prev) => ({ ...prev, ...data.matchOverrides }));
+        }
+        if (data.ruleOverrides && Object.keys(data.ruleOverrides).length > 0) {
+          setRulesByPhase((prev) => ({ ...prev, ...data.ruleOverrides }));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [competitionKey]);
+
+  async function persistState(patch: {
+    customSeasons?: UniverseSeason[];
+    matchOverrides?: Record<string, UniverseMatch[]>;
+    ruleOverrides?: Record<string, QualificationSlotRule[]>;
+  }) {
+    setSaveStatus("saving");
+    try {
+      const res = await fetch("/api/state", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(patch),
+      });
+      setSaveStatus(res.ok ? "saved" : "error");
+    } catch {
+      setSaveStatus("error");
+    }
+  }
 
   const [activeTab, setActiveTab] = useState<"table" | "rules" | "champions">("table");
   const [manageMode, setManageMode] = useState(false);
@@ -326,6 +439,7 @@ export function CompetitionClient({
       ...h.slice(0, 19),
     ]);
     setMatchesByPhase((m) => ({ ...m, [phaseId]: nextMatches }));
+    void persistState({ matchOverrides: { [phaseId]: nextMatches } });
   }
 
   function handleUndo() {
@@ -333,6 +447,7 @@ export function CompetitionClient({
     const [latest, ...rest] = history;
     setMatchesByPhase((m) => ({ ...m, [latest.phaseId]: latest.previousMatches }));
     setHistory(rest);
+    void persistState({ matchOverrides: { [latest.phaseId]: latest.previousMatches } });
   }
 
   function handleSimulateSubset(targetIds: Set<string>) {
@@ -1068,6 +1183,26 @@ export function CompetitionClient({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {saveStatus !== "idle" && (
+              <span
+                className="text-[11px] font-bold px-2.5 py-1 rounded"
+                style={{
+                  background: "var(--surface-muted)",
+                  color:
+                    saveStatus === "saved"
+                      ? "var(--accent)"
+                      : saveStatus === "error"
+                        ? "#ef4444"
+                        : "var(--gold)",
+                }}
+              >
+                {saveStatus === "saving"
+                  ? "Salvando..."
+                  : saveStatus === "saved"
+                    ? "Salvo ✓"
+                    : "Erro ao salvar"}
+              </span>
+            )}
             {missingCategoriesInSelectedYear.length > 0 && (
               <button
                 type="button"
