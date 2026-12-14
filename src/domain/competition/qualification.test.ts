@@ -9,7 +9,7 @@ import {
 } from "./qualification";
 
 const QUOTAS: FederationQuota[] = [
-  { federationCode: "SP", editionYear: 2025, directSlots: 3, preEstadoresSlots: 1, federationCupSlots: 1 },
+  { federationCode: "SP", editionYear: 2025, directSlots: 3, preEstadoresSlots: 1, federationCupSlots: 1, copaBronzeSlots: 1 },
   { federationCode: "RJ", editionYear: 2025, directSlots: 2, preEstadoresSlots: 1, federationCupSlots: 1 },
   { federationCode: "MG", editionYear: 2026, directSlots: 4, preEstadoresSlots: 0, federationCupSlots: 0 },
 ];
@@ -93,6 +93,14 @@ describe("international qualification", () => {
     const allIds = [...direct.clubs, ...playoff.clubs, ...federationCup.clubs].map((entry) => entry.clubId);
     expect(new Set(allIds).size).toBe(allIds.length);
     expect(federationCup.missingFederations).toEqual([]);
+
+    const bronze = selectInternationalEntries({
+      target: "copa-de-bronze",
+      editionYear: 2026,
+      quotas: QUOTAS,
+      standings: [...STANDINGS, club("SP", 2025, "6")],
+    });
+    expect(bronze.clubs.map((entry) => entry.clubId)).toEqual(["sp-6"]);
   });
 
   it("reuses the previous state standings when the exact year is missing", () => {

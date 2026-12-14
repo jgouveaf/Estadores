@@ -83,6 +83,7 @@ export async function loadQualificationContext(): Promise<QualificationContext> 
     direct_slots: number;
     pre_estadores_slots: number;
     federation_cup_slots: number;
+    copa_bronze_slots: number;
     federations: Array<{ code: string }> | null;
   }> = [];
 
@@ -94,7 +95,7 @@ export async function loadQualificationContext(): Promise<QualificationContext> 
         .select("external_match_id,status,home_score,away_score,home_penalties,away_penalties"),
       supabase
         .from("federation_qualification_quotas")
-        .select("edition_year,direct_slots,pre_estadores_slots,federation_cup_slots,federations!inner(code)"),
+        .select("edition_year,direct_slots,pre_estadores_slots,federation_cup_slots,copa_bronze_slots,federations!inner(code)"),
     ]);
 
     const managedSeasons = (phaseRows ?? [])
@@ -146,6 +147,7 @@ export async function loadQualificationContext(): Promise<QualificationContext> 
     directSlots: row.direct_slots,
     preEstadoresSlots: row.pre_estadores_slots,
     federationCupSlots: row.federation_cup_slots,
+    copaBronzeSlots: row.copa_bronze_slots,
   }));
 
   return { quotas, standings };
