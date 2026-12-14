@@ -40,10 +40,15 @@ function withManagedSeasons(
   managedSeasons: readonly UniverseSeason[],
   overrides: readonly ResultOverride[],
 ): UniverseSeason[] {
-  const existingIds = new Set(baseSeasons.map((season) => season.id));
+  // Persisted phases override the static snapshot by id or by label, so a
+  // correction saved in the app is the one used for qualification.
+  const managedIds = new Set(managedSeasons.map((season) => season.id));
+  const managedLabels = new Set(managedSeasons.map((season) => season.label));
   const merged = [
-    ...managedSeasons.filter((season) => !existingIds.has(season.id)),
-    ...baseSeasons,
+    ...managedSeasons,
+    ...baseSeasons.filter(
+      (season) => !managedIds.has(season.id) && !managedLabels.has(season.label),
+    ),
   ];
 
   if (overrides.length === 0)   return merged.map(normalizeUniverseCompetitionName);
@@ -129,7 +134,10 @@ export async function loadQualificationContext(): Promise<QualificationContext> 
 
     for (const [year, season] of seasonsByYear) {
       const ranked = computeDivisionStandings(season, season.matches);
-      for (const row of ranked) {
+      // Relegated clubs are ineligible for every international competition,
+      // even when a federation's nominal quota reaches the bottom positions.
+      const eligible = ranked.slice(0, Math.max(0, ranked.length - Math.max(0, season.zones.last2)));
+      for (const row of eligible) {
         standings.push({
           federationCode,
           year: Number(year),

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T00:59:31.901Z",
+  "generatedAt": "2026-12-14T19:30:15.459Z",
   "clubs": [
     {
       "id": "sp-palmeiras",
@@ -160955,7 +160955,7 @@
     {
       "id": "repescagem::repescagem::1766774854687",
       "competitionKey": "repescagem",
-      "competitionName": "Repescagem",
+      "competitionName": "Pré-Estadores",
       "scope": "international",
       "federationCode": null,
       "label": "Repescagem 2025",
@@ -162768,7 +162768,7 @@
     {
       "id": "repescagem::repescagem::1766778391154",
       "competitionKey": "repescagem",
-      "competitionName": "Repescagem",
+      "competitionName": "Pré-Estadores",
       "scope": "international",
       "federationCode": null,
       "label": "Mata-Mata",
@@ -163671,7 +163671,7 @@
     {
       "id": "repescagem::repescagem::1768705811199",
       "competitionKey": "repescagem",
-      "competitionName": "Repescagem",
+      "competitionName": "Pré-Estadores",
       "scope": "international",
       "federationCode": null,
       "label": "Repescagem 2026",
@@ -165484,7 +165484,7 @@
     {
       "id": "repescagem::repescagem::1768748313485",
       "competitionKey": "repescagem",
-      "competitionName": "Repescagem",
+      "competitionName": "Pré-Estadores",
       "scope": "international",
       "federationCode": null,
       "label": "Mata-Mata",

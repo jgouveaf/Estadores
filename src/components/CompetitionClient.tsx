@@ -88,16 +88,18 @@ function buildInitialSlotRules(
 ): QualificationSlotRule[] {
   const rules: QualificationSlotRule[] = [];
   const total = phase.participants.length;
+  const relegated = hasMultipleDivisions ? Math.max(0, phase.zones.last2) : 0;
+  const qualificationLimit = Math.max(0, total - relegated);
   const extendedZones = phase.zones as typeof phase.zones & {
     federationCup?: number;
     copaBronze?: number;
   };
-  if (phase.zones.first > 0) {
+  if (phase.zones.first > 0 && qualificationLimit > 0) {
     const isGroups = phase.format === "groups";
     rules.push({
       id: "rule-direct",
       fromPos: 1,
-      toPos: phase.zones.first,
+      toPos: Math.min(phase.zones.first, qualificationLimit),
       destination: isGroups
         ? "Classificado (Mata-Mata)"
         : isTopDivision
@@ -106,18 +108,21 @@ function buildInitialSlotRules(
       color: "var(--zone-direct)",
     });
   }
-  if (phase.zones.first2 > 0) {
+  if (phase.zones.first2 > 0 && phase.zones.first < qualificationLimit) {
     rules.push({
       id: "rule-playoff",
       fromPos: phase.zones.first + 1,
-      toPos: phase.zones.first + phase.zones.first2,
+      toPos: Math.min(phase.zones.first + phase.zones.first2, qualificationLimit),
       destination: isTopDivision ? "Pré-Estadores" : "Acesso",
       color: "var(--zone-playoff)",
     });
   }
   let nextInternationalPosition = phase.zones.first + phase.zones.first2 + 1;
-  if (isTopDivision && (extendedZones.federationCup ?? 0) > 0) {
-    const slots = extendedZones.federationCup ?? 0;
+  if (isTopDivision && (extendedZones.federationCup ?? 0) > 0 && nextInternationalPosition <= qualificationLimit) {
+    const slots = Math.min(
+      extendedZones.federationCup ?? 0,
+      qualificationLimit - nextInternationalPosition + 1,
+    );
     rules.push({
       id: "rule-prata",
       fromPos: nextInternationalPosition,
@@ -127,8 +132,11 @@ function buildInitialSlotRules(
     });
     nextInternationalPosition += slots;
   }
-  if (isTopDivision && (extendedZones.copaBronze ?? 0) > 0) {
-    const slots = extendedZones.copaBronze ?? 0;
+  if (isTopDivision && (extendedZones.copaBronze ?? 0) > 0 && nextInternationalPosition <= qualificationLimit) {
+    const slots = Math.min(
+      extendedZones.copaBronze ?? 0,
+      qualificationLimit - nextInternationalPosition + 1,
+    );
     rules.push({
       id: "rule-bronze",
       fromPos: nextInternationalPosition,
@@ -137,10 +145,10 @@ function buildInitialSlotRules(
       color: "#cd7f32",
     });
   }
-  if (hasMultipleDivisions && phase.zones.last2 > 0 && total >= phase.zones.last2) {
+  if (relegated > 0 && total >= relegated) {
     rules.push({
       id: "rule-rel",
-      fromPos: total - phase.zones.last2 + 1,
+      fromPos: total - relegated + 1,
       toPos: total,
       destination: "Rebaixamento",
       color: "var(--zone-relegation)",

@@ -108,16 +108,19 @@ export async function loadPersistedCompetitionState(
   );
   const updatedSource = baseSeasons.map((season) => applyResultOverrides(season, overrideById));
 
-  const existingIds = new Set(updatedSource.map((season) => season.id));
+  // A persisted phase always wins over the static dataset, even when it keeps
+  // the same id: the row was saved to override format, zones or results.
   const persistedPhases = (managedPhases ?? [])
     .map((row) => row.payload)
     .filter(isUniverseSeason)
     .filter(keepPhase)
-    .map((season) => applyResultOverrides(season, overrideById))
-    .filter((season) => !existingIds.has(season.id));
+    .map((season) => applyResultOverrides(season, overrideById));
+  const persistedIds = new Set(persistedPhases.map((season) => season.id));
   const persistedLabels = new Set(persistedPhases.map((season) => season.label));
   return [
     ...persistedPhases,
-    ...updatedSource.filter((season) => !persistedLabels.has(season.label)),
+    ...updatedSource.filter(
+      (season) => !persistedIds.has(season.id) && !persistedLabels.has(season.label),
+    ),
   ];
 }

@@ -3,7 +3,7 @@ import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import type { UniverseDataset } from "../src/lib/universe-data";
 
-const YEAR = 2027;
+const YEARS = [2025, 2026, 2027] as const;
 const apply = process.argv.includes("--apply");
 process.loadEnvFile?.(path.join(process.cwd(), ".env.local"));
 
@@ -36,8 +36,10 @@ async function main() {
   };
   add(proposal.direct.estadores, "direct");
   add(proposal.direct.preEstadores, "pre");
-  add(proposal.direct.copaPrataDirect, "prata");
   add(proposal.direct.copaBronze, "bronze");
+  // The regulation uses the same direct allocation in both first-tier cups.
+  // Keeping one canonical number prevents unexplained year-to-year changes.
+  for (const row of distribution.values()) row.prata = row.direct;
 
   const totals = [...distribution.values()].reduce(
     (sum, row) => ({
@@ -48,7 +50,7 @@ async function main() {
     }),
     { direct: 0, pre: 0, prata: 0, bronze: 0 },
   );
-  if (totals.direct !== 37 || totals.pre !== 32 || totals.prata !== 35 || totals.bronze !== 32) {
+  if (totals.direct !== 37 || totals.pre !== 32 || totals.prata !== 37 || totals.bronze !== 32) {
     throw new Error(`Totais inválidos: ${JSON.stringify(totals)}.`);
   }
 
@@ -58,26 +60,30 @@ async function main() {
   const supabase = createClient(url, key, { auth: { persistSession: false } });
   const { data: federations, error: federationError } = await supabase.from("federations").select("id,code");
   if (federationError) throw federationError;
-  const rows = (federations ?? []).filter((federation) => federation.code !== "INTL").map((federation) => {
-    const quota = distribution.get(federation.code) ?? { direct: 0, pre: 0, prata: 0, bronze: 0 };
-    return {
-      federation_id: federation.id,
-      edition_year: YEAR,
-      direct_slots: quota.direct,
-      pre_estadores_slots: quota.pre,
-      federation_cup_slots: quota.prata,
-      copa_bronze_slots: quota.bronze,
-      source_note: "Plano internacional 2027 validado: 37/32/35/32",
-      updated_at: new Date().toISOString(),
-    };
-  });
+  const rows = (federations ?? [])
+    .filter((federation) => federation.code !== "INTL")
+    .flatMap((federation) => {
+      const quota = distribution.get(federation.code) ?? { direct: 0, pre: 0, prata: 0, bronze: 0 };
+      return YEARS.map((year) => ({
+        federation_id: federation.id,
+        edition_year: year,
+        direct_slots: quota.direct,
+        pre_estadores_slots: quota.pre,
+        federation_cup_slots: quota.direct,
+        copa_bronze_slots: quota.bronze,
+        source_note: "Plano proporcional fixo: vagas diretas da Prata iguais às da Estadores",
+        updated_at: new Date().toISOString(),
+      }));
+    });
   for (const row of rows.sort((left, right) => {
     const leftCode = federations?.find((item) => item.id === left.federation_id)?.code ?? "";
     const rightCode = federations?.find((item) => item.id === right.federation_id)?.code ?? "";
     return leftCode.localeCompare(rightCode);
   })) {
     const code = federations?.find((item) => item.id === row.federation_id)?.code;
-    console.log(`${code}: ${row.direct_slots}/${row.pre_estadores_slots}/${row.federation_cup_slots}/${row.copa_bronze_slots}`);
+    if (row.edition_year === YEARS[0]) {
+      console.log(`${code}: ${row.direct_slots}/${row.pre_estadores_slots}/${row.federation_cup_slots}/${row.copa_bronze_slots}`);
+    }
   }
   console.log(`Totais: ${totals.direct}/${totals.pre}/${totals.prata}/${totals.bronze}.`);
   if (!apply) {
@@ -89,7 +95,7 @@ async function main() {
       .from("federation_qualification_quotas")
       .update(row)
       .eq("federation_id", row.federation_id)
-      .eq("edition_year", YEAR);
+      .eq("edition_year", row.edition_year);
     if (error) throw error;
   }
 }

@@ -101,9 +101,10 @@ async function main() {
     if (quota) {
       const international = quota.direct_slots + quota.pre_estadores_slots +
         quota.federation_cup_slots + quota.copa_bronze_slots;
-      if (international > top.participants.length) {
+      const eligible = Math.max(0, top.participants.length - top.zones.last2);
+      if (international > eligible) {
         errors += 1;
-        console.log(`COTAS EXCESSIVAS\t${edition}\t${international}/${top.participants.length}`);
+        console.log(`COTAS SOBRE REBAIXADOS\t${edition}\t${international}/${eligible} elegíveis`);
       }
     }
   }
