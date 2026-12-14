@@ -1316,7 +1316,7 @@ export function CompetitionClient({
         {/* Sub-navigation Tabs */}
         <div className="flex flex-wrap gap-2 pt-3 border-t" style={{ borderColor: "var(--border)" }}>
           {[
-            { id: "table", label: "Classificação, Jogos & Mata-Mata" },
+            { id: "table", label: allowKnockout ? "Classificação, Jogos & Mata-Mata" : "Classificação & Jogos" },
             { id: "rules", label: "Regulamento & Vagas" },
             { id: "champions", label: "Edições Arquivadas" },
           ].map((tab) => (
