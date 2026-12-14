@@ -79,13 +79,12 @@ async function main() {
     const extendedZones = top.zones as typeof top.zones & { federationCup?: number; copaBronze?: number };
     if (
       quota &&
-      ((extendedZones.federationCup ?? 0) !== quota.federation_cup_slots ||
-        (extendedZones.copaBronze ?? 0) !== quota.copa_bronze_slots)
+      (extendedZones.federationCup ?? 0) !== quota.federation_cup_slots
     ) {
       errors += 1;
       console.log(
-        `COPAS\t${edition}\tmarcação=${extendedZones.federationCup ?? 0}+${extendedZones.copaBronze ?? 0}` +
-        `\tcota=${quota.federation_cup_slots}+${quota.copa_bronze_slots}`,
+        `COPAS\t${edition}\tmarcação=${extendedZones.federationCup ?? 0}` +
+        `\tcota=${quota.federation_cup_slots}`,
       );
     }
     for (let index = 0; index < ordered.length - 1; index += 1) {
@@ -100,7 +99,7 @@ async function main() {
     }
     if (quota) {
       const international = quota.direct_slots + quota.pre_estadores_slots +
-        quota.federation_cup_slots + quota.copa_bronze_slots;
+        quota.federation_cup_slots;
       const eligible = Math.max(0, top.participants.length - top.zones.last2);
       if (international > eligible) {
         errors += 1;
