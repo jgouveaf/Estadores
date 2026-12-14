@@ -46,6 +46,16 @@ async function main() {
       return [`${code}:${quota.edition_year}`, quota];
     }),
   );
+  const quotaForDomesticSeason = (federationCode: string, domesticYear: number) => {
+    const targetInternationalYear = domesticYear + 1;
+    const exact = quotaByFederationYear.get(`${federationCode}:${targetInternationalYear}`);
+    if (exact) return exact;
+    return [...quotaByFederationYear.entries()]
+      .filter(([key]) => key.startsWith(`${federationCode}:`))
+      .map(([key, quota]) => ({ year: Number(key.split(":")[1]), quota }))
+      .filter((entry) => entry.year <= targetInternationalYear)
+      .sort((left, right) => right.year - left.year)[0]?.quota;
+  };
 
   let errors = 0;
   const editions = new Map<string, UniverseSeason[]>();
@@ -59,7 +69,7 @@ async function main() {
     const ordered = [...seasons].sort((left, right) => divisionLevel(left) - divisionLevel(right));
     const top = ordered[0];
     const year = yearOf(top)!;
-    const quota = quotaByFederationYear.get(`${top.federationCode}:${year}`);
+    const quota = quotaForDomesticSeason(top.federationCode!, year);
     if (quota && (top.zones.first !== quota.direct_slots || top.zones.first2 !== quota.pre_estadores_slots)) {
       errors += 1;
       console.log(

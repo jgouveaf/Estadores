@@ -52,6 +52,16 @@ async function main() {
       return [`${code}:${quota.edition_year}`, quota];
     }),
   );
+  const quotaForDomesticSeason = (federationCode: string, domesticYear: number) => {
+    const targetInternationalYear = domesticYear + 1;
+    const exact = quotaByFederationYear.get(`${federationCode}:${targetInternationalYear}`);
+    if (exact) return exact;
+    return [...quotaByFederationYear.entries()]
+      .filter(([key]) => key.startsWith(`${federationCode}:`))
+      .map(([key, quota]) => ({ year: Number(key.split(":")[1]), quota }))
+      .filter((entry) => entry.year <= targetInternationalYear)
+      .sort((left, right) => right.year - left.year)[0]?.quota;
+  };
   const updates = [];
   for (const row of effective) {
     const season = row.payload;
@@ -63,7 +73,9 @@ async function main() {
       !year ||
       !season.federationCode
     ) continue;
-    const quota = quotaByFederationYear.get(`${season.federationCode}:${year}`);
+    // A domestic season qualifies clubs for the following year's
+    // international editions (for example, Gauchão 2026 -> Estadores 2027).
+    const quota = quotaForDomesticSeason(season.federationCode, year);
     if (!quota) continue;
     const existingExtended = season.zones as typeof season.zones & {
       federationCup?: number;
