@@ -1,5 +1,4 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { computeDivisionStandings } from "../src/domain/competition/season-plan";
 import type { UniverseDataset, UniverseMatch, UniverseSeason } from "../src/lib/universe-data";
