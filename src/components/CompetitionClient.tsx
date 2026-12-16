@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ClubBadge } from "@/components/ClubBadge";
 import { KnockoutBracket } from "@/components/KnockoutBracket";
 import { createSeededKnockoutOpening, selectGroupQualifiers } from "@/domain/competition/group-to-knockout";
+import { advanceCompletedKnockout } from "@/domain/competition/knockout-progression";
 import { championForPhase } from "@/domain/competition/automatic-transition";
 import { calculateStandings } from "@/domain/competition/standings";
 import {
@@ -20,6 +21,7 @@ import {
 } from "@/domain/competition/season-plan";
 import {
   selectInternationalEntries,
+  internationalReadiness,
   targetForCompetitionKey,
   type InternationalTarget,
 } from "@/domain/competition/qualification";
@@ -128,7 +130,7 @@ function buildInitialSlotRules(
       fromPos: nextInternationalPosition,
       toPos: nextInternationalPosition + slots - 1,
       destination: "Copa de Prata",
-      color: "var(--gold)",
+      color: "var(--zone-silver)",
     });
     nextInternationalPosition += slots;
   }
@@ -319,7 +321,9 @@ export function CompetitionClient({
   } | null>(null);
   const [historicalYear, setHistoricalYear] = useState("");
   const [seasonStatus, setSeasonStatus] = useState<string | null>(null);
-  const [knockoutQualifiersPerGroup, setKnockoutQualifiersPerGroup] = useState(4);
+  const [knockoutQualifiersPerGroup, setKnockoutQualifiersPerGroup] = useState(
+    initialSeasons[0]?.competitionKey === "copa-de-bronze" ? 2 : 4,
+  );
   const [knockoutTwoLegged, setKnockoutTwoLegged] = useState(true);
   const [knockoutError, setKnockoutError] = useState<string | null>(null);
   const [knockoutPreview, setKnockoutPreview] = useState<{
@@ -332,6 +336,87 @@ export function CompetitionClient({
   const [newRuleTo, setNewRuleTo] = useState(4);
   const [newRuleDest, setNewRuleDest] = useState(DESTINATION_OPTIONS[0]);
   const [newRuleColor, setNewRuleColor] = useState("var(--zone-direct)");
+
+  useEffect(() => {
+    if (!primaryPhase || primaryPhase.scope !== "international" || !qualificationContext) return;
+    if (primaryPhase.format === "knockout") return;
+    const editionYear = Number.parseInt(selectedYear, 10);
+    if (!Number.isFinite(editionYear)) return;
+    const latestYear = Math.max(...seasonsList.map((season) => Number.parseInt(parseCategoryAndYear(season).year, 10)).filter(Number.isFinite));
+    if (editionYear !== latestYear) return;
+    const effectiveMatches = matchesByPhase[primaryPhase.id] ?? primaryPhase.matches;
+    if (effectiveMatches.some((match) => match.status === "played")) return;
+    const target = targetForCompetitionKey(primaryPhase.competitionKey);
+    if (!target) return;
+    const selection = selectInternationalEntries({
+      target,
+      editionYear,
+      quotas: qualificationContext.quotas,
+      standings: qualificationContext.standings.filter((standing) => standing.year <= editionYear - 1),
+    });
+    if (selection.clubs.length < 2) return;
+    const currentIds = primaryPhase.participants.map((participant) => participant.clubId).sort().join("|");
+    const selectedIds = selection.clubs.map((club) => club.clubId).sort().join("|");
+    if (currentIds === selectedIds) return;
+    const groupCount = new Set(primaryPhase.participants.map((participant) => participant.group).filter(Boolean)).size
+      || (target === "copa-de-bronze" ? 8 : 8);
+    const generated = materializeEdition(
+      {
+        competitionKey: primaryPhase.competitionKey,
+        competitionName,
+        scope: primaryPhase.scope,
+        federationCode,
+      },
+      {
+        year: selectedYear,
+        warnings: [],
+        divisions: [{
+          category: parseCategoryAndYear(primaryPhase).category,
+          participants: selection.clubs.map((club) => ({
+            teamExternalId: club.clubId,
+            clubId: club.clubId,
+            name: club.name,
+            badgeUrl: club.badgeUrl,
+            group: null,
+          })),
+          promotedNames: [],
+          relegatedNames: [],
+          format: primaryPhase.format,
+          legs: "double",
+          groupCount,
+          zones: primaryPhase.zones,
+          createKnockout: false,
+          knockout: null,
+          promotionCount: 0,
+          relegationCount: 0,
+          warnings: [],
+        }],
+      },
+      { simulate: false, strengths: new Map() },
+    )[0];
+    if (!generated) return;
+    const synced = { ...generated, id: primaryPhase.id, label: primaryPhase.label };
+    let cancelled = false;
+    const sync = async () => {
+      const supabase = createBrowserSupabaseClient();
+      if (!supabase) return;
+      const { error } = await supabase.from("managed_phases").upsert({
+        external_phase_id: synced.id,
+        competition_key: synced.competitionKey,
+        edition_year: editionYear,
+        payload: synced,
+        created_by: null,
+        updated_at: new Date().toISOString(),
+      }, { onConflict: "external_phase_id" });
+      if (cancelled || error) return;
+      setSeasonsList((previous) => previous.map((season) => season.id === synced.id ? synced : season));
+      setMatchesByPhase((previous) => ({ ...previous, [synced.id]: synced.matches }));
+      setRulesByPhase((previous) => ({ ...previous, [synced.id]: buildInitialSlotRules(synced) }));
+      setPersistenceStatus("Classificados provisórios sincronizados automaticamente.");
+    };
+    void sync();
+    return () => { cancelled = true; };
+  }, [competitionName, federationCode, matchesByPhase, primaryPhase, qualificationContext, seasonsList, selectedYear]);
 
   if (!primaryPhase) {
     return (
@@ -459,6 +544,22 @@ export function CompetitionClient({
   }
 
   function handleSimulateSubset(targetIds: Set<string>) {
+    const target = targetForCompetitionKey(primaryPhase.competitionKey);
+    const editionYear = Number.parseInt(selectedYear, 10);
+    if (target && qualificationContext && Number.isFinite(editionYear)) {
+      const readiness = internationalReadiness({
+        target,
+        editionYear,
+        quotas: qualificationContext.quotas,
+        progress: qualificationContext.leagueProgress,
+      });
+      if (!readiness.ready) {
+        setPersistenceStatus(
+          `A edição só pode começar quando todas as ligas de ${readiness.sourceYear} terminarem. Pendentes: ${readiness.missingFederations.join(", ")}.`,
+        );
+        return;
+      }
+    }
     // Keep simulations already present in the open preview. Starting every
     // click from currentMatches discarded match A when match B was simulated
     // before the preview was confirmed.
@@ -969,6 +1070,22 @@ export function CompetitionClient({
     setKnockoutError(null);
     if (!allowKnockout) return;
     if (primaryPhase.format !== "groups") return;
+    const target = targetForCompetitionKey(primaryPhase.competitionKey);
+    const editionYear = Number.parseInt(selectedYear, 10);
+    if (target && qualificationContext && Number.isFinite(editionYear)) {
+      const readiness = internationalReadiness({
+        target,
+        editionYear,
+        quotas: qualificationContext.quotas,
+        progress: qualificationContext.leagueProgress,
+      });
+      if (!readiness.ready) {
+        setKnockoutError(
+          `Finalize todas as ligas de ${readiness.sourceYear} antes do mata-mata. Pendentes: ${readiness.missingFederations.join(", ")}.`,
+        );
+        return;
+      }
+    }
     if (knockoutPhases.length > 0) {
       setKnockoutError("Esta edição já possui uma fase mata-mata.");
       return;
@@ -1086,6 +1203,23 @@ export function CompetitionClient({
     if (error) {
       setPersistenceStatus(`Erro ao salvar: ${error.message}`);
       return;
+    }
+
+    if (phase.format === "knockout") {
+      const effectivePhase = { ...phase, matches };
+      const advanced = advanceCompletedKnockout(effectivePhase);
+      if (advanced) {
+        const phaseError = await persistManagedPhases([advanced]);
+        if (phaseError) {
+          setPersistenceStatus(`Resultados salvos; ${phaseError}`);
+          return;
+        }
+        setSeasonsList((previous) => previous.map((item) => item.id === phase.id ? advanced : item));
+        setMatchesByPhase((previous) => ({ ...previous, [phase.id]: advanced.matches }));
+        setRoundIdx(advanced.rounds.length - 1);
+        setPersistenceStatus("Resultados salvos; próxima fase do mata-mata criada.");
+        return;
+      }
     }
 
     const completeMatches = matches.map((match) =>
@@ -2081,6 +2215,7 @@ export function CompetitionClient({
               >
                 <option value="var(--zone-direct)">Azul (Direto/Acesso)</option>
                 <option value="var(--zone-playoff)">Ciano (Pré-Estadores)</option>
+                <option value="var(--zone-silver)">Prateado (Copa de Prata)</option>
                 <option value="var(--zone-relegation)">Vermelho (Rebaixamento)</option>
                 <option value="var(--gold)">Dourado (Título/Especial)</option>
               </select>

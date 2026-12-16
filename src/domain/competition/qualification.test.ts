@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   effectiveQuotas,
+  internationalReadiness,
   selectInternationalEntries,
   standingsForEdition,
   targetForCompetitionKey,
@@ -123,5 +124,27 @@ describe("international qualification", () => {
     });
     // MG only has a 2026 quota, so it is not part of the 2025 edition.
     expect(selection.missingFederations).toEqual([]);
+  });
+
+  it("only unlocks an international edition after every required source league finishes", () => {
+    const locked = internationalReadiness({
+      target: "copa-de-prata",
+      editionYear: 2026,
+      quotas: QUOTAS,
+      progress: [
+        { federationCode: "SP", year: 2025, played: 10, total: 10, complete: true },
+        { federationCode: "RJ", year: 2025, played: 9, total: 10, complete: false },
+      ],
+    });
+    expect(locked).toEqual({ ready: false, sourceYear: 2025, missingFederations: ["RJ"] });
+    expect(internationalReadiness({
+      target: "copa-de-prata",
+      editionYear: 2026,
+      quotas: QUOTAS,
+      progress: [
+        { federationCode: "SP", year: 2025, played: 10, total: 10, complete: true },
+        { federationCode: "RJ", year: 2025, played: 10, total: 10, complete: true },
+      ],
+    }).ready).toBe(true);
   });
 });

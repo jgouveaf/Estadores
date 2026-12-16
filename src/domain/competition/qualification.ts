@@ -16,6 +16,14 @@ export interface FederationStandingClub {
   badgeUrl: string | null;
 }
 
+export interface FederationLeagueProgress {
+  federationCode: string;
+  year: number;
+  played: number;
+  total: number;
+  complete: boolean;
+}
+
 export type InternationalTarget =
   | "estadores"
   | "pre-estadores"
@@ -38,6 +46,27 @@ const TARGET_SLOT_FIELD: Partial<Record<InternationalTarget, keyof FederationQuo
   "copa-de-prata": "federationCupSlots",
   "copa-de-bronze": "copaBronzeSlots",
 };
+
+export function internationalReadiness(options: {
+  target: InternationalTarget;
+  editionYear: number;
+  quotas: readonly FederationQuota[];
+  progress: readonly FederationLeagueProgress[];
+}): { ready: boolean; sourceYear: number; missingFederations: string[] } {
+  const sourceYear = options.editionYear - 1;
+  const slotField = TARGET_SLOT_FIELD[options.target];
+  if (!slotField) return { ready: true, sourceYear, missingFederations: [] };
+  const progressByFederation = new Map(
+    options.progress
+      .filter((entry) => entry.year === sourceYear)
+      .map((entry) => [entry.federationCode, entry]),
+  );
+  const missingFederations = effectiveQuotas(options.quotas, options.editionYear)
+    .filter((quota) => (Number(quota[slotField]) || 0) > 0)
+    .filter((quota) => !progressByFederation.get(quota.federationCode)?.complete)
+    .map((quota) => quota.federationCode);
+  return { ready: missingFederations.length === 0, sourceYear, missingFederations };
+}
 
 function startPositionForTarget(target: InternationalTarget, quota: FederationQuota): number {
   if (target === "estadores") return 0;

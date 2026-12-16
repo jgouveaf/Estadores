@@ -1,6 +1,10 @@
 import { officialSources } from "@/data/sources";
 import { computeDivisionStandings } from "@/domain/competition/season-plan";
-import type { FederationQuota, FederationStandingClub } from "@/domain/competition/qualification";
+import type {
+  FederationLeagueProgress,
+  FederationQuota,
+  FederationStandingClub,
+} from "@/domain/competition/qualification";
 import { parseCategoryAndYear } from "@/lib/season-grouping";
 import { isUniverseSeason } from "@/lib/supabase/competition-state";
 import { createClient } from "@/lib/supabase/server";
@@ -13,6 +17,7 @@ import {
 export interface QualificationContext {
   quotas: FederationQuota[];
   standings: FederationStandingClub[];
+  leagueProgress: FederationLeagueProgress[];
 }
 
 interface ResultOverride {
@@ -115,6 +120,7 @@ export async function loadQualificationContext(): Promise<QualificationContext> 
   );
 
   const standings: FederationStandingClub[] = [];
+  const leagueProgress: FederationLeagueProgress[] = [];
   for (const source of leagueSources) {
     const federationCode = source.federationCode;
     if (!federationCode) continue;
@@ -133,6 +139,15 @@ export async function loadQualificationContext(): Promise<QualificationContext> 
     }
 
     for (const [year, season] of seasonsByYear) {
+      const relevantMatches = season.matches.filter((match) => match.status !== "bye");
+      const played = relevantMatches.filter((match) => match.status === "played").length;
+      leagueProgress.push({
+        federationCode,
+        year: Number(year),
+        played,
+        total: relevantMatches.length,
+        complete: relevantMatches.length > 0 && played === relevantMatches.length,
+      });
       const ranked = computeDivisionStandings(season, season.matches);
       // Relegated clubs are ineligible for every international competition,
       // even when a federation's nominal quota reaches the bottom positions.
@@ -158,5 +173,5 @@ export async function loadQualificationContext(): Promise<QualificationContext> 
     copaBronzeSlots: row.copa_bronze_slots,
   }));
 
-  return { quotas, standings };
+  return { quotas, standings, leagueProgress };
 }
