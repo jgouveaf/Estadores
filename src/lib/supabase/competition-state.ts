@@ -117,10 +117,23 @@ export async function loadPersistedCompetitionState(
     .map((season) => applyResultOverrides(season, overrideById));
   const persistedIds = new Set(persistedPhases.map((season) => season.id));
   const persistedLabels = new Set(persistedPhases.map((season) => season.label));
-  return [
+  const merged = [
     ...persistedPhases,
     ...updatedSource.filter(
       (season) => !persistedIds.has(season.id) && !persistedLabels.has(season.label),
     ),
   ];
+  // An imported or previously generated bracket must stay hidden until every
+  // group match from the same edition has actually finished.
+  const incompleteGroupYears = new Set(
+    merged
+      .filter((season) => season.format === "groups" && season.matches.some((match) => match.status === "scheduled"))
+      .map((season) => season.label.match(/\b(20\d{2})\b/)?.[1])
+      .filter((year): year is string => Boolean(year)),
+  );
+  return merged.filter((season) => {
+    if (season.format !== "knockout") return true;
+    const year = season.label.match(/\b(20\d{2})\b/)?.[1];
+    return !year || !incompleteGroupYears.has(year);
+  });
 }

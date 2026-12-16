@@ -322,9 +322,11 @@ export function CompetitionClient({
   const [historicalYear, setHistoricalYear] = useState("");
   const [seasonStatus, setSeasonStatus] = useState<string | null>(null);
   const [knockoutQualifiersPerGroup, setKnockoutQualifiersPerGroup] = useState(
-    initialSeasons[0]?.competitionKey === "copa-de-bronze" ? 2 : 4,
+    ["copa-da-federacao", "copa-de-bronze"].includes(initialSeasons[0]?.competitionKey ?? "") ? 2 : 4,
   );
-  const [knockoutTwoLegged, setKnockoutTwoLegged] = useState(true);
+  const [knockoutTwoLegged, setKnockoutTwoLegged] = useState(
+    initialSeasons[0]?.competitionKey !== "copa-da-federacao",
+  );
   const [knockoutError, setKnockoutError] = useState<string | null>(null);
   const [knockoutPreview, setKnockoutPreview] = useState<{
     season: UniverseSeason;
@@ -380,7 +382,9 @@ export function CompetitionClient({
     const currentIds = (existingPhase?.participants ?? []).map((participant) => participant.clubId).sort().join("|");
     const selectedIds = selectedClubs.map((club) => club.clubId).sort().join("|");
     if (existingPhase && currentIds === selectedIds) return;
-    const configuredGroupCount = new Set(template.participants.map((participant) => participant.group).filter(Boolean)).size || 8;
+    const configuredGroupCount = target === "copa-de-prata" || target === "federation-cup"
+      ? 12
+      : new Set(template.participants.map((participant) => participant.group).filter(Boolean)).size || 8;
     const groupCount = Math.max(1, Math.min(configuredGroupCount, selectedClubs.length));
     const generated = selectedClubs.length < 2 ? {
       ...template,
@@ -420,7 +424,7 @@ export function CompetitionClient({
           promotedNames: [],
           relegatedNames: [],
           format: template.format === "knockout" ? "groups" : template.format,
-          legs: "double",
+          legs: target === "copa-de-prata" || target === "federation-cup" ? "single" : "double",
           groupCount,
           zones: template.zones,
           createKnockout: false,
@@ -493,8 +497,9 @@ export function CompetitionClient({
   const displayMatchesSource =
     pendingPreview && pendingPreview.phaseId === primaryPhase.id ? pendingPreview.matches : currentMatches;
 
-  const visibleMatches = displayMatchesSource.filter((m) =>
-    currentRound.id === "__all__" ? true : m.roundId === currentRound.id,
+  const visibleMatches = displayMatchesSource.filter((match) =>
+    (currentRound.id === "__all__" || match.roundId === currentRound.id)
+    && (!effectiveGroup || match.group === effectiveGroup),
   );
 
   function computeStandingsForPhase(phase: UniverseSeason, group?: string | null) {

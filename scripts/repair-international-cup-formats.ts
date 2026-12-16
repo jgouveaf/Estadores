@@ -38,13 +38,13 @@ async function main() {
       promotedNames: [],
       relegatedNames: [],
       format: "groups",
-      legs: "double",
-      groupCount: 8,
-      zones: { first: prata ? 4 : 2, first2: 0, last: 0, last2: 0 },
+      legs: prata ? "single" : "double",
+      groupCount: prata ? 12 : 8,
+      zones: { first: 2, first2: prata ? 1 : 0, last: 0, last2: 0 },
       createKnockout: true,
       knockout: {
-        twoLegged: true,
-        qualifiersPerGroup: prata ? 4 : 2,
+        twoLegged: !prata,
+        qualifiersPerGroup: 2,
         leagueQualifiers: prata ? 32 : 16,
       },
       promotionCount: 0,
@@ -63,7 +63,7 @@ async function main() {
     ).find((season) => season.format === "groups");
     if (!generated) throw new Error(`Falha ao gerar ${current.label}.`);
     const payload = { ...generated, id: current.id, label: current.label };
-    console.log(`${current.label}: 8 grupos, ${prata ? 4 : 2} classificados/grupo, ${payload.matches.length} jogos.`);
+    console.log(`${current.label}: ${prata ? 12 : 8} grupos, 2 classificados/grupo, ${payload.matches.length} jogos.`);
     updates.push({ ...row, payload, updated_at: new Date().toISOString(), created_by: null });
   }
   console.log(`${updates.length} copa(s) a corrigir.${apply ? " Aplicando..." : " Dry-run."}`);
