@@ -76,4 +76,27 @@ describe("Série A em turno e returno", () => {
     expect(mirrorLeagueSeason(doubled).matches).toHaveLength(doubled.matches.length);
   });
 
+  it("remove uma duplicação acidental de quatro turnos", () => {
+    const doubled = mirrorLeagueSeason(season);
+    const quadrupled = {
+      ...doubled,
+      rounds: [
+        ...doubled.rounds,
+        ...doubled.rounds.map((round) => ({ ...round, id: `${round.id}-again`, number: round.number + 6 })),
+      ],
+      matches: [
+        ...doubled.matches,
+        ...doubled.matches.map((match) => ({
+          ...match,
+          id: `${match.id}-again`,
+          roundId: match.roundId ? `${match.roundId}-again` : null,
+        })),
+      ],
+    };
+    const repaired = mirrorLeagueSeason(quadrupled);
+    expect(repaired.matches).toHaveLength(doubled.matches.length);
+    expect(computeDivisionStandings(repaired, repaired.matches).map((row) => row.clubId))
+      .toEqual(computeDivisionStandings(quadrupled, quadrupled.matches).map((row) => row.clubId));
+  });
+
 });

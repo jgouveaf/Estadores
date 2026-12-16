@@ -33,6 +33,7 @@ async function main() {
     supabase.storage.from("public-media").download("state/overrides.json"),
   ]);
   if (managedError) throw managedError;
+  const hasPersistedState = Boolean(stateDownload.data);
   const state = stateDownload.data
     ? JSON.parse(await stateDownload.data.text()) as {
         customSeasons?: UniverseSeason[];
@@ -63,14 +64,20 @@ async function main() {
   for (const original of serieASeasons) {
     const season = withMatches(original, matchOverrides[original.id]);
     if (isCompleteDoubleRoundRobin(season)) continue;
+    const expectedNonBye = season.participants.length * (season.participants.length - 1);
+    const originalNonBye = season.matches.filter((match) => match.status !== "bye").length;
+    const wasRepeated = originalNonBye > expectedNonBye;
     const before = computeDivisionStandings(season, season.matches);
     const doubled = mirrorLeagueSeason(season);
     const after = computeDivisionStandings(doubled, doubled.matches);
     const sameOrder = before.every((row, index) => row.clubId === after[index]?.clubId);
-    const exactDouble = before.every((row, index) =>
-      after[index]?.points === row.points * 2
-      && after[index]?.played === row.played * 2
-      && after[index]?.goalDifference === row.goalDifference * 2,
+    const exactDouble = before.every((row, index) => wasRepeated
+      ? row.points === after[index]?.points * 2
+        && row.played === after[index]?.played * 2
+        && row.goalDifference === after[index]?.goalDifference * 2
+      : after[index]?.points === row.points * 2
+        && after[index]?.played === row.played * 2
+        && after[index]?.goalDifference === row.goalDifference * 2,
     );
     if (!sameOrder || !exactDouble) throw new Error(`Classificação mudou em ${season.competitionKey} ${season.label}.`);
     const year = Number.parseInt(season.label.match(/(?:19|20)\d{2}/)?.[0] ?? "", 10);
@@ -104,10 +111,12 @@ async function main() {
     matchOverrides,
     ruleOverrides: state.ruleOverrides ?? {},
   };
-  const { error: storageError } = await supabase.storage
-    .from("public-media")
-    .upload("state/overrides.json", JSON.stringify(nextState), { contentType: "application/json", upsert: true });
-  if (storageError) throw storageError;
+  if (hasPersistedState) {
+    const { error: storageError } = await supabase.storage
+      .from("public-media")
+      .upload("state/overrides.json", JSON.stringify(nextState), { upsert: true });
+    if (storageError) throw storageError;
+  }
 }
 
 main().catch((error) => {

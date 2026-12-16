@@ -8,7 +8,7 @@ export function isCompleteDoubleRoundRobin(season: UniverseSeason): boolean {
   if (season.format !== "league") return false;
   const matches = season.matches.filter((match) => match.status !== "bye");
   const expected = season.participants.length * (season.participants.length - 1);
-  if (matches.length < expected) return false;
+  if (matches.length !== expected) return false;
   const pairings = new Map<string, UniverseMatch[]>();
   for (const match of matches) {
     const key = playedPairKey(match);
@@ -23,11 +23,32 @@ export function isCompleteDoubleRoundRobin(season: UniverseSeason): boolean {
   );
 }
 
+function trimRepeatedDoubleRoundRobin(season: UniverseSeason): UniverseSeason {
+  const expected = season.participants.length * (season.participants.length - 1);
+  const nonByeCount = season.matches.filter((match) => match.status !== "bye").length;
+  if (nonByeCount <= expected) return season;
+  let seen = 0;
+  let end = 0;
+  for (; end < season.matches.length && seen < expected; end += 1) {
+    if (season.matches[end].status !== "bye") seen += 1;
+  }
+  const matches = season.matches.slice(0, end);
+  const roundIds = new Set(matches.map((match) => match.roundId).filter(Boolean));
+  const candidate = {
+    ...season,
+    twoLegged: true,
+    rounds: season.rounds.filter((round) => roundIds.has(round.id)),
+    matches,
+  };
+  return isCompleteDoubleRoundRobin(candidate) ? candidate : season;
+}
+
 /**
  * Adds a mirrored return leg. Played scores are swapped with the home/away
  * teams, so every club repeats exactly its first-leg sporting record.
  */
 export function mirrorLeagueSeason(season: UniverseSeason): UniverseSeason {
+  season = trimRepeatedDoubleRoundRobin(season);
   if (season.format !== "league" || isCompleteDoubleRoundRobin(season)) {
     return { ...season, twoLegged: season.format === "league" ? true : season.twoLegged };
   }
