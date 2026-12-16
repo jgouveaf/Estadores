@@ -380,8 +380,25 @@ export function CompetitionClient({
     const currentIds = (existingPhase?.participants ?? []).map((participant) => participant.clubId).sort().join("|");
     const selectedIds = selectedClubs.map((club) => club.clubId).sort().join("|");
     if (existingPhase && currentIds === selectedIds) return;
-    const groupCount = new Set(template.participants.map((participant) => participant.group).filter(Boolean)).size || 8;
-    const generated = materializeEdition(
+    const configuredGroupCount = new Set(template.participants.map((participant) => participant.group).filter(Boolean)).size || 8;
+    const groupCount = Math.max(1, Math.min(configuredGroupCount, selectedClubs.length));
+    const generated = selectedClubs.length < 2 ? {
+      ...template,
+      id: `auto-${template.competitionKey}-Edição-Principal-${editionYearLabel}`,
+      label: `${competitionName} ${editionYearLabel} — GRUPOS`,
+      divisionName: "Edição Principal",
+      format: "groups" as const,
+      twoLegged: true,
+      participants: selectedClubs.map((club) => ({
+        teamExternalId: club.clubId,
+        clubId: club.clubId,
+        name: club.name,
+        badgeUrl: club.badgeUrl,
+        group: null,
+      })),
+      rounds: [],
+      matches: [],
+    } : materializeEdition(
       {
         competitionKey: template.competitionKey,
         competitionName,
@@ -1228,6 +1245,11 @@ export function CompetitionClient({
     if (error) {
       setPersistenceStatus(`Erro ao salvar: ${error.message}`);
       return;
+    }
+
+    const syncResponse = await fetch("/api/international/sync", { method: "POST" });
+    if (!syncResponse.ok) {
+      setPersistenceStatus("Resultados salvos; a sincronização internacional será repetida ao recarregar.");
     }
 
     if (phase.format === "knockout") {
