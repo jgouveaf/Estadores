@@ -23,7 +23,7 @@ async function main() {
 
   for (const row of rows ?? []) {
     const season = row.payload as UniverseSeason;
-    if (season.format !== "league" || !/^Série\s+A\b/i.test(season.label)) continue;
+    if (season.format !== "league" || !/^Série\s+[ABC]\b/i.test(season.label)) continue;
     const before = computeDivisionStandings(season, season.matches);
     if (before.length < 4 || before.some((item) => item.played === 0)) continue;
     const totalDraws = before.reduce((sum, item) => sum + item.draws, 0);

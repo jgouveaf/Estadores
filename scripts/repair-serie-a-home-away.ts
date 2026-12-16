@@ -8,8 +8,8 @@ import type { UniverseDataset, UniverseMatch, UniverseSeason } from "../src/lib/
 const apply = process.argv.includes("--apply");
 process.loadEnvFile?.(path.join(process.cwd(), ".env.local"));
 
-function isSerieA(season: UniverseSeason): boolean {
-  return season.scope === "domestic" && season.format === "league" && /^Série\s+A\b/i.test(season.label.trim());
+function isNationalSeries(season: UniverseSeason): boolean {
+  return season.scope === "domestic" && season.format === "league" && /^Série\s+[ABC]\b/i.test(season.label.trim());
 }
 
 function withMatches(season: UniverseSeason, matches: UniverseMatch[] | undefined): UniverseSeason {
@@ -59,19 +59,20 @@ async function main() {
   }> = [];
   const matchOverrides = { ...(state.matchOverrides ?? {}) };
   const updatedSeasonById = new Map<string, UniverseSeason>();
-  const serieASeasons = effective.filter(isSerieA);
+  const nationalSeries = effective.filter(isNationalSeries);
 
-  for (const original of serieASeasons) {
+  for (const original of nationalSeries) {
     const season = withMatches(original, matchOverrides[original.id]);
     if (isCompleteDoubleRoundRobin(season)) continue;
     const expectedNonBye = season.participants.length * (season.participants.length - 1);
     const originalNonBye = season.matches.filter((match) => match.status !== "bye").length;
     const wasRepeated = originalNonBye > expectedNonBye;
+    const wasSingle = originalNonBye <= expectedNonBye / 2;
     const before = computeDivisionStandings(season, season.matches);
     const doubled = mirrorLeagueSeason(season);
     const after = computeDivisionStandings(doubled, doubled.matches);
     const sameOrder = before.every((row, index) => row.clubId === after[index]?.clubId);
-    const exactDouble = before.every((row, index) => wasRepeated
+    const exactDouble = !wasRepeated && !wasSingle ? true : before.every((row, index) => wasRepeated
       ? row.points === after[index]?.points * 2
         && row.played === after[index]?.played * 2
         && row.goalDifference === after[index]?.goalDifference * 2
@@ -96,7 +97,7 @@ async function main() {
   }
 
   console.log(
-    `${serieASeasons.length} Série(s) A auditadas; ${serieASeasons.length - updates.length} já em ida e volta; `
+    `${nationalSeries.length} Séries A/B/C auditadas; ${nationalSeries.length - updates.length} já em ida e volta; `
     + `${updates.length} para converter.${apply ? " Aplicando..." : " Dry-run."}`,
   );
   if (!apply || updates.length === 0) return;

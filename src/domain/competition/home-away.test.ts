@@ -99,4 +99,13 @@ describe("Série A em turno e returno", () => {
       .toEqual(computeDivisionStandings(quadrupled, quadrupled.matches).map((row) => row.clubId));
   });
 
+  it("completa confrontos ausentes sem alterar a ordem", () => {
+    const doubled = mirrorLeagueSeason(season);
+    const incomplete = { ...doubled, matches: doubled.matches.filter((match) => !match.id.startsWith("m1")) };
+    const before = computeDivisionStandings(incomplete, incomplete.matches).map((row) => row.clubId);
+    const repaired = mirrorLeagueSeason(incomplete);
+    expect(isCompleteDoubleRoundRobin(repaired)).toBe(true);
+    expect(computeDivisionStandings(repaired, repaired.matches).map((row) => row.clubId)).toEqual(before);
+  });
+
 });
