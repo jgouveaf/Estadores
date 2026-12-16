@@ -18,6 +18,12 @@ export interface QualificationContext {
   quotas: FederationQuota[];
   standings: FederationStandingClub[];
   leagueProgress: FederationLeagueProgress[];
+  preEstadoresRanking: Array<{
+    year: number;
+    clubId: string;
+    name: string;
+    badgeUrl: string | null;
+  }>;
 }
 
 interface ResultOverride {
@@ -173,5 +179,21 @@ export async function loadQualificationContext(): Promise<QualificationContext> 
     copaBronzeSlots: row.copa_bronze_slots,
   }));
 
-  return { quotas, standings, leagueProgress };
+  const preEstadoresRanking = seasons
+    .filter((season) => season.competitionKey === "repescagem" && season.format !== "knockout")
+    .flatMap((season) => {
+      const year = Number.parseInt(parseCategoryAndYear(season).year, 10);
+      if (!Number.isFinite(year) || !season.matches.some((match) => match.status === "played")) return [];
+      return computeDivisionStandings(season, season.matches).map((row) => ({
+        year,
+        clubId: row.clubId,
+        name: row.name,
+        badgeUrl: row.badgeUrl,
+      }));
+    })
+    .filter((entry, index, entries) =>
+      entries.findIndex((candidate) => candidate.year === entry.year && candidate.clubId === entry.clubId) === index,
+    );
+
+  return { quotas, standings, leagueProgress, preEstadoresRanking };
 }

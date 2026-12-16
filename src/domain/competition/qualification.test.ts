@@ -132,18 +132,18 @@ describe("international qualification", () => {
       editionYear: 2026,
       quotas: QUOTAS,
       progress: [
-        { federationCode: "SP", year: 2025, played: 10, total: 10, complete: true },
-        { federationCode: "RJ", year: 2025, played: 9, total: 10, complete: false },
+        { federationCode: "SP", year: 2026, played: 10, total: 10, complete: true },
+        { federationCode: "RJ", year: 2026, played: 9, total: 10, complete: false },
       ],
     });
-    expect(locked).toEqual({ ready: false, sourceYear: 2025, missingFederations: ["RJ"] });
+    expect(locked).toEqual({ ready: false, sourceYear: 2026, missingFederations: ["RJ"] });
     expect(internationalReadiness({
       target: "copa-de-prata",
       editionYear: 2026,
       quotas: QUOTAS,
       progress: [
-        { federationCode: "SP", year: 2025, played: 10, total: 10, complete: true },
-        { federationCode: "RJ", year: 2025, played: 10, total: 10, complete: true },
+        { federationCode: "SP", year: 2026, played: 10, total: 10, complete: true },
+        { federationCode: "RJ", year: 2026, played: 10, total: 10, complete: true },
       ],
     }).ready).toBe(true);
   });

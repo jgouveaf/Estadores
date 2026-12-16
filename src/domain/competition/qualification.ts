@@ -53,7 +53,7 @@ export function internationalReadiness(options: {
   quotas: readonly FederationQuota[];
   progress: readonly FederationLeagueProgress[];
 }): { ready: boolean; sourceYear: number; missingFederations: string[] } {
-  const sourceYear = options.editionYear - 1;
+  const sourceYear = options.editionYear;
   const slotField = TARGET_SLOT_FIELD[options.target];
   if (!slotField) return { ready: true, sourceYear, missingFederations: [] };
   const progressByFederation = new Map(

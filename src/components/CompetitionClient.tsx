@@ -339,40 +339,61 @@ export function CompetitionClient({
 
   useEffect(() => {
     if (!primaryPhase || primaryPhase.scope !== "international" || !qualificationContext) return;
-    if (primaryPhase.format === "knockout") return;
-    const editionYear = Number.parseInt(selectedYear, 10);
-    if (!Number.isFinite(editionYear)) return;
-    const latestYear = Math.max(...seasonsList.map((season) => Number.parseInt(parseCategoryAndYear(season).year, 10)).filter(Number.isFinite));
-    if (editionYear !== latestYear) return;
-    const effectiveMatches = matchesByPhase[primaryPhase.id] ?? primaryPhase.matches;
-    if (effectiveMatches.some((match) => match.status === "played")) return;
     const target = targetForCompetitionKey(primaryPhase.competitionKey);
     if (!target) return;
+    const leagueYears = qualificationContext.leagueProgress.map((entry) => entry.year);
+    if (leagueYears.length === 0) return;
+    const editionYear = Math.max(...leagueYears);
+    const editionYearLabel = String(editionYear);
+    const existingPhase = seasonsList.find((season) =>
+      season.format !== "knockout" && parseCategoryAndYear(season).year === editionYearLabel,
+    );
+    const template = existingPhase ?? primaryPhase;
+    const effectiveMatches = existingPhase ? (matchesByPhase[existingPhase.id] ?? existingPhase.matches) : [];
+    if (effectiveMatches.some((match) => match.status === "played")) return;
+    const completedFederations = new Set(
+      qualificationContext.leagueProgress
+        .filter((entry) => entry.year === editionYear && entry.complete)
+        .map((entry) => entry.federationCode),
+    );
     const selection = selectInternationalEntries({
       target,
       editionYear,
       quotas: qualificationContext.quotas,
-      standings: qualificationContext.standings.filter((standing) => standing.year <= editionYear - 1),
+      standings: qualificationContext.standings.filter((standing) =>
+        standing.year === editionYear && completedFederations.has(standing.federationCode),
+      ),
     });
-    if (selection.clubs.length < 2) return;
-    const currentIds = primaryPhase.participants.map((participant) => participant.clubId).sort().join("|");
-    const selectedIds = selection.clubs.map((club) => club.clubId).sort().join("|");
-    if (currentIds === selectedIds) return;
-    const groupCount = new Set(primaryPhase.participants.map((participant) => participant.group).filter(Boolean)).size
-      || (target === "copa-de-bronze" ? 8 : 8);
+    const preRanking = qualificationContext.preEstadoresRanking.filter((entry) => entry.year === editionYear);
+    const preAdvancers = target === "estadores"
+      ? preRanking.slice(0, 19)
+      : target === "copa-de-prata" || target === "federation-cup"
+        ? preRanking.slice(19, 32)
+        : [];
+    const selectedClubs = [...selection.clubs];
+    const selectedClubIds = new Set(selectedClubs.map((club) => club.clubId));
+    for (const club of preAdvancers) {
+      if (selectedClubIds.has(club.clubId)) continue;
+      selectedClubIds.add(club.clubId);
+      selectedClubs.push({ ...club, federationCode: "PRE" });
+    }
+    const currentIds = (existingPhase?.participants ?? []).map((participant) => participant.clubId).sort().join("|");
+    const selectedIds = selectedClubs.map((club) => club.clubId).sort().join("|");
+    if (existingPhase && currentIds === selectedIds) return;
+    const groupCount = new Set(template.participants.map((participant) => participant.group).filter(Boolean)).size || 8;
     const generated = materializeEdition(
       {
-        competitionKey: primaryPhase.competitionKey,
+        competitionKey: template.competitionKey,
         competitionName,
-        scope: primaryPhase.scope,
+        scope: template.scope,
         federationCode,
       },
       {
-        year: selectedYear,
+        year: editionYearLabel,
         warnings: [],
         divisions: [{
-          category: parseCategoryAndYear(primaryPhase).category,
-          participants: selection.clubs.map((club) => ({
+          category: parseCategoryAndYear(template).category,
+          participants: selectedClubs.map((club) => ({
             teamExternalId: club.clubId,
             clubId: club.clubId,
             name: club.name,
@@ -381,10 +402,10 @@ export function CompetitionClient({
           })),
           promotedNames: [],
           relegatedNames: [],
-          format: primaryPhase.format,
+          format: template.format === "knockout" ? "groups" : template.format,
           legs: "double",
           groupCount,
-          zones: primaryPhase.zones,
+          zones: template.zones,
           createKnockout: false,
           knockout: null,
           promotionCount: 0,
@@ -395,7 +416,9 @@ export function CompetitionClient({
       { simulate: false, strengths: new Map() },
     )[0];
     if (!generated) return;
-    const synced = { ...generated, id: primaryPhase.id, label: primaryPhase.label };
+    const synced = existingPhase
+      ? { ...generated, id: existingPhase.id, label: existingPhase.label }
+      : generated;
     let cancelled = false;
     const sync = async () => {
       const supabase = createBrowserSupabaseClient();
@@ -409,14 +432,18 @@ export function CompetitionClient({
         updated_at: new Date().toISOString(),
       }, { onConflict: "external_phase_id" });
       if (cancelled || error) return;
-      setSeasonsList((previous) => previous.map((season) => season.id === synced.id ? synced : season));
+      setSeasonsList((previous) => existingPhase
+        ? previous.map((season) => season.id === synced.id ? synced : season)
+        : [synced, ...previous]);
       setMatchesByPhase((previous) => ({ ...previous, [synced.id]: synced.matches }));
       setRulesByPhase((previous) => ({ ...previous, [synced.id]: buildInitialSlotRules(synced) }));
+      setSelectedYear(editionYearLabel);
+      setActivePhaseIdx(0);
       setPersistenceStatus("Classificados provisórios sincronizados automaticamente.");
     };
     void sync();
     return () => { cancelled = true; };
-  }, [competitionName, federationCode, matchesByPhase, primaryPhase, qualificationContext, seasonsList, selectedYear]);
+  }, [competitionName, federationCode, matchesByPhase, primaryPhase, qualificationContext, seasonsList]);
 
   if (!primaryPhase) {
     return (
@@ -702,11 +729,9 @@ export function CompetitionClient({
       target,
       editionYear,
       quotas: qualificationContext.quotas,
-      // International editions are qualified by the state leagues from the
-      // previous season. Without this cutoff, recreating 2026 after the 2026
-      // state leagues exist would incorrectly use their final table.
+      // The international edition follows the state leagues of the same year.
       standings: qualificationContext.standings.filter(
-        (standing) => standing.year <= editionYear - 1,
+        (standing) => standing.year === editionYear,
       ),
     });
     if (selection.clubs.length < 2) return null;
@@ -1355,14 +1380,16 @@ export function CompetitionClient({
                 Completar séries de {selectedYear} ({missingCategoriesInSelectedYear.join(", ")})
               </button>
             )}
-            <button
-              type="button"
-              onClick={handlePrepareNextSeason}
-              style={{ borderColor: "var(--accent)", color: "var(--accent)" }}
-              className="border rounded-md px-3 py-2 text-xs font-extrabold cursor-pointer"
-            >
-              + Nova Temporada
-            </button>
+            {primaryPhase.scope !== "international" && (
+              <button
+                type="button"
+                onClick={handlePrepareNextSeason}
+                style={{ borderColor: "var(--accent)", color: "var(--accent)" }}
+                className="border rounded-md px-3 py-2 text-xs font-extrabold cursor-pointer"
+              >
+                + Nova Temporada
+              </button>
+            )}
             <div
               className="flex items-center gap-1 border rounded-md px-2 py-1"
               style={{ borderColor: "var(--gold)" }}
