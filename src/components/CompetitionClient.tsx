@@ -1140,6 +1140,9 @@ export function CompetitionClient({
     }
 
     try {
+      const isCopaPrata = primaryPhase.competitionKey === "copa-da-federacao";
+      const qualifiersPerGroup = isCopaPrata ? 2 : knockoutQualifiersPerGroup;
+      const twoLegged = isCopaPrata ? false : knockoutTwoLegged;
       const qualifiers = selectGroupQualifiers(
         primaryPhase.participants.map((participant) => ({
           id: participant.teamExternalId,
@@ -1154,11 +1157,11 @@ export function CompetitionClient({
           awayScore: match.awayScore,
           status: match.status,
         })),
-        knockoutQualifiersPerGroup,
+        qualifiersPerGroup,
         { ...BASE_REGULATION, legs: primaryPhase.twoLegged ? "double" : "single" },
       );
       const opening = createSeededKnockoutOpening(qualifiers, {
-        twoLegged: knockoutTwoLegged,
+        twoLegged,
         seed: Number.parseInt(selectedYear, 10) || seed,
       });
       const participantById = new Map(primaryPhase.participants.map((participant) => [participant.teamExternalId, participant]));
@@ -1191,7 +1194,7 @@ export function CompetitionClient({
           homePenalties: null,
           awayPenalties: null,
           status: match.status,
-          title: `Confronto ${match.tieIndex}${knockoutTwoLegged && match.status !== "bye" ? ` · Jogo ${match.leg}` : ""}`,
+          title: `Confronto ${match.tieIndex}${twoLegged && match.status !== "bye" ? ` · Jogo ${match.leg}` : ""}`,
         };
       });
       const season: UniverseSeason = {
@@ -1203,7 +1206,7 @@ export function CompetitionClient({
         label: knockoutLabel,
         divisionName: primaryPhase.divisionName,
         format: "knockout",
-        twoLegged: knockoutTwoLegged,
+        twoLegged,
         zones: { first: 0, first2: 0, last: 0, last2: 0 },
         participants: qualifiedParticipants,
         rounds: [{ id: roundId, name: roundName, number: 1 }],
@@ -1660,11 +1663,13 @@ export function CompetitionClient({
                 Próxima fase: mata-mata
               </h2>
               <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                Gere a chave usando a classificação final. O sistema completa com os melhores da posição seguinte e usa BYEs quando necessário.
+                {primaryPhase.competitionKey === "copa-da-federacao"
+                  ? "Após os 12 grupos terminarem: 1º e 2º de cada grupo + os 8 melhores terceiros, formando 32 clubes."
+                  : "Gere a chave usando a classificação final. O sistema completa com os melhores da posição seguinte e usa BYEs quando necessário."}
               </p>
             </div>
             <div className="flex flex-wrap items-end gap-3">
-              <label className="space-y-1 text-xs font-bold">
+              {primaryPhase.competitionKey !== "copa-da-federacao" && <label className="space-y-1 text-xs font-bold">
                 <span className="block" style={{ color: "var(--text-muted)" }}>Classificados por grupo</span>
                 <input
                   type="number"
@@ -1675,22 +1680,22 @@ export function CompetitionClient({
                   className="w-24 border rounded px-3 py-2"
                   style={{ background: "var(--surface-muted)", borderColor: "var(--border)" }}
                 />
-              </label>
-              <label className="flex items-center gap-2 px-3 py-2 border rounded text-xs font-bold" style={{ borderColor: "var(--border)" }}>
+              </label>}
+              {primaryPhase.competitionKey !== "copa-da-federacao" && <label className="flex items-center gap-2 px-3 py-2 border rounded text-xs font-bold" style={{ borderColor: "var(--border)" }}>
                 <input
                   type="checkbox"
                   checked={knockoutTwoLegged}
                   onChange={(event) => setKnockoutTwoLegged(event.target.checked)}
                 />
                 Ida e volta
-              </label>
+              </label>}
               <button
                 type="button"
                 onClick={handlePrepareKnockout}
                 className="px-4 py-2 rounded-md text-xs font-extrabold cursor-pointer"
                 style={{ background: "var(--gold)", color: "#111" }}
               >
-                Gerar prévia do mata-mata
+                Gerar mata-mata
               </button>
             </div>
           </div>
