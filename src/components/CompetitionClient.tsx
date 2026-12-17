@@ -345,6 +345,9 @@ export function CompetitionClient({
     if (!primaryPhase || primaryPhase.scope !== "international" || !qualificationContext) return;
     const target = targetForCompetitionKey(primaryPhase.competitionKey);
     if (!target) return;
+    // A Recopa depende dos 26 campeões e usa agenda parcial de seis rodadas;
+    // sua geração fica no sincronizador do servidor, não no gerador genérico.
+    if (target === "recopa") return;
     const leagueYears = qualificationContext.leagueProgress.map((entry) => entry.year);
     if (leagueYears.length === 0) return;
     const editionYear = Math.max(...leagueYears);
@@ -1133,7 +1136,8 @@ export function CompetitionClient({
   function handlePrepareKnockout() {
     setKnockoutError(null);
     if (!allowKnockout) return;
-    if (primaryPhase.format !== "groups") return;
+    const isRecopaLeague = primaryPhase.competitionKey === "recopa" && primaryPhase.format === "league";
+    if (primaryPhase.format !== "groups" && !isRecopaLeague) return;
     if (knockoutPhases.length > 0) {
       setKnockoutError("Esta edição já possui uma fase mata-mata.");
       return;
@@ -1142,8 +1146,18 @@ export function CompetitionClient({
     try {
       const isCopaPrata = primaryPhase.competitionKey === "copa-da-federacao";
       const qualifiersPerGroup = isCopaPrata ? 2 : knockoutQualifiersPerGroup;
-      const twoLegged = isCopaPrata ? false : knockoutTwoLegged;
-      const qualifiers = selectGroupQualifiers(
+      const twoLegged = isCopaPrata ? false : isRecopaLeague ? true : knockoutTwoLegged;
+      const pending = currentMatches.filter((match) => match.status === "scheduled").length;
+      if (isRecopaLeague && pending > 0) {
+        throw new Error(`A fase de liga ainda tem ${pending} partida(s) pendente(s).`);
+      }
+      const qualifiers = isRecopaLeague
+        ? computeStandingsForPhase(primaryPhase).slice(0, 16).map((row) => ({
+            participantId: row.participantId,
+            group: "Liga",
+            position: row.position,
+          }))
+        : selectGroupQualifiers(
         primaryPhase.participants.map((participant) => ({
           id: participant.teamExternalId,
           group: participant.group,
@@ -1286,7 +1300,12 @@ export function CompetitionClient({
       return;
     }
 
-    const syncResponse = await fetch("/api/international/sync", { method: "POST" });
+    const syncYear = Number.parseInt(selectedYear, 10);
+    const syncResponse = await fetch("/api/international/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Number.isFinite(syncYear) ? { year: syncYear } : {}),
+    });
     if (!syncResponse.ok) {
       setPersistenceStatus("Resultados salvos; a sincronização internacional será repetida ao recarregar.");
     }
@@ -1697,7 +1716,7 @@ export function CompetitionClient({
         </section>
       )}
 
-      {allowKnockout && primaryPhase.format === "groups" && knockoutPhases.length === 0 && (
+      {allowKnockout && (primaryPhase.format === "groups" || (primaryPhase.competitionKey === "recopa" && primaryPhase.format === "league")) && knockoutPhases.length === 0 && (
         <section className="sports-card p-5 space-y-4 border" style={{ borderColor: "var(--gold)" }}>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-1">
@@ -1705,13 +1724,15 @@ export function CompetitionClient({
                 Próxima fase: mata-mata
               </h2>
               <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                {primaryPhase.competitionKey === "copa-da-federacao"
+                {primaryPhase.competitionKey === "recopa"
+                  ? "Depois das 6 rodadas, os 16 primeiros da tabela única avançam ao mata-mata."
+                  : primaryPhase.competitionKey === "copa-da-federacao"
                   ? "Após os 12 grupos terminarem: 1º e 2º de cada grupo + os 8 melhores terceiros, formando 32 clubes."
                   : "Gere a chave usando a classificação final. O sistema completa com os melhores da posição seguinte e usa BYEs quando necessário."}
               </p>
             </div>
             <div className="flex flex-wrap items-end gap-3">
-              {primaryPhase.competitionKey !== "copa-da-federacao" && <label className="space-y-1 text-xs font-bold">
+              {!['copa-da-federacao', 'recopa'].includes(primaryPhase.competitionKey) && <label className="space-y-1 text-xs font-bold">
                 <span className="block" style={{ color: "var(--text-muted)" }}>Classificados por grupo</span>
                 <input
                   type="number"
@@ -1723,7 +1744,7 @@ export function CompetitionClient({
                   style={{ background: "var(--surface-muted)", borderColor: "var(--border)" }}
                 />
               </label>}
-              {primaryPhase.competitionKey !== "copa-da-federacao" && <label className="flex items-center gap-2 px-3 py-2 border rounded text-xs font-bold" style={{ borderColor: "var(--border)" }}>
+              {!['copa-da-federacao', 'recopa'].includes(primaryPhase.competitionKey) && <label className="flex items-center gap-2 px-3 py-2 border rounded text-xs font-bold" style={{ borderColor: "var(--border)" }}>
                 <input
                   type="checkbox"
                   checked={knockoutTwoLegged}

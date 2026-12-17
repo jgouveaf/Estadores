@@ -55,14 +55,14 @@ export function internationalReadiness(options: {
 }): { ready: boolean; sourceYear: number; missingFederations: string[] } {
   const sourceYear = options.editionYear;
   const slotField = TARGET_SLOT_FIELD[options.target];
-  if (!slotField) return { ready: true, sourceYear, missingFederations: [] };
+  if (!slotField && options.target !== "recopa") return { ready: true, sourceYear, missingFederations: [] };
   const progressByFederation = new Map(
     options.progress
       .filter((entry) => entry.year === sourceYear)
       .map((entry) => [entry.federationCode, entry]),
   );
   const missingFederations = effectiveQuotas(options.quotas, options.editionYear)
-    .filter((quota) => (Number(quota[slotField]) || 0) > 0)
+    .filter((quota) => options.target === "recopa" || (Number(quota[slotField!]) || 0) > 0)
     .filter((quota) => !progressByFederation.get(quota.federationCode)?.complete)
     .map((quota) => quota.federationCode);
   return { ready: missingFederations.length === 0, sourceYear, missingFederations };

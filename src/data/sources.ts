@@ -70,7 +70,7 @@ export const competitionRoadmap: readonly CompetitionRoadmapItem[] = [
   { priority: 4, key: "brazil-cup", name: "Brazil Cup", scope: "international_teams", equivalent: "Copa do Mundo", status: "existing" },
   { priority: 5, key: "copa-da-federacao", name: "Copa de Prata", scope: "international_clubs", equivalent: "Sul-Americana / Europa League", status: "existing" },
   { priority: 6, key: "copa-de-bronze", name: "Copa de Bronze", scope: "international_clubs", equivalent: "Terceira competição internacional", status: "existing" },
-  { priority: 7, key: "recopa", name: "Recopa", scope: "international_clubs", equivalent: "Campeões da Estadores, Prata e Bronze", status: "existing" },
+  { priority: 7, key: "recopa", name: "Recopa", scope: "international_clubs", equivalent: "Liga dos 26 campeões estaduais", status: "existing" },
   { priority: 7, key: "copas-nacionais", name: "Copas Nacionais", scope: "domestic", equivalent: "Mata-mata entre clubes de diferentes divisões", status: "proposed" },
   { priority: 8, key: "supercopas-nacionais", name: "Supercopas Nacionais", scope: "domestic", equivalent: "Campeão da Série A vs Campeão da Copa Nacional", status: "proposed" },
   { priority: 9, key: "copa-dos-campeoes", name: "Copa dos Campeões", scope: "international_clubs", equivalent: "Mundial de Clubes (27 campeões nacionais)", status: "proposed" },

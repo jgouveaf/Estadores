@@ -146,5 +146,15 @@ describe("international qualification", () => {
         { federationCode: "RJ", year: 2026, played: 10, total: 10, complete: true },
       ],
     }).ready).toBe(true);
+
+    expect(internationalReadiness({
+      target: "recopa",
+      editionYear: 2026,
+      quotas: QUOTAS,
+      progress: [
+        { federationCode: "SP", year: 2026, played: 10, total: 10, complete: true },
+        { federationCode: "RJ", year: 2026, played: 9, total: 10, complete: false },
+      ],
+    }).missingFederations).toContain("RJ");
   });
 });

@@ -8,7 +8,7 @@ export const INTERNATIONAL_SLOT_PLAN = {
   copaBronzeTotal: 32,
   preEstadoresToEstadores: 19,
   preEstadoresToCopaPrata: 13,
-  recopaParticipants: 3,
+  recopaParticipants: 26,
 } as const;
 
 export type InternationalClubCompetition =

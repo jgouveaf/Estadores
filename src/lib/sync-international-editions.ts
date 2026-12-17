@@ -1,12 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
 import { officialSources } from "@/data/sources";
 import { materializeEdition, type PlannedDivision } from "@/domain/competition/season-plan";
+import { createRecopaLeaguePhase, RECOPA_LEAGUE_TEAMS } from "@/domain/competition/recopa";
 import { selectInternationalEntries, targetForCompetitionKey } from "@/domain/competition/qualification";
 import { loadQualificationContext } from "@/lib/qualification-data";
 import { parseCategoryAndYear } from "@/lib/season-grouping";
 import { loadUniverseDataset, type UniverseSeason } from "@/lib/universe-data";
 
-const INTERNATIONAL_KEYS = ["estadores", "repescagem", "copa-da-federacao", "copa-de-bronze"] as const;
+const INTERNATIONAL_KEYS = ["estadores", "repescagem", "copa-da-federacao", "copa-de-bronze", "recopa"] as const;
 
 export async function syncAutomaticInternationalEditions(options: {
   year?: number;
@@ -28,11 +29,9 @@ export async function syncAutomaticInternationalEditions(options: {
   if (years.length === 0) return { year: null, updated: [] };
   const year = options.year ?? Math.max(...years);
   const completedFederations = new Set(
-    options.year !== undefined
-      ? context.standings.filter((entry) => entry.year === year).map((entry) => entry.federationCode)
-      : context.leagueProgress
-          .filter((entry) => entry.year === year && entry.complete)
-          .map((entry) => entry.federationCode),
+    context.leagueProgress
+      .filter((entry) => entry.year === year && entry.complete)
+      .map((entry) => entry.federationCode),
   );
   const managed = (phasesResult.data ?? []).map((row) => row.payload as UniverseSeason);
   const playedSeasonIds = new Set((overridesResult.data ?? []).map((row) => row.season_external_id));
@@ -53,8 +52,17 @@ export async function syncAutomaticInternationalEditions(options: {
       ?? [...allSeasons]
         .filter((season) => season.format !== "knockout")
         .sort((left, right) => parseCategoryAndYear(right).year.localeCompare(parseCategoryAndYear(left).year))[0];
-    if (!template) continue;
-    const direct = selectInternationalEntries({
+    if (!template && key !== "recopa") continue;
+    const championsByFederation = new Map<string, (typeof context.standings)[number]>();
+    for (const standing of context.standings) {
+      if (standing.year !== year || !completedFederations.has(standing.federationCode)) continue;
+      if (!championsByFederation.has(standing.federationCode)) {
+        championsByFederation.set(standing.federationCode, standing);
+      }
+    }
+    const direct = key === "recopa"
+      ? [...championsByFederation.values()].slice(0, RECOPA_LEAGUE_TEAMS)
+      : selectInternationalEntries({
       target,
       editionYear: year,
       quotas: context.quotas,
@@ -75,9 +83,34 @@ export async function syncAutomaticInternationalEditions(options: {
       seen.add(club.clubId);
       clubs.push({ ...club, federationCode: "PRE" });
     }
+    if (key === "recopa") {
+      if (direct.length !== RECOPA_LEAGUE_TEAMS) continue;
+      const generated = createRecopaLeaguePhase({
+        year,
+        id: existing?.id,
+        label: existing?.label,
+        participants: direct.map((club) => ({
+          teamExternalId: club.clubId,
+          clubId: club.clubId,
+          name: club.name,
+          badgeUrl: club.badgeUrl,
+          group: null,
+        })),
+      });
+      rows.push({
+        external_phase_id: generated.id,
+        competition_key: key,
+        edition_year: year,
+        payload: generated,
+        created_by: null,
+        updated_at: new Date().toISOString(),
+      });
+      updated.push(key);
+      continue;
+    }
     const configuredGroupCount = target === "copa-de-prata" || target === "federation-cup"
       ? 12
-      : new Set(template.participants.map((participant) => participant.group).filter(Boolean)).size || 8;
+      : new Set(template!.participants.map((participant) => participant.group).filter(Boolean)).size || 8;
     const groupCount = Math.max(1, Math.min(configuredGroupCount, clubs.length));
     const division: PlannedDivision = {
       category: parseCategoryAndYear(template).category,
@@ -90,10 +123,10 @@ export async function syncAutomaticInternationalEditions(options: {
       })),
       promotedNames: [],
       relegatedNames: [],
-      format: template.format === "knockout" ? "groups" : template.format,
+      format: template!.format === "knockout" ? "groups" : template!.format,
       legs: target === "copa-de-prata" || target === "federation-cup" ? "single" : "double",
       groupCount,
-      zones: template.zones,
+      zones: template!.zones,
       createKnockout: false,
       knockout: null,
       promotionCount: 0,
@@ -102,7 +135,7 @@ export async function syncAutomaticInternationalEditions(options: {
     };
     const generated = clubs.length < 2
       ? {
-          ...template,
+          ...template!,
           id: `auto-${key}-Edição-Principal-${year}`,
           label: `${source.name} ${year} — GRUPOS`,
           divisionName: "Edição Principal",
