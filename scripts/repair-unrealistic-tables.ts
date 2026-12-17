@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
 import { computeDivisionStandings, deriveClubStrengths } from "../src/domain/competition/season-plan";
 import { resimulateArtificialLeague } from "../src/domain/competition/realistic-table";
+import { isStateChampionship, officialSources } from "../src/data/sources";
 import type { UniverseSeason } from "../src/lib/universe-data";
 import { loadUniverseDataset } from "../src/lib/universe-data";
 
@@ -33,18 +34,14 @@ async function main() {
     created_by: null;
     updated_at: string;
   }> = [];
-  const requestedYears = new Map<string, ReadonlySet<number> | null>([
-    ["catarineirao", null], ["paraenseirao", new Set([2025])], ["alagoao", null],
-    ["maranhenseirao", null], ["paraibao", null], ["brasilensao", null],
-    ["amazonensecao", new Set([2025])], ["sergiao", null], ["piauiseirao", null],
-    ["capixabeirao", null], ["acreneirao", null], ["amapaensao", null],
-    ["tocantineirao", new Set([2025])], ["mato-grosso", null],
-  ]);
+  const firstTarget = officialSources.findIndex((source) => source.key === "catarineirao");
+  const requestedKeys = new Set(
+    officialSources.slice(firstTarget).filter((source) => isStateChampionship(source.key)).map((source) => source.key),
+  );
 
   for (const row of rows ?? []) {
     const season = row.payload as UniverseSeason;
-    const requested = requestedYears.get(season.competitionKey);
-    if (requested === undefined || (requested && !requested.has(row.edition_year))) continue;
+    if (!requestedKeys.has(season.competitionKey)) continue;
     if (season.format !== "league" || !/^Série\s+[ABC]\b/i.test(season.label)) continue;
     const before = computeDivisionStandings(season, season.matches);
     if (before.length < 4 || before.some((item) => item.played === 0)) continue;
