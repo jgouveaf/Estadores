@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ClubBadge } from "@/components/ClubBadge";
 import { KnockoutBracket } from "@/components/KnockoutBracket";
 import { createSeededKnockoutOpening, selectGroupQualifiers } from "@/domain/competition/group-to-knockout";
+import { nextEditionYear } from "@/domain/competition/edition-cycle";
 import { advanceCompletedKnockout, matchRequiresPenalties, normalizeKnockoutPenalties } from "@/domain/competition/knockout-progression";
 import { createSeededRng } from "@/domain/competition/scheduler";
 import { championForPhase } from "@/domain/competition/automatic-transition";
@@ -868,7 +869,7 @@ export function CompetitionClient({
       .map((season) => Number.parseInt(parseCategoryAndYear(season).year, 10))
       .filter((year) => !Number.isNaN(year));
     const latestOverallYear = numericYears.length > 0 ? Math.max(...numericYears) : new Date().getFullYear();
-    const nextYear = String(latestOverallYear + 1);
+    const nextYear = String(nextEditionYear(primaryPhase.competitionKey, latestOverallYear));
 
     if (primaryPhase.scope === "international") {
       const target = targetForCompetitionKey(primaryPhase.competitionKey);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createRecopaLeaguePhase } from "./recopa";
+import { createRecopaLeaguePhase, selectRecopaChampions } from "./recopa";
 
 describe("Recopa", () => {
   it("agenda 26 campeões em seis rodadas sem repetir confronto", () => {
@@ -20,5 +20,15 @@ describe("Recopa", () => {
     expect([...appearances.values()]).toEqual(Array(26).fill(6));
     expect(ties.size).toBe(78);
     expect(season.zones.first).toBe(16);
+  });
+
+  it("usa campeões do mesmo ano da Recopa, nunca da edição anterior", () => {
+    const standings = [
+      { federationCode: "SP", year: 2025, clubId: "sp-antigo", name: "Antigo", badgeUrl: null },
+      { federationCode: "SP", year: 2026, clubId: "sp-campeao", name: "Campeão", badgeUrl: null },
+      { federationCode: "SP", year: 2026, clubId: "sp-vice", name: "Vice", badgeUrl: null },
+    ];
+    expect(selectRecopaChampions(standings, 2026, new Set(["SP"])).map((club) => club.clubId))
+      .toEqual(["sp-campeao"]);
   });
 });

@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { officialSources } from "@/data/sources";
 import { materializeEdition, type PlannedDivision } from "@/domain/competition/season-plan";
-import { createRecopaLeaguePhase, RECOPA_LEAGUE_TEAMS } from "@/domain/competition/recopa";
+import { createRecopaLeaguePhase, RECOPA_LEAGUE_TEAMS, selectRecopaChampions } from "@/domain/competition/recopa";
 import { selectInternationalEntries, targetForCompetitionKey } from "@/domain/competition/qualification";
 import { loadQualificationContext } from "@/lib/qualification-data";
 import { parseCategoryAndYear } from "@/lib/season-grouping";
@@ -53,15 +53,8 @@ export async function syncAutomaticInternationalEditions(options: {
         .filter((season) => season.format !== "knockout")
         .sort((left, right) => parseCategoryAndYear(right).year.localeCompare(parseCategoryAndYear(left).year))[0];
     if (!template && key !== "recopa") continue;
-    const championsByFederation = new Map<string, (typeof context.standings)[number]>();
-    for (const standing of context.standings) {
-      if (standing.year !== year || !completedFederations.has(standing.federationCode)) continue;
-      if (!championsByFederation.has(standing.federationCode)) {
-        championsByFederation.set(standing.federationCode, standing);
-      }
-    }
     const direct = key === "recopa"
-      ? [...championsByFederation.values()].slice(0, RECOPA_LEAGUE_TEAMS)
+      ? selectRecopaChampions(context.standings, year, completedFederations).slice(0, RECOPA_LEAGUE_TEAMS)
       : selectInternationalEntries({
       target,
       editionYear: year,

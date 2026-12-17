@@ -1,9 +1,23 @@
 import type { UniverseMatch, UniverseSeason } from "@/lib/universe-data";
 import { generateRoundRobinSchedule } from "./scheduler";
+import type { FederationStandingClub } from "./qualification";
 
 export const RECOPA_LEAGUE_TEAMS = 26;
 export const RECOPA_LEAGUE_ROUNDS = 6;
 export const RECOPA_KNOCKOUT_TEAMS = 16;
+
+export function selectRecopaChampions(
+  standings: readonly FederationStandingClub[],
+  year: number,
+  completedFederations: ReadonlySet<string>,
+): FederationStandingClub[] {
+  const champions = new Map<string, FederationStandingClub>();
+  for (const standing of standings) {
+    if (standing.year !== year || !completedFederations.has(standing.federationCode)) continue;
+    if (!champions.has(standing.federationCode)) champions.set(standing.federationCode, standing);
+  }
+  return [...champions.values()];
+}
 
 export function createRecopaLeaguePhase(options: {
   year: number;
