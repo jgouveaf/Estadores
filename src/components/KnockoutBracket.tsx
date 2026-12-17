@@ -271,11 +271,16 @@ export function KnockoutBracket({
                 <div key={tie.key} className="flex items-center">
                   <TieCard tie={tie} />
                   {(idx < leftColumns.length - 1 || finalTie) && (
-                    <div className="flex items-center shrink-0" aria-hidden="true">
-                      <span className="w-6 h-px inline-block" style={{ background: "linear-gradient(90deg, var(--border), var(--gold))" }} />
-                      <span className="text-[10px] leading-none" style={{ color: "var(--gold)" }}>
-                        ▸
-                      </span>
+                    <div className="flex h-5 w-8 items-center shrink-0" aria-hidden="true">
+                      <span className="h-px flex-1" style={{ background: "linear-gradient(90deg, var(--border), var(--gold))" }} />
+                      <span
+                        className="h-0 w-0"
+                        style={{
+                          borderTop: "4px solid transparent",
+                          borderBottom: "4px solid transparent",
+                          borderLeft: "6px solid var(--gold)",
+                        }}
+                      />
                     </div>
                   )}
                 </div>
@@ -321,11 +326,16 @@ export function KnockoutBracket({
               {col.ties.map((tie) => (
                 <div key={tie.key} className="flex items-center">
                   {(idx > 0 || finalTie) && (
-                    <div className="flex items-center shrink-0" aria-hidden="true">
-                      <span className="text-[10px] leading-none" style={{ color: "var(--gold)" }}>
-                        ◂
-                      </span>
-                      <span className="w-6 h-px inline-block" style={{ background: "linear-gradient(90deg, var(--gold), var(--border))" }} />
+                    <div className="flex h-5 w-8 items-center shrink-0" aria-hidden="true">
+                      <span
+                        className="h-0 w-0"
+                        style={{
+                          borderTop: "4px solid transparent",
+                          borderBottom: "4px solid transparent",
+                          borderRight: "6px solid var(--gold)",
+                        }}
+                      />
+                      <span className="h-px flex-1" style={{ background: "linear-gradient(90deg, var(--gold), var(--border))" }} />
                     </div>
                   )}
                   <TieCard tie={tie} />
