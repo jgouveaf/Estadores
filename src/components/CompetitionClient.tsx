@@ -596,7 +596,7 @@ export function CompetitionClient({
   function handleSimulateSubset(targetIds: Set<string>) {
     const target = targetForCompetitionKey(primaryPhase.competitionKey);
     const editionYear = Number.parseInt(selectedYear, 10);
-    if (target && qualificationContext && Number.isFinite(editionYear)) {
+    if (primaryPhase.format !== "knockout" && target && qualificationContext && Number.isFinite(editionYear)) {
       const readiness = internationalReadiness({
         target,
         editionYear,
@@ -2146,6 +2146,77 @@ export function CompetitionClient({
           )}
 
           {/* Knockout Bracket integrated in the same year view! */}
+          {primaryPhase.format === "knockout" && (
+            <section className="sports-card p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="text-sm font-extrabold uppercase" style={{ color: "var(--gold)" }}>
+                    Simulação do mata-mata
+                  </div>
+                  <div className="text-xs" style={{ color: "var(--text-muted)" }}>
+                    {currentRound.name} · {visibleMatches.filter((match) => match.status === "scheduled").length} jogo(s) pendente(s)
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    disabled={safeRoundIdx <= 0}
+                    onClick={() => setRoundIdx((index) => Math.max(0, index - 1))}
+                    className="px-3 py-2 rounded border text-xs font-bold disabled:opacity-40 cursor-pointer"
+                    style={{ borderColor: "var(--border)" }}
+                  >
+                    Rodada anterior
+                  </button>
+                  <button
+                    type="button"
+                    disabled={safeRoundIdx >= rounds.length - 1}
+                    onClick={() => setRoundIdx((index) => Math.min(rounds.length - 1, index + 1))}
+                    className="px-3 py-2 rounded border text-xs font-bold disabled:opacity-40 cursor-pointer"
+                    style={{ borderColor: "var(--border)" }}
+                  >
+                    Próxima rodada
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSimulateSubset(new Set(visibleMatches.filter((match) => match.status === "scheduled").map((match) => match.id)))}
+                    className="px-3 py-2 rounded text-xs font-extrabold cursor-pointer"
+                    style={{ background: "var(--accent)", color: "#fff" }}
+                  >
+                    Simular {currentRound.name}
+                  </button>
+                </div>
+              </div>
+
+              {pendingPreview?.phaseId === primaryPhase.id && (
+                <div className="border rounded-lg p-3 flex flex-wrap items-center justify-between gap-3" style={{ borderColor: "var(--accent)" }}>
+                  <span className="text-xs font-semibold">Resultados simulados. Confirme para salvar e avançar o chaveamento.</span>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        applyMatchesWithUndo(primaryPhase.id, pendingPreview.matches, `Simulação do mata-mata (seed ${seed - 1})`);
+                        void persistMatchResults(pendingPreview.matches, primaryPhase, true);
+                        setPendingPreview(null);
+                      }}
+                      className="px-3 py-2 rounded text-xs font-extrabold cursor-pointer"
+                      style={{ background: "var(--gold)", color: "#111" }}
+                    >
+                      Confirmar resultados
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPendingPreview(null)}
+                      className="px-3 py-2 rounded border text-xs font-bold cursor-pointer"
+                      style={{ borderColor: "var(--border)" }}
+                    >
+                      Descartar
+                    </button>
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
+
           {knockoutPhases.length > 0 && (
             <section className="sports-card overflow-hidden">
               <div className="px-4 py-3 border-b flex items-center justify-between" style={{ borderColor: "var(--border)" }}>
