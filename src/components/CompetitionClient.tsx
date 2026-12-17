@@ -8,6 +8,7 @@ import { createSeededKnockoutOpening, selectGroupQualifiers } from "@/domain/com
 import { advanceCompletedKnockout } from "@/domain/competition/knockout-progression";
 import { championForPhase } from "@/domain/competition/automatic-transition";
 import { calculateStandings } from "@/domain/competition/standings";
+import { matchBelongsToSelectedRound } from "@/domain/competition/round-filter";
 import {
   buildDivisionSnapshot,
   deriveClubStrengths,
@@ -498,7 +499,7 @@ export function CompetitionClient({
     pendingPreview && pendingPreview.phaseId === primaryPhase.id ? pendingPreview.matches : currentMatches;
 
   const visibleMatches = displayMatchesSource.filter((match) =>
-    (currentRound.id === "__all__" || match.roundId === currentRound.id)
+    matchBelongsToSelectedRound(match, primaryPhase.format, currentRound)
     && (!effectiveGroup || match.group === effectiveGroup),
   );
 
