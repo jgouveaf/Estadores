@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { UniverseSeason } from "@/lib/universe-data";
 import { computeDivisionStandings } from "./season-plan";
-import { diversifyLeagueResults } from "./realistic-table";
+import { diversifyLeagueResults, resimulateArtificialLeague } from "./realistic-table";
 
 function ladderSeason(): UniverseSeason {
   const ids = ["a", "b", "c", "d", "e", "f"];
@@ -56,5 +56,18 @@ describe("classificação realista", () => {
     expect(after.map((row) => row.clubId)).toEqual(before.map((row) => row.clubId));
     expect(after.reduce((sum, row) => sum + row.draws, 0)).toBeGreaterThan(0);
     expect(after[0].wins).toBeLessThan(after[0].played);
+  });
+});
+
+describe("ressimulação realista", () => {
+  it("remove a escadinha sem trocar o campeão nem as zonas", () => {
+    const season = ladderSeason();
+    const before = computeDivisionStandings(season, season.matches);
+    const result = resimulateArtificialLeague(season, new Set(), 500);
+    const after = computeDivisionStandings(result.season, result.season.matches);
+    expect(result.preservedZones).toBe(true);
+    expect(after[0].clubId).toBe(before[0].clubId);
+    expect(after[0].wins).toBeLessThan(after[0].played - 1);
+    expect(after.map((row) => row.points)).not.toEqual(before.map((row) => row.points));
   });
 });

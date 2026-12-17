@@ -1,5 +1,6 @@
 import type { UniverseMatch, UniverseSeason } from "@/lib/universe-data";
 import { computeDivisionStandings } from "./season-plan";
+import { simulateBatchMatches, type ClubStrengthProfile } from "../simulation/engine";
 
 function hash(value: string): number {
   let result = 2166136261;
@@ -73,4 +74,94 @@ export function diversifyLeagueResults(
   }
 
   return { season: { ...season, matches }, changedPairs };
+}
+
+function membershipScore(actual: readonly string[], expected: ReadonlySet<string>, weight: number): number {
+  return actual.reduce((score, clubId) => score + (expected.has(clubId) ? weight : 0), 0);
+}
+
+/**
+ * Re-simulates a synthetic ladder instead of replacing deterministic wins with
+ * deterministic draws. It protects manual scores and prioritizes the champion
+ * and every configured qualification/relegation band, but allows the middle of
+ * the table to move naturally.
+ */
+export function resimulateArtificialLeague(
+  season: UniverseSeason,
+  protectedMatchIds: ReadonlySet<string> = new Set(),
+  attempts = 360,
+): { season: UniverseSeason; score: number; preservedZones: boolean } {
+  const original = computeDivisionStandings(season, season.matches);
+  if (season.format !== "league" || original.length < 4 || original.some((row) => row.played === 0)) {
+    return { season, score: 0, preservedZones: false };
+  }
+  const cuts = [
+    season.zones.first,
+    season.zones.first + season.zones.first2,
+  ].filter((cut, index, all) => cut > 0 && cut < original.length && all.indexOf(cut) === index);
+  const expectedBands = cuts.map((cut) => new Set(original.slice(0, cut).map((row) => row.clubId)));
+  const rank = new Map(original.map((row, index) => [row.clubId, index]));
+  const profiles = new Map<string, ClubStrengthProfile>();
+  for (const participant of season.participants) {
+    const position = rank.get(participant.clubId) ?? Math.floor(original.length / 2);
+    const overall = Math.max(48, 74 - position * 1.25);
+    profiles.set(participant.teamExternalId, {
+      id: participant.teamExternalId,
+      overallStrength: overall,
+      attackStrength: overall + 1,
+      defenseStrength: overall - 1,
+    });
+  }
+  const fixtures = season.matches
+    .filter((match) => match.status !== "bye" && !protectedMatchIds.has(match.id))
+    .map((match) => ({ id: match.id, homeId: match.homeTeamId, awayId: match.awayTeamId }));
+  let best = season;
+  let bestScore = Number.NEGATIVE_INFINITY;
+  let bestPreserved = false;
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    const simulated = simulateBatchMatches(fixtures, profiles, {
+      seed: hash(`${season.id}:${attempt}`),
+      homeAdvantage: 0.1,
+      randomness: 0.52,
+      upsetFactor: 0.3,
+      baseGoalsPerTeam: 1.25,
+      allowPenalties: false,
+    });
+    const resultById = new Map(simulated.map((result) => [result.matchId, result]));
+    const matches = season.matches.map((match) => {
+      const result = resultById.get(match.id);
+      return result ? {
+        ...match,
+        homeScore: result.homeScore,
+        awayScore: result.awayScore,
+        homePenalties: null,
+        awayPenalties: null,
+        status: "played" as const,
+      } : match;
+    });
+    const table = computeDivisionStandings(season, matches);
+    const champion = table[0]?.clubId === original[0]?.clubId;
+    const bandsPreserved = expectedBands.every((expected, index) => {
+      const actual = new Set(table.slice(0, cuts[index]).map((row) => row.clubId));
+      return actual.size === expected.size && [...actual].every((clubId) => expected.has(clubId));
+    });
+    const preservedZones = champion && bandsPreserved;
+    let score = champion ? 5000 : 0;
+    expectedBands.forEach((expected, index) => {
+      score += membershipScore(table.slice(0, cuts[index]).map((row) => row.clubId), expected, 120);
+    });
+    const leaderPpg = table[0].points / Math.max(1, table[0].played);
+    const drawRate = table.reduce((sum, row) => sum + row.draws, 0)
+      / Math.max(1, table.reduce((sum, row) => sum + row.played, 0));
+    score -= Math.abs(leaderPpg - 2.2) * 180;
+    score -= Math.abs(drawRate - 0.24) * 120;
+    score -= table[0].wins === table[0].played ? 2000 : 0;
+    if (preservedZones) score += 10000;
+    if (score > bestScore) {
+      bestScore = score;
+      best = { ...season, matches };
+      bestPreserved = preservedZones;
+    }
+  }
+  return { season: best, score: bestScore, preservedZones: bestPreserved };
 }
