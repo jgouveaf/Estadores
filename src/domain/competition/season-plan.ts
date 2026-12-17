@@ -4,6 +4,7 @@ import { createSeededRng, drawIntoGroups, generateRoundRobinSchedule } from "./s
 import { calculateStandings } from "./standings";
 import type { Regulation, StandingRow } from "./types";
 import { simulateBatchMatches, type ClubStrengthProfile } from "../simulation/engine";
+import { applyClubStrengthFloors } from "./strength-corrections";
 
 export interface SlotRule {
   id: string;
@@ -1505,5 +1506,5 @@ export function deriveClubStrengths(
     const strength = 38 + winRate * 38 + Math.min(10, stat.titles * 2) + topDivisionBonus;
     result.set(club.id, clamp(Math.round(strength), 30, 92));
   }
-  return result;
+  return applyClubStrengthFloors(result);
 }

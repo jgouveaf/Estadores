@@ -7,6 +7,7 @@ import type { UniverseSeason } from "../src/lib/universe-data";
 import { loadUniverseDataset } from "../src/lib/universe-data";
 
 const apply = process.argv.includes("--apply");
+const details = process.argv.includes("--details");
 process.loadEnvFile?.(path.join(process.cwd(), ".env.local"));
 
 async function main() {
@@ -15,6 +16,7 @@ async function main() {
   if (!url || !key) throw new Error("Supabase não configurado.");
   const supabase = createClient(url, key, { auth: { persistSession: false } });
   const dataset = await loadUniverseDataset();
+  const clubNames = new Map(dataset.clubs.map((club) => [club.id, club.canonicalName]));
   const strengths = deriveClubStrengths(dataset.clubs, dataset.seasons);
   const [{ data: rows, error }, { data: overrides, error: overrideError }] = await Promise.all([
     supabase.from("managed_phases").select("external_phase_id,competition_key,edition_year,payload"),
@@ -46,6 +48,12 @@ async function main() {
     if (season.format !== "league" || !/^Série\s+[ABC]\b/i.test(season.label)) continue;
     const before = computeDivisionStandings(season, season.matches);
     if (before.length < 4 || before.some((item) => item.played === 0)) continue;
+    if (details) {
+      console.log(`\n${season.competitionKey} — ${season.label}`);
+      before.forEach((item, index) => console.log(
+        `${String(index + 1).padStart(2)}. ${(clubNames.get(item.clubId) ?? item.clubId).padEnd(28)} força=${strengths.get(item.clubId) ?? 55}`,
+      ));
+    }
     const diversified = resimulateArtificialLeague(season, protectedIds, 900, strengths);
     const after = computeDivisionStandings(diversified.season, diversified.season.matches);
     console.log(
