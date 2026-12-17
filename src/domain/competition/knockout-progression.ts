@@ -9,6 +9,50 @@ function roundName(teams: number): string {
   return `Fase de ${teams}`;
 }
 
+function tieKey(match: UniverseMatch): string {
+  return match.title?.match(/Confronto\s+(\d+)/i)?.[1]
+    ?? [match.homeTeamId, match.awayTeamId].sort().join("|");
+}
+
+export function matchRequiresPenalties(
+  season: UniverseSeason,
+  matches: readonly UniverseMatch[],
+  matchId: string,
+): boolean {
+  const match = matches.find((candidate) => candidate.id === matchId);
+  if (!match || match.status === "bye" || match.homeScore === null || match.awayScore === null) return false;
+  const legs = matches.filter((candidate) => candidate.roundId === match.roundId && tieKey(candidate) === tieKey(match));
+  const lastLeg = legs.at(-1);
+  if (lastLeg?.id !== match.id || legs.some((leg) => leg.homeScore === null || leg.awayScore === null)) return false;
+  const result = resolveKnockoutTie(
+    {
+      homeId: legs[0].homeTeamId, awayId: legs[0].awayTeamId,
+      homeScore: legs[0].homeScore!, awayScore: legs[0].awayScore!,
+      homePenalties: null, awayPenalties: null,
+    },
+    legs[1] ? {
+      homeId: legs[1].homeTeamId, awayId: legs[1].awayTeamId,
+      homeScore: legs[1].homeScore!, awayScore: legs[1].awayScore!,
+      homePenalties: null, awayPenalties: null,
+    } : null,
+  );
+  return result.winnerId === null;
+}
+
+export function normalizeKnockoutPenalties(
+  season: UniverseSeason,
+  matches: readonly UniverseMatch[],
+  shootout: (match: UniverseMatch) => { homePenalties: number; awayPenalties: number },
+): UniverseMatch[] {
+  return matches.map((match) => {
+    if (!matchRequiresPenalties(season, matches, match.id)) {
+      return { ...match, homePenalties: null, awayPenalties: null };
+    }
+    const penalties = shootout(match);
+    return { ...match, ...penalties };
+  });
+}
+
 export function advanceCompletedKnockout(season: UniverseSeason): UniverseSeason | null {
   if (season.format !== "knockout" || season.rounds.length === 0) return null;
   const latestRound = [...season.rounds].sort((a, b) => b.number - a.number)[0];
@@ -18,7 +62,7 @@ export function advanceCompletedKnockout(season: UniverseSeason): UniverseSeason
   for (const match of current) {
     const key = match.status === "bye"
       ? `bye:${match.homeTeamId}`
-      : match.title?.match(/Confronto\s+(\d+)/i)?.[1] ?? [match.homeTeamId, match.awayTeamId].sort().join("|");
+      : tieKey(match);
     ties.set(key, [...(ties.get(key) ?? []), match]);
   }
   const winners: string[] = [];

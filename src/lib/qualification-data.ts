@@ -54,11 +54,14 @@ function withManagedSeasons(
   // Persisted phases override the static snapshot by id or by label, so a
   // correction saved in the app is the one used for qualification.
   const managedIds = new Set(managedSeasons.map((season) => season.id));
-  const managedLabels = new Set(managedSeasons.map((season) => season.label));
+  const managedLabels = new Set(
+    managedSeasons.map((season) => `${season.competitionKey}:${season.label}`),
+  );
   const merged = [
     ...managedSeasons,
     ...baseSeasons.filter(
-      (season) => !managedIds.has(season.id) && !managedLabels.has(season.label),
+      (season) => !managedIds.has(season.id)
+        && !managedLabels.has(`${season.competitionKey}:${season.label}`),
     ),
   ];
 

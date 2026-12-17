@@ -5,7 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import { ClubBadge } from "@/components/ClubBadge";
 import { KnockoutBracket } from "@/components/KnockoutBracket";
 import { createSeededKnockoutOpening, selectGroupQualifiers } from "@/domain/competition/group-to-knockout";
-import { advanceCompletedKnockout } from "@/domain/competition/knockout-progression";
+import { advanceCompletedKnockout, matchRequiresPenalties, normalizeKnockoutPenalties } from "@/domain/competition/knockout-progression";
+import { createSeededRng } from "@/domain/competition/scheduler";
 import { championForPhase } from "@/domain/competition/automatic-transition";
 import { calculateStandings } from "@/domain/competition/standings";
 import { matchBelongsToSelectedRound } from "@/domain/competition/round-filter";
@@ -28,7 +29,7 @@ import {
 } from "@/domain/competition/qualification";
 import type { QualificationContext } from "@/lib/qualification-data";
 import type { CompetitionRecord, Regulation } from "@/domain/competition/types";
-import { simulateBatchMatches, type ClubStrengthProfile } from "@/domain/simulation/engine";
+import { simulateBatchMatches, simulatePenalties, type ClubStrengthProfile } from "@/domain/simulation/engine";
 import { groupSeasonsByCategoryAndYear, parseCategoryAndYear } from "@/lib/season-grouping";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import type { UniverseClub, UniverseMatch, UniverseSeason } from "@/lib/universe-data";
@@ -631,10 +632,11 @@ export function CompetitionClient({
       randomness,
       upsetFactor,
       seed,
-      allowPenalties: primaryPhase.format === "knockout",
+      // Pênaltis dependem do agregado do confronto, não de uma partida isolada.
+      allowPenalties: false,
     });
     const resMap = new Map(results.map((r) => [r.matchId, r]));
-    const updated = baseMatches.map((m) => {
+    let updated = baseMatches.map((m) => {
       const sim = resMap.get(m.id);
       if (!sim) return m;
       return {
@@ -646,6 +648,10 @@ export function CompetitionClient({
         status: "played" as const,
       };
     });
+    if (primaryPhase.format === "knockout") {
+      const penaltyRng = createSeededRng(seed ^ 0x5f3759df);
+      updated = normalizeKnockoutPenalties(primaryPhase, updated, () => simulatePenalties(penaltyRng));
+    }
     setPendingPreview({ phaseId: primaryPhase.id, matches: updated });
     setSeed((s) => s + 1);
   }
@@ -660,14 +666,12 @@ export function CompetitionClient({
         ...m,
         homeScore: nextHome,
         awayScore: nextAway,
+        homePenalties: null,
+        awayPenalties: null,
         status: nextHome !== null && nextAway !== null ? ("played" as const) : ("scheduled" as const),
       };
     });
     applyMatchesWithUndo(primaryPhase.id, updated, "Placar editado manualmente");
-    const changedMatch = updated.find((match) => match.id === matchId);
-    if (changedMatch && changedMatch.homeScore !== null && changedMatch.awayScore !== null) {
-      void persistMatchResults(updated, primaryPhase, true, changedMatch.roundId);
-    }
   }
 
   function handleManualPenalties(matchId: string, side: "home" | "away", rawValue: string) {
@@ -680,10 +684,6 @@ export function CompetitionClient({
         }
       : match);
     applyMatchesWithUndo(primaryPhase.id, updated, "Pênaltis editados manualmente");
-    const changedMatch = updated.find((match) => match.id === matchId);
-    if (changedMatch && changedMatch.homePenalties !== null && changedMatch.awayPenalties !== null) {
-      void persistMatchResults(updated, primaryPhase, true, changedMatch.roundId);
-    }
   }
 
   function buildEditionContext(): EditionContext {
@@ -2258,7 +2258,7 @@ export function CompetitionClient({
                   {visibleMatches.filter((match) => match.status !== "bye").map((match) => {
                     const home = participantMap.get(match.homeTeamId);
                     const away = participantMap.get(match.awayTeamId);
-                    const tied = match.homeScore !== null && match.homeScore === match.awayScore;
+                    const needsPenalties = matchRequiresPenalties(primaryPhase, currentMatches, match.id);
                     return (
                       <div key={match.id} className="border rounded-lg p-3 space-y-2" style={{ borderColor: "var(--border)" }}>
                         <div className="flex items-center justify-center gap-2 text-xs">
@@ -2284,7 +2284,7 @@ export function CompetitionClient({
                           />
                           <span className="w-40 font-bold truncate">{away?.name ?? match.awayTeamId}</span>
                         </div>
-                        {tied && (
+                        {needsPenalties && (
                           <div className="flex items-center justify-center gap-2 text-[11px]" style={{ color: "var(--text-muted)" }}>
                             <span>Pênaltis:</span>
                             <input
@@ -2311,6 +2311,16 @@ export function CompetitionClient({
                       </div>
                     );
                   })}
+                  <div className="flex justify-end pt-2">
+                    <button
+                      type="button"
+                      onClick={() => void persistMatchResults(currentMatches, primaryPhase, false, currentRound.id)}
+                      className="px-4 py-2 rounded text-xs font-extrabold cursor-pointer"
+                      style={{ background: "var(--gold)", color: "#111" }}
+                    >
+                      Salvar resultados e avançar
+                    </button>
+                  </div>
                 </div>
               )}
 

@@ -36,10 +36,17 @@ async function main() {
   };
   add(proposal.direct.estadores, "direct");
   add(proposal.direct.preEstadores, "pre");
+  add(proposal.direct.copaPrataDirect, "prata");
   add(proposal.direct.copaBronze, "bronze");
-  // The regulation uses the same direct allocation in both first-tier cups.
-  // Keeping one canonical number prevents unexplained year-to-year changes.
-  for (const row of distribution.values()) row.prata = row.direct;
+  // O RS possui 14 clubes na Série A e dois rebaixados: no máximo 12 podem
+  // receber vagas. Transfere uma vaga de Prata excedente para SP, mantendo a
+  // proporção entre as federações maiores e a mesma regra em todos os anos.
+  const rs = distribution.get("RS");
+  const sp = distribution.get("SP");
+  if (rs && sp && rs.direct + rs.pre + rs.prata + rs.bronze > 12) {
+    rs.prata -= 1;
+    sp.prata += 1;
+  }
 
   const totals = [...distribution.values()].reduce(
     (sum, row) => ({
@@ -50,7 +57,7 @@ async function main() {
     }),
     { direct: 0, pre: 0, prata: 0, bronze: 0 },
   );
-  if (totals.direct !== 37 || totals.pre !== 32 || totals.prata !== 37 || totals.bronze !== 32) {
+  if (totals.direct !== 37 || totals.pre !== 32 || totals.prata !== 35 || totals.bronze !== 32) {
     throw new Error(`Totais inválidos: ${JSON.stringify(totals)}.`);
   }
 
@@ -69,9 +76,9 @@ async function main() {
         edition_year: year,
         direct_slots: quota.direct,
         pre_estadores_slots: quota.pre,
-        federation_cup_slots: quota.direct,
+        federation_cup_slots: quota.prata,
         copa_bronze_slots: quota.bronze,
-        source_note: "Plano proporcional fixo: vagas diretas da Prata iguais às da Estadores",
+        source_note: "Plano proporcional fixo validado: 37 Estadores, 32 Pré, 35 Prata e 32 Bronze",
         updated_at: new Date().toISOString(),
       }));
     });
