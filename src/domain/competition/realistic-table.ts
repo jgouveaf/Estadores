@@ -90,6 +90,7 @@ export function resimulateArtificialLeague(
   season: UniverseSeason,
   protectedMatchIds: ReadonlySet<string> = new Set(),
   attempts = 360,
+  clubStrengths: ReadonlyMap<string, number> = new Map(),
 ): { season: UniverseSeason; score: number; preservedZones: boolean } {
   const original = computeDivisionStandings(season, season.matches);
   if (season.format !== "league" || original.length < 4 || original.some((row) => row.played === 0)) {
@@ -101,10 +102,17 @@ export function resimulateArtificialLeague(
   ].filter((cut, index, all) => cut > 0 && cut < original.length && all.indexOf(cut) === index);
   const expectedBands = cuts.map((cut) => new Set(original.slice(0, cut).map((row) => row.clubId)));
   const rank = new Map(original.map((row, index) => [row.clubId, index]));
+  const strongest = Math.max(65, ...season.participants.map((participant) => clubStrengths.get(participant.clubId) ?? 55));
+  const protectedTop = new Set(
+    original.slice(0, Math.max(season.zones.first, season.zones.first + season.zones.first2)).map((row) => row.clubId),
+  );
   const profiles = new Map<string, ClubStrengthProfile>();
   for (const participant of season.participants) {
     const position = rank.get(participant.clubId) ?? Math.floor(original.length / 2);
-    const overall = Math.max(48, 74 - position * 1.25);
+    const measured = clubStrengths.get(participant.clubId) ?? 55;
+    const qualificationNudge = protectedTop.has(participant.clubId) ? 3 : 0;
+    const championNudge = position === 0 ? Math.max(0, strongest + 1 - measured) : 0;
+    const overall = Math.max(38, Math.min(92, measured + qualificationNudge + championNudge));
     profiles.set(participant.teamExternalId, {
       id: participant.teamExternalId,
       overallStrength: overall,

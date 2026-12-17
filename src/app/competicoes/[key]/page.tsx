@@ -24,7 +24,10 @@ export default async function CompetitionDetailPage({
   if (!source) notFound();
 
   const dataset = await loadUniverseDataset();
-  const sourceSeasons = dataset.seasons.filter((s) => s.competitionKey === key);
+  const sourceSeasons = dataset.seasons.filter((s) =>
+    s.competitionKey === key
+    && (!isStateChampionship(key) || /^Série\s+[A-Z]\b.*\b(?:19|20)\d{2}\b/i.test(s.label)),
+  );
   // State championships are decided by the league table; knockouts imported
   // from Copa Fácil must not appear as a second phase.
   const allowKnockout = !isStateChampionship(key);

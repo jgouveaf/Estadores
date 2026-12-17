@@ -1,9 +1,10 @@
 import path from "node:path";
+import { mkdir, writeFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
-import { computeDivisionStandings } from "../src/domain/competition/season-plan";
+import { computeDivisionStandings, deriveClubStrengths } from "../src/domain/competition/season-plan";
 import { resimulateArtificialLeague } from "../src/domain/competition/realistic-table";
-import { officialSources } from "../src/data/sources";
 import type { UniverseSeason } from "../src/lib/universe-data";
+import { loadUniverseDataset } from "../src/lib/universe-data";
 
 const apply = process.argv.includes("--apply");
 process.loadEnvFile?.(path.join(process.cwd(), ".env.local"));
@@ -13,6 +14,8 @@ async function main() {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error("Supabase não configurado.");
   const supabase = createClient(url, key, { auth: { persistSession: false } });
+  const dataset = await loadUniverseDataset();
+  const strengths = deriveClubStrengths(dataset.clubs, dataset.seasons);
   const [{ data: rows, error }, { data: overrides, error: overrideError }] = await Promise.all([
     supabase.from("managed_phases").select("external_phase_id,competition_key,edition_year,payload"),
     supabase.from("match_result_overrides").select("external_match_id"),
@@ -20,22 +23,30 @@ async function main() {
   if (error) throw error;
   if (overrideError) throw overrideError;
   const protectedIds = new Set((overrides ?? []).map((row) => row.external_match_id));
-  const updates = [];
-  const firstTarget = officialSources.findIndex((source) => source.key === "catarineirao");
-  const targetKeys = new Set(
-    officialSources.slice(firstTarget).filter((source) => source.kind === "league").map((source) => source.key),
-  );
+  const updates: Array<{
+    external_phase_id: string;
+    competition_key: string;
+    edition_year: number;
+    payload: UniverseSeason;
+    created_by: null;
+    updated_at: string;
+  }> = [];
+  const requestedYears = new Map<string, ReadonlySet<number> | null>([
+    ["catarineirao", null], ["paraenseirao", new Set([2025])], ["alagoao", null],
+    ["maranhenseirao", null], ["paraibao", null], ["brasilensao", null],
+    ["amazonensecao", new Set([2025])], ["sergiao", null], ["piauiseirao", null],
+    ["capixabeirao", null], ["acreneirao", null], ["amapaensao", null],
+    ["tocantineirao", new Set([2025])], ["mato-grosso", null],
+  ]);
 
   for (const row of rows ?? []) {
     const season = row.payload as UniverseSeason;
-    if (!targetKeys.has(season.competitionKey)) continue;
+    const requested = requestedYears.get(season.competitionKey);
+    if (requested === undefined || (requested && !requested.has(row.edition_year))) continue;
     if (season.format !== "league" || !/^Série\s+[ABC]\b/i.test(season.label)) continue;
     const before = computeDivisionStandings(season, season.matches);
     if (before.length < 4 || before.some((item) => item.played === 0)) continue;
-    const leaderWinRate = before[0].wins / Math.max(1, before[0].played);
-    const evenWinCounts = before.filter((item) => item.wins % 2 === 0).length / before.length;
-    if (leaderWinRate < 0.72 && evenWinCounts < 0.72) continue;
-    const diversified = resimulateArtificialLeague(season, protectedIds);
+    const diversified = resimulateArtificialLeague(season, protectedIds, 900, strengths);
     const after = computeDivisionStandings(diversified.season, diversified.season.matches);
     console.log(
       `${season.competitionKey}\t${season.label}\t${before[0]?.points} -> ${after[0]?.points} pts do líder\t`
@@ -53,6 +64,13 @@ async function main() {
 
   console.log(`${updates.length} tabela(s) artificiais.${apply ? " Aplicando..." : " Dry-run."}`);
   if (!apply || updates.length === 0) return;
+  const backupDir = path.join(process.cwd(), "data", "backups");
+  await mkdir(backupDir, { recursive: true });
+  await writeFile(
+    path.join(backupDir, `targeted-leagues-before-resimulation-${Date.now()}.json`),
+    JSON.stringify((rows ?? []).filter((row) => updates.some((update) => update.external_phase_id === row.external_phase_id)), null, 2),
+    "utf8",
+  );
   const { error: upsertError } = await supabase.from("managed_phases").upsert(updates, { onConflict: "external_phase_id" });
   if (upsertError) throw upsertError;
 }
