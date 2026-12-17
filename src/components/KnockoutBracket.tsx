@@ -116,10 +116,15 @@ function TieCard({ tie, highlightFinal = false }: { tie: BracketTie; highlightFi
   return (
     <div
       style={{
-        background: "var(--surface-muted)",
+        background: highlightFinal
+          ? "linear-gradient(145deg, color-mix(in srgb, var(--gold) 14%, var(--surface)), var(--surface-muted))"
+          : "linear-gradient(145deg, var(--surface), var(--surface-muted))",
         borderColor: highlightFinal ? "var(--gold)" : "var(--border)",
+        boxShadow: highlightFinal
+          ? "0 0 0 1px color-mix(in srgb, var(--gold) 25%, transparent), 0 16px 36px rgba(0,0,0,.28)"
+          : "0 8px 22px rgba(0,0,0,.18)",
       }}
-      className="w-44 sm:w-48 border rounded-md overflow-hidden text-[11px] shadow-sm"
+      className="w-52 border rounded-xl overflow-hidden text-[11px] transition-transform hover:-translate-y-0.5"
     >
       {tie.isBye ? (
         <div className="px-2.5 py-2 flex items-center justify-between gap-1.5">
@@ -134,35 +139,43 @@ function TieCard({ tie, highlightFinal = false }: { tie: BracketTie; highlightFi
       ) : (
         <>
           <div
-            className="px-2.5 py-1.5 flex items-center justify-between gap-1.5 border-b"
+            className="px-3 py-2 flex items-center justify-between gap-2 border-b"
             style={{
               borderColor: "var(--border)",
+              borderLeft: tie.winnerSide === "home" ? "3px solid var(--accent)" : "3px solid transparent",
               background:
                 tie.winnerSide === "home"
-                  ? "color-mix(in srgb, var(--accent) 16%, transparent)"
+                  ? "color-mix(in srgb, var(--accent) 18%, transparent)"
                   : "transparent",
+              opacity: tie.winnerSide === "away" ? 0.62 : 1,
             }}
           >
             <span className="flex items-center gap-1.5 min-w-0 font-semibold">
               <ClubBadge url={tie.homeBadge} name={tie.homeName} size={16} />
               <span className="truncate">{tie.homeName}</span>
             </span>
-            <span className="font-extrabold shrink-0">{tie.homeAgg !== null ? tie.homeAgg : "-"}</span>
+            <span className="min-w-6 rounded-md px-1.5 py-0.5 text-center font-black shrink-0" style={{ background: "var(--surface-muted)" }}>
+              {tie.homeAgg !== null ? tie.homeAgg : "-"}
+            </span>
           </div>
           <div
-            className="px-2.5 py-1.5 flex items-center justify-between gap-1.5"
+            className="px-3 py-2 flex items-center justify-between gap-2"
             style={{
+              borderLeft: tie.winnerSide === "away" ? "3px solid var(--accent)" : "3px solid transparent",
               background:
                 tie.winnerSide === "away"
-                  ? "color-mix(in srgb, var(--accent) 16%, transparent)"
+                  ? "color-mix(in srgb, var(--accent) 18%, transparent)"
                   : "transparent",
+              opacity: tie.winnerSide === "home" ? 0.62 : 1,
             }}
           >
             <span className="flex items-center gap-1.5 min-w-0 font-semibold">
               <ClubBadge url={tie.awayBadge} name={tie.awayName} size={16} />
               <span className="truncate">{tie.awayName}</span>
             </span>
-            <span className="font-extrabold shrink-0">{tie.awayAgg !== null ? tie.awayAgg : "-"}</span>
+            <span className="min-w-6 rounded-md px-1.5 py-0.5 text-center font-black shrink-0" style={{ background: "var(--surface-muted)" }}>
+              {tie.awayAgg !== null ? tie.awayAgg : "-"}
+            </span>
           </div>
           {tie.penText && (
             <div
@@ -235,16 +248,23 @@ export function KnockoutBracket({
     .filter((col) => col.ties.length > 0);
 
   return (
-    <div className="p-4 sm:p-6 overflow-x-auto">
-      <div className="flex items-stretch justify-center gap-3 min-w-max">
+    <div
+      className="p-4 sm:p-7 overflow-x-auto"
+      style={{
+        background: "radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 34%)",
+      }}
+    >
+      <div className="mb-5 flex items-center justify-center gap-4 text-[10px] font-bold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+        <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: "var(--accent)" }} /> Classificado</span>
+        <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: "var(--border)" }} /> Aguardando resultado</span>
+      </div>
+      <div className="flex items-stretch justify-center gap-5 min-w-max">
         {/* LEFT HALF: Outer rounds -> Center */}
         {leftColumns.map((col, idx) => (
           <div key={`L-${col.id}`} className="flex flex-col">
-            <div
-              className="text-[10px] font-extrabold uppercase tracking-wider text-center py-1 px-2 rounded mb-3"
-              style={{ background: "var(--surface-muted)", color: "var(--gold)" }}
-            >
-              {col.name}
+            <div className="mb-4 text-center">
+              <div className="text-[10px] font-black uppercase tracking-[0.18em]" style={{ color: "var(--gold)" }}>{col.name}</div>
+              <div className="mx-auto mt-2 h-px w-12" style={{ background: "linear-gradient(90deg, transparent, var(--gold), transparent)" }} />
             </div>
             <div className="flex-1 flex flex-col justify-around gap-3">
               {col.ties.map((tie) => (
@@ -252,7 +272,7 @@ export function KnockoutBracket({
                   <TieCard tie={tie} />
                   {(idx < leftColumns.length - 1 || finalTie) && (
                     <div className="flex items-center shrink-0" aria-hidden="true">
-                      <span className="w-4 h-0.5 inline-block" style={{ background: "var(--border)" }} />
+                      <span className="w-6 h-px inline-block" style={{ background: "linear-gradient(90deg, var(--border), var(--gold))" }} />
                       <span className="text-[10px] leading-none" style={{ color: "var(--gold)" }}>
                         ▸
                       </span>
@@ -266,15 +286,15 @@ export function KnockoutBracket({
 
         {/* CENTER: Trophy + Final + 3rd Place */}
         {finalTie && (
-          <div className="flex flex-col items-center justify-center px-2">
+          <div className="flex flex-col items-center justify-center px-4">
             <div
-              className="text-[10px] font-extrabold uppercase tracking-wider text-center py-1 px-3 rounded mb-3"
+              className="text-[10px] font-black uppercase tracking-[0.2em] text-center py-2 px-5 rounded-full mb-3 border"
               style={{ background: "color-mix(in srgb, var(--gold) 20%, transparent)", color: "var(--gold)" }}
             >
               🏆 Final
             </div>
             <div className="flex-1 flex flex-col items-center justify-center gap-4">
-              <div className="text-3xl leading-none" aria-hidden="true">
+              <div className="text-4xl leading-none drop-shadow-lg" aria-hidden="true">
                 🏆
               </div>
               <TieCard tie={finalTie} highlightFinal />
@@ -293,11 +313,9 @@ export function KnockoutBracket({
         {/* RIGHT HALF: Center <- Outer rounds */}
         {rightColumns.map((col, idx) => (
           <div key={`R-${col.id}`} className="flex flex-col">
-            <div
-              className="text-[10px] font-extrabold uppercase tracking-wider text-center py-1 px-2 rounded mb-3"
-              style={{ background: "var(--surface-muted)", color: "var(--gold)" }}
-            >
-              {col.name}
+            <div className="mb-4 text-center">
+              <div className="text-[10px] font-black uppercase tracking-[0.18em]" style={{ color: "var(--gold)" }}>{col.name}</div>
+              <div className="mx-auto mt-2 h-px w-12" style={{ background: "linear-gradient(90deg, transparent, var(--gold), transparent)" }} />
             </div>
             <div className="flex-1 flex flex-col justify-around gap-3">
               {col.ties.map((tie) => (
@@ -307,7 +325,7 @@ export function KnockoutBracket({
                       <span className="text-[10px] leading-none" style={{ color: "var(--gold)" }}>
                         ◂
                       </span>
-                      <span className="w-4 h-0.5 inline-block" style={{ background: "var(--border)" }} />
+                      <span className="w-6 h-px inline-block" style={{ background: "linear-gradient(90deg, var(--gold), var(--border))" }} />
                     </div>
                   )}
                   <TieCard tie={tie} />
