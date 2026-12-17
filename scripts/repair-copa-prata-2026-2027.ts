@@ -10,12 +10,11 @@ process.loadEnvFile?.(path.join(process.cwd(), ".env.local"));
 async function main() {
   const dataset = await loadUniverseDataset();
   const clubs = new Map(dataset.clubs.map((club) => [club.id, club]));
-  const known2026 = dataset.seasons
-    .find((season) => season.id === "copa-da-federacao-2026-grupos")
-    ?.participants.map((participant) => participant.clubId) ?? [];
   const canonical2027 = proposal.finals.copaPrata;
   const idsByYear = new Map<number, string[]>([
-    [2026, [...new Set([...known2026, ...canonical2027])].slice(0, 48)],
+    // The old imported 2026 list mixed Estadores-level clubs into Prata.
+    // Use the reconciled hierarchy instead of preserving those invalid seeds.
+    [2026, canonical2027],
     [2027, canonical2027],
   ]);
   const rows: Array<Record<string, unknown>> = [];
