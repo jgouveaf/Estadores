@@ -666,7 +666,23 @@ export function CompetitionClient({
     applyMatchesWithUndo(primaryPhase.id, updated, "Placar editado manualmente");
     const changedMatch = updated.find((match) => match.id === matchId);
     if (changedMatch && changedMatch.homeScore !== null && changedMatch.awayScore !== null) {
-      void persistMatchResults([changedMatch], primaryPhase, true);
+      void persistMatchResults(updated, primaryPhase, true);
+    }
+  }
+
+  function handleManualPenalties(matchId: string, side: "home" | "away", rawValue: string) {
+    const num = rawValue === "" ? null : Math.max(0, Number.parseInt(rawValue, 10) || 0);
+    const updated = currentMatches.map((match) => match.id === matchId
+      ? {
+          ...match,
+          homePenalties: side === "home" ? num : match.homePenalties,
+          awayPenalties: side === "away" ? num : match.awayPenalties,
+        }
+      : match);
+    applyMatchesWithUndo(primaryPhase.id, updated, "Pênaltis editados manualmente");
+    const changedMatch = updated.find((match) => match.id === matchId);
+    if (changedMatch?.homePenalties !== null && changedMatch?.awayPenalties !== null) {
+      void persistMatchResults(updated, primaryPhase, true);
     }
   }
 
@@ -2184,8 +2200,77 @@ export function CompetitionClient({
                   >
                     Simular {currentRound.name}
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setManageMode((value) => !value)}
+                    className="px-3 py-2 rounded border text-xs font-extrabold cursor-pointer"
+                    style={{ borderColor: "var(--gold)", color: "var(--gold)" }}
+                  >
+                    {manageMode ? "Fechar resultados" : "Colocar resultados"}
+                  </button>
                 </div>
               </div>
+
+              {manageMode && (
+                <div className="space-y-2">
+                  {visibleMatches.filter((match) => match.status !== "bye").map((match) => {
+                    const home = participantMap.get(match.homeTeamId);
+                    const away = participantMap.get(match.awayTeamId);
+                    const tied = match.homeScore !== null && match.homeScore === match.awayScore;
+                    return (
+                      <div key={match.id} className="border rounded-lg p-3 space-y-2" style={{ borderColor: "var(--border)" }}>
+                        <div className="flex items-center justify-center gap-2 text-xs">
+                          <span className="w-40 text-right font-bold truncate">{home?.name ?? match.homeTeamId}</span>
+                          <input
+                            aria-label={`Gols de ${home?.name ?? match.homeTeamId}`}
+                            type="number"
+                            min={0}
+                            value={match.homeScore ?? ""}
+                            onChange={(event) => handleManualScore(match.id, "home", event.target.value)}
+                            className="w-12 border rounded px-2 py-1 text-center font-extrabold"
+                            style={{ background: "var(--surface-muted)", borderColor: "var(--border)" }}
+                          />
+                          <span>×</span>
+                          <input
+                            aria-label={`Gols de ${away?.name ?? match.awayTeamId}`}
+                            type="number"
+                            min={0}
+                            value={match.awayScore ?? ""}
+                            onChange={(event) => handleManualScore(match.id, "away", event.target.value)}
+                            className="w-12 border rounded px-2 py-1 text-center font-extrabold"
+                            style={{ background: "var(--surface-muted)", borderColor: "var(--border)" }}
+                          />
+                          <span className="w-40 font-bold truncate">{away?.name ?? match.awayTeamId}</span>
+                        </div>
+                        {tied && (
+                          <div className="flex items-center justify-center gap-2 text-[11px]" style={{ color: "var(--text-muted)" }}>
+                            <span>Pênaltis:</span>
+                            <input
+                              aria-label={`Pênaltis de ${home?.name ?? match.homeTeamId}`}
+                              type="number"
+                              min={0}
+                              value={match.homePenalties ?? ""}
+                              onChange={(event) => handleManualPenalties(match.id, "home", event.target.value)}
+                              className="w-12 border rounded px-2 py-1 text-center font-bold"
+                              style={{ background: "var(--surface-muted)", borderColor: "var(--border)" }}
+                            />
+                            <span>×</span>
+                            <input
+                              aria-label={`Pênaltis de ${away?.name ?? match.awayTeamId}`}
+                              type="number"
+                              min={0}
+                              value={match.awayPenalties ?? ""}
+                              onChange={(event) => handleManualPenalties(match.id, "away", event.target.value)}
+                              className="w-12 border rounded px-2 py-1 text-center font-bold"
+                              style={{ background: "var(--surface-muted)", borderColor: "var(--border)" }}
+                            />
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
 
               {pendingPreview?.phaseId === primaryPhase.id && (
                 <div className="border rounded-lg p-3 flex flex-wrap items-center justify-between gap-3" style={{ borderColor: "var(--accent)" }}>

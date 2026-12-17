@@ -208,8 +208,9 @@ export function KnockoutBracket({
 
   // Separate Final & 3rd Place if present (last round has 1 tie, or 2 ties where one is 3rd place)
   const lastRound = parsedRounds[parsedRounds.length - 1];
-  const isFinalRound =
-    lastRound.name.toLowerCase().includes("final") && !lastRound.name.toLowerCase().includes("semi");
+  // "Oitavas de Final" and "Quartas de Final" contain the word "final",
+  // but only the round literally named Final belongs in the center column.
+  const isFinalRound = lastRound.name.trim().toLowerCase() === "final";
   const preFinalRounds = isFinalRound ? parsedRounds.slice(0, -1) : parsedRounds;
 
   const finalTie = isFinalRound
