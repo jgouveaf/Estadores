@@ -1118,22 +1118,6 @@ export function CompetitionClient({
     setKnockoutError(null);
     if (!allowKnockout) return;
     if (primaryPhase.format !== "groups") return;
-    const target = targetForCompetitionKey(primaryPhase.competitionKey);
-    const editionYear = Number.parseInt(selectedYear, 10);
-    if (target && qualificationContext && Number.isFinite(editionYear)) {
-      const readiness = internationalReadiness({
-        target,
-        editionYear,
-        quotas: qualificationContext.quotas,
-        progress: qualificationContext.leagueProgress,
-      });
-      if (!readiness.ready) {
-        setKnockoutError(
-          `Finalize todas as ligas de ${readiness.sourceYear} antes do mata-mata. Pendentes: ${readiness.missingFederations.join(", ")}.`,
-        );
-        return;
-      }
-    }
     if (knockoutPhases.length > 0) {
       setKnockoutError("Esta edição já possui uma fase mata-mata.");
       return;
