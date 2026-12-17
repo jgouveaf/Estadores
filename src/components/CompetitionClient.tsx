@@ -666,7 +666,7 @@ export function CompetitionClient({
     applyMatchesWithUndo(primaryPhase.id, updated, "Placar editado manualmente");
     const changedMatch = updated.find((match) => match.id === matchId);
     if (changedMatch && changedMatch.homeScore !== null && changedMatch.awayScore !== null) {
-      void persistMatchResults(updated, primaryPhase, true);
+      void persistMatchResults(updated, primaryPhase, true, changedMatch.roundId);
     }
   }
 
@@ -681,8 +681,8 @@ export function CompetitionClient({
       : match);
     applyMatchesWithUndo(primaryPhase.id, updated, "Pênaltis editados manualmente");
     const changedMatch = updated.find((match) => match.id === matchId);
-    if (changedMatch?.homePenalties !== null && changedMatch?.awayPenalties !== null) {
-      void persistMatchResults(updated, primaryPhase, true);
+    if (changedMatch && changedMatch.homePenalties !== null && changedMatch.awayPenalties !== null) {
+      void persistMatchResults(updated, primaryPhase, true, changedMatch.roundId);
     }
   }
 
@@ -1228,6 +1228,7 @@ export function CompetitionClient({
     matches: UniverseMatch[] = currentMatches,
     phase: UniverseSeason = primaryPhase,
     silent = false,
+    editedRoundId?: string | null,
   ) {
     const supabase = createBrowserSupabaseClient();
     if (!supabase) {
@@ -1235,8 +1236,37 @@ export function CompetitionClient({
       return;
     }
     if (!silent) setPersistenceStatus("Salvando resultados...");
+    let effectivePhase = phase;
+    let effectiveMatches = matches;
+    let truncatedDownstream = false;
+    if (phase.format === "knockout" && editedRoundId) {
+      const editedRound = phase.rounds.find((round) => round.id === editedRoundId);
+      if (editedRound) {
+        const allowedRoundIds = new Set(
+          phase.rounds.filter((round) => round.number <= editedRound.number).map((round) => round.id),
+        );
+        const downstreamMatches = matches.filter((match) => !allowedRoundIds.has(match.roundId ?? ""));
+        if (downstreamMatches.length > 0) {
+          truncatedDownstream = true;
+          effectiveMatches = matches.filter((match) => allowedRoundIds.has(match.roundId ?? ""));
+          effectivePhase = {
+            ...phase,
+            rounds: phase.rounds.filter((round) => round.number <= editedRound.number),
+            matches: effectiveMatches,
+          };
+          const { error: cleanupError } = await supabase
+            .from("match_result_overrides")
+            .delete()
+            .in("external_match_id", downstreamMatches.map((match) => match.id));
+          if (cleanupError) {
+            setPersistenceStatus(`Erro ao refazer chaveamento: ${cleanupError.message}`);
+            return;
+          }
+        }
+      }
+    }
     const { error } = await supabase.from("match_result_overrides").upsert(
-      matches.map((match) => ({
+      effectiveMatches.map((match) => ({
         external_match_id: match.id,
         competition_key: phase.competitionKey,
         season_external_id: phase.id,
@@ -1262,8 +1292,8 @@ export function CompetitionClient({
     }
 
     if (phase.format === "knockout") {
-      const effectivePhase = { ...phase, matches };
-      const advanced = advanceCompletedKnockout(effectivePhase);
+      const phaseWithResults = { ...effectivePhase, matches: effectiveMatches };
+      const advanced = advanceCompletedKnockout(phaseWithResults);
       if (advanced) {
         const phaseError = await persistManagedPhases([advanced]);
         if (phaseError) {
@@ -1276,9 +1306,21 @@ export function CompetitionClient({
         setPersistenceStatus("Resultados salvos; próxima fase do mata-mata criada.");
         return;
       }
+      if (truncatedDownstream) {
+        const phaseError = await persistManagedPhases([phaseWithResults]);
+        if (phaseError) {
+          setPersistenceStatus(`Resultados salvos; ${phaseError}`);
+          return;
+        }
+        setSeasonsList((previous) => previous.map((item) => item.id === phase.id ? phaseWithResults : item));
+        setMatchesByPhase((previous) => ({ ...previous, [phase.id]: phaseWithResults.matches }));
+        setRoundIdx(phaseWithResults.rounds.length - 1);
+        setPersistenceStatus("Resultado salvo; fases posteriores removidas para refazer o chaveamento.");
+        return;
+      }
     }
 
-    const completeMatches = matches.map((match) =>
+    const completeMatches = effectiveMatches.map((match) =>
       match.status === "scheduled" ? { ...match, status: "scheduled" as const } : match,
     );
     if (["estadores", "copa-da-federacao", "copa-de-bronze", "recopa"].includes(phase.competitionKey)) {
