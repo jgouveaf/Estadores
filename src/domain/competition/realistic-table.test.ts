@@ -70,4 +70,17 @@ describe("ressimulação realista", () => {
     expect(after[0].wins).toBeLessThan(after[0].played - 1);
     expect(after.map((row) => row.points)).not.toEqual(before.map((row) => row.points));
   });
+
+  it("ordena cada faixa protegida de forma coerente com a força", () => {
+    const season = ladderSeason();
+    const strengths = new Map([
+      ["a", 90], ["b", 80], ["c", 55], ["d", 60], ["e", 70], ["f", 88],
+    ]);
+    const result = resimulateArtificialLeague(season, new Set(), 500, strengths);
+    const order = computeDivisionStandings(result.season, result.season.matches).map((row) => row.clubId);
+
+    expect(result.preservedZones).toBe(true);
+    expect(order.indexOf("f")).toBeLessThan(order.indexOf("c"));
+    expect(order.indexOf("e")).toBeLessThan(order.indexOf("c"));
+  });
 });

@@ -9,6 +9,8 @@ import { loadUniverseDataset } from "../src/lib/universe-data";
 
 const apply = process.argv.includes("--apply");
 const details = process.argv.includes("--details");
+const inspectOnly = process.argv.includes("--inspect-only");
+const requestedCompetition = process.argv.find((argument) => argument.startsWith("--competition="))?.split("=")[1];
 process.loadEnvFile?.(path.join(process.cwd(), ".env.local"));
 
 async function main() {
@@ -41,6 +43,7 @@ async function main() {
 
   for (const row of rows ?? []) {
     const season = row.payload as UniverseSeason;
+    if (requestedCompetition && season.competitionKey !== requestedCompetition) continue;
     if (!requestedKeys.has(season.competitionKey)) continue;
     if (season.format !== "league" || !/^Série\s+[ABC]\b/i.test(season.label)) continue;
     const before = computeDivisionStandings(season, season.matches);
@@ -51,8 +54,15 @@ async function main() {
         `${String(index + 1).padStart(2)}. ${(clubNames.get(item.clubId) ?? item.clubId).padEnd(28)} força=${strengths.get(item.clubId) ?? 55}`,
       ));
     }
+    if (inspectOnly) continue;
     const diversified = resimulateArtificialLeague(season, protectedIds, 900, strengths);
     const after = computeDivisionStandings(diversified.season, diversified.season.matches);
+    if (details) {
+      console.log("Resultado proposto:");
+      after.forEach((item, index) => console.log(
+        `${String(index + 1).padStart(2)}. ${(clubNames.get(item.clubId) ?? item.clubId).padEnd(28)} ${item.points} pts`,
+      ));
+    }
     console.log(
       `${season.competitionKey}\t${season.label}\t${before[0]?.points} -> ${after[0]?.points} pts do líder\t`
       + `zonas=${diversified.preservedZones ? "preservadas" : "REVISAR"}`,

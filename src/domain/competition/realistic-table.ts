@@ -80,6 +80,29 @@ function membershipScore(actual: readonly string[], expected: ReadonlySet<string
   return actual.reduce((score, clubId) => score + (expected.has(clubId) ? weight : 0), 0);
 }
 
+function strengthOrderPenalty(
+  table: ReturnType<typeof computeDivisionStandings>,
+  cuts: readonly number[],
+  strengths: ReadonlyMap<string, number>,
+): number {
+  const boundaries = [0, ...cuts, table.length];
+  let penalty = 0;
+  for (let bucket = 0; bucket < boundaries.length - 1; bucket += 1) {
+    const start = boundaries[bucket];
+    const end = boundaries[bucket + 1];
+    const actual = table.slice(start, end).map((row) => row.clubId);
+    const expected = [...actual].sort(
+      (left, right) => (strengths.get(right) ?? 55) - (strengths.get(left) ?? 55),
+    );
+    const expectedRank = new Map(expected.map((clubId, index) => [clubId, index]));
+    actual.forEach((clubId, index) => {
+      const displacement = index - (expectedRank.get(clubId) ?? index);
+      penalty += displacement * displacement;
+    });
+  }
+  return penalty;
+}
+
 /**
  * Re-simulates a synthetic ladder instead of replacing deterministic wins with
  * deterministic draws. It protects manual scores and prioritizes the champion
@@ -164,6 +187,9 @@ export function resimulateArtificialLeague(
     score -= Math.abs(leaderPpg - 2.2) * 180;
     score -= Math.abs(drawRate - 0.24) * 120;
     score -= table[0].wins === table[0].played ? 2000 : 0;
+    // Dentro de cada faixa protegida, prefira a classificação mais coerente
+    // com a força dos clubes. Isso evita um clube forte perdido no fim da tabela.
+    score -= strengthOrderPenalty(table, cuts, clubStrengths) * 16;
     if (preservedZones) score += 10000;
     if (score > bestScore) {
       bestScore = score;
